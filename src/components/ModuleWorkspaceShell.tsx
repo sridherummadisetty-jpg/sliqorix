@@ -8,6 +8,7 @@ import { IntroVlsiWorkspace } from './introVlsi/IntroVlsiWorkspace.tsx';
 import { SemiFundamentalsWorkspace } from './semiconductorFundamentals/SemiFundamentalsWorkspace.tsx';
 import { ElecDigitalWorkspace } from './elecDigital/ElecDigitalWorkspace.tsx';
 import { VlsiJourneyWorkspace } from './vlsiJourney/VlsiJourneyWorkspace.tsx';
+import { VlsiDomainsWorkspace } from './vlsiDomains/VlsiDomainsWorkspace.tsx';
 
 interface ModuleWorkspaceShellProps {
   module: AcademyModuleItem;
@@ -81,6 +82,8 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
           <ElecDigitalWorkspace />
         ) : module.id === 'vlsi-journey' ? (
           <VlsiJourneyWorkspace />
+        ) : module.id === 'vlsi-domains-specializations' ? (
+          <VlsiDomainsWorkspace />
         ) : null}
       </main>
     </div>
