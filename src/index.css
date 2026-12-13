@@ -13,6 +13,13 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
@@ -28,42 +35,117 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle custom scrollbars for code editor and waveform viewport */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0b0e14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(148, 163, 184, 0.2);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.36);
 }
 
-@keyframes introVlsiDashFlow {
-  from {
-    stroke-dashoffset: 32;
+@keyframes vlsiSpineIn {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.25);
   }
-  to {
-    stroke-dashoffset: 0;
+  45% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1.05);
   }
 }
 
-.vlsi-flow-dash {
-  animation: introVlsiDashFlow 1.4s linear infinite;
+@keyframes vlsiDieLeftOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(75deg) scaleX(0.45);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scaleX(1);
+  }
+}
+
+@keyframes vlsiDieRightOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-75deg) scaleX(0.45);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scaleX(1);
+  }
+}
+
+@keyframes vlsiLogoSettle {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(1.44);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.52);
+  }
+}
+
+@keyframes vlsiWordmarkIn {
+  0%,
+  25% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vlsi-spine-in {
+  animation: vlsiSpineIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vlsi-die-left {
+  animation: vlsiDieLeftOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.vlsi-die-right {
+  animation: vlsiDieRightOpen 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.vlsi-logo-settle {
+  animation: vlsiLogoSettle 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.vlsi-wordmark-in {
+  animation: vlsiWordmarkIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vlsi-flow-dash {
+  .vlsi-spine-in,
+  .vlsi-die-left,
+  .vlsi-die-right,
+  .vlsi-logo-settle,
+  .vlsi-wordmark-in {
     animation: none;
   }
 }
-
-

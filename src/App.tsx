@@ -1,46 +1,177 @@
 import { useCallback, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
-import { BookOpen, LogIn, LogOut, Menu, X } from 'lucide-react';
+import { APP_ROUTES, RECOMMENDED_EXPERIMENTS } from './config/navigation.ts';
 import { auth, authFetch, logOut, signInWithGoogle } from './lib/firebase.ts';
 import type { UserSummaryData } from './types/app.ts';
-import AcademyView from './components/AcademyView.tsx';
-import { SilqorixLogo } from './components/SilqorixLogo.tsx';
+import type {
+  EdaCapabilitiesResponse,
+  HealthStatusResponse,
+  ProjectSummaryItem,
+} from './types/platform.ts';
+import { AppShell } from './components/layout/AppShell.tsx';
+import { HomePage } from './pages/HomePage.tsx';
+import { DashboardPage } from './pages/DashboardPage.tsx';
+import { ProjectsPage } from './pages/ProjectsPage.tsx';
+import { SettingsPage } from './pages/SettingsPage.tsx';
+import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage.tsx';
+import {
+  HdlWorkspacePage,
+  type ActiveWorkspaceProject,
+} from './pages/HdlWorkspacePage.tsx';
+import { DigitalLogicLabPage } from './pages/DigitalLogicLabPage.tsx';
+import { Modal } from './components/ui/Modal.tsx';
+import { VlsiStudioOpeningOverlay } from './components/VlsiStudioOpeningOverlay.tsx';
+
+function normalizePath(rawPath: string): string {
+  const cleaned = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
+  const matched = APP_ROUTES.find((r) => r.path === cleaned);
+  return matched ? matched.path : '/';
+}
+
+const DEFAULT_EXPERIMENT = RECOMMENDED_EXPERIMENTS[0];
+
+function createStarterWorkspace(): ActiveWorkspaceProject {
+  return {
+    title: DEFAULT_EXPERIMENT.title,
+    description: DEFAULT_EXPERIMENT.description,
+    files: [
+      {
+        id: 'rtl-main',
+        name: 'up_counter_4bit.sv',
+        kind: 'rtl',
+        content: DEFAULT_EXPERIMENT.verilogCode,
+      },
+      {
+        id: 'tb-main',
+        name: 'up_counter_4bit_tb.sv',
+        kind: 'testbench',
+        content: DEFAULT_EXPERIMENT.testbenchCode,
+      },
+    ],
+  };
+}
 
 export default function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showOpening, setShowOpening] = useState(true);
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
+  );
   const [fbUser, setFbUser] = useState<User | null>(null);
   const [userSummary, setUserSummary] = useState<UserSummaryData | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
 
-  const fetchUserProfile = useCallback(async () => {
+  const [healthStatus, setHealthStatus] = useState<HealthStatusResponse | null>(null);
+  const [edaCapabilities, setEdaCapabilities] = useState<EdaCapabilitiesResponse | null>(null);
+  const [diagnosticsLoading, setDiagnosticsLoading] = useState(true);
+  const [diagnosticsError, setDiagnosticsError] = useState<string | null>(null);
+
+  const [projects, setProjects] = useState<ProjectSummaryItem[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(false);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
+
+  const [workspaceProject, setWorkspaceProject] = useState<ActiveWorkspaceProject>(
+    createStarterWorkspace,
+  );
+  const [savingProject, setSavingProject] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+
+  // Create New Project modal
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [newProjectTitle, setNewProjectTitle] = useState('');
+  const [newProjectDesc, setNewProjectDesc] = useState('');
+
+  const navigate = useCallback((targetPath: string) => {
+    const next = normalizePath(targetPath);
+    if (typeof window !== 'undefined' && window.location.pathname !== next) {
+      window.history.pushState({}, '', next);
+    }
+    setCurrentPath(next);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const fetchDiagnostics = useCallback(async () => {
+    setDiagnosticsLoading(true);
+    setDiagnosticsError(null);
     try {
-      const meRes = await authFetch('/api/me');
+      const [healthRes, edaRes] = await Promise.all([
+        fetch('/api/health'),
+        fetch('/api/eda/capabilities'),
+      ]);
+
+      if (!healthRes.ok || !edaRes.ok) {
+        throw new Error('Server diagnostics endpoint returned an unexpected status.');
+      }
+
+      const [healthData, edaData]: [HealthStatusResponse, EdaCapabilitiesResponse] =
+        await Promise.all([healthRes.json(), edaRes.json()]);
+
+      setHealthStatus(healthData);
+      setEdaCapabilities(edaData);
+    } catch (err) {
+      setDiagnosticsError(
+        err instanceof Error ? err.message : 'Failed to connect to VLSI Studio API server.',
+      );
+    } finally {
+      setDiagnosticsLoading(false);
+    }
+  }, []);
+
+  const fetchUserProfileAndProjects = useCallback(async () => {
+    setProjectsLoading(true);
+    setProjectsError(null);
+    try {
+      const [meRes, projRes] = await Promise.all([
+        authFetch('/api/me'),
+        authFetch('/api/projects'),
+      ]);
       if (meRes.ok) {
         const data: UserSummaryData = await meRes.json();
         setUserSummary(data);
       }
+      if (projRes.ok) {
+        const projData: { projects: ProjectSummaryItem[] } = await projRes.json();
+        setProjects(projData.projects ?? []);
+      } else {
+        setProjectsError('Unable to load saved projects from database.');
+      }
     } catch {
-      // Unauthenticated or transient error
+      setProjectsError('Unable to reach project storage service.');
+    } finally {
+      setProjectsLoading(false);
     }
   }, []);
+
+  useEffect(() => {
+    void fetchDiagnostics();
+  }, [fetchDiagnostics]);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
       setFbUser(user);
       if (user) {
-        void fetchUserProfile();
+        void fetchUserProfileAndProjects();
       } else {
         setUserSummary(null);
+        setProjects([]);
+        setProjectsError(null);
       }
     });
     return () => unsub();
-  }, [fetchUserProfile]);
+  }, [fetchUserProfileAndProjects]);
 
   const handleSignIn = async () => {
     setAuthError(null);
     try {
       await signInWithGoogle();
-      await fetchUserProfile();
+      await fetchUserProfileAndProjects();
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Sign-in cancelled or failed.');
     }
@@ -49,140 +180,290 @@ export default function App() {
   const handleSignOut = async () => {
     await logOut();
     setUserSummary(null);
+    setProjects([]);
+  };
+
+  const handleOpenProjectInStudio = (proj: ProjectSummaryItem) => {
+    setSaveMessage(null);
+    setWorkspaceProject({
+      id: proj.id,
+      title: proj.title,
+      description: proj.description,
+      files: [
+        {
+          id: 'rtl-main',
+          name: `${proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'design'}.sv`,
+          kind: 'rtl',
+          content: proj.verilogCode,
+        },
+        {
+          id: 'tb-main',
+          name: `${proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'design'}_tb.sv`,
+          kind: 'testbench',
+          content:
+            proj.testbenchCode ||
+            '`timescale 1ns/1ps\nmodule testbench;\n  initial begin\n    $finish;\n  end\nendmodule\n',
+        },
+      ],
+    });
+    navigate('/hdl-studio');
+  };
+
+  const handleStartExperimentInStudio = (exp: (typeof RECOMMENDED_EXPERIMENTS)[number]) => {
+    setSaveMessage(null);
+    setWorkspaceProject({
+      title: exp.title,
+      description: exp.description,
+      files: [
+        {
+          id: 'rtl-main',
+          name: `${exp.id.replace('exp-', '')}.sv`,
+          kind: 'rtl',
+          content: exp.verilogCode,
+        },
+        {
+          id: 'tb-main',
+          name: `${exp.id.replace('exp-', '')}_tb.sv`,
+          kind: 'testbench',
+          content: exp.testbenchCode,
+        },
+      ],
+    });
+    navigate('/hdl-studio');
+  };
+
+  const handleSaveWorkspaceToDb = async (proj: ActiveWorkspaceProject) => {
+    if (!fbUser) {
+      setSaveMessage('Sign in with Google to save projects to PostgreSQL.');
+      return;
+    }
+
+    setSavingProject(true);
+    setSaveMessage(null);
+    try {
+      const mainRtl = proj.files.find((f) => f.kind === 'rtl')?.content ?? '';
+      const mainTb = proj.files.find((f) => f.kind === 'testbench')?.content ?? '';
+      const res = await authFetch('/api/projects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: proj.id,
+          title: proj.title,
+          description: proj.description,
+          verilogCode: mainRtl,
+          testbenchCode: mainTb,
+        }),
+      });
+      if (!res.ok) {
+        throw new Error('Failed to save project');
+      }
+      const data: { project: ProjectSummaryItem } = await res.json();
+      setWorkspaceProject((prev) => ({ ...prev, id: data.project.id }));
+      setSaveMessage('Saved to PostgreSQL');
+      await fetchUserProfileAndProjects();
+    } catch {
+      setSaveMessage('Save failed — check connection');
+    } finally {
+      setSavingProject(false);
+    }
+  };
+
+  const handleCreateNewProjectSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const title = newProjectTitle.trim();
+    if (!title) return;
+    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'module_top';
+    const nextProj: ActiveWorkspaceProject = {
+      title,
+      description: newProjectDesc.trim(),
+      files: [
+        {
+          id: 'rtl-main',
+          name: `${slug}.sv`,
+          kind: 'rtl',
+          content: `module ${slug} (\n  input  logic clk,\n  input  logic rst,\n  output logic q\n);\n  always_ff @(posedge clk) begin\n    if (rst) q <= 1'b0;\n    else     q <= ~q;\n  end\nendmodule\n`,
+        },
+        {
+          id: 'tb-main',
+          name: `${slug}_tb.sv`,
+          kind: 'testbench',
+          content: `\`timescale 1ns/1ps\nmodule ${slug}_tb;\n  logic clk = 0;\n  logic rst = 1;\n  logic q;\n\n  ${slug} dut (.clk(clk), .rst(rst), .q(q));\n\n  always #5 clk = ~clk;\n  initial begin\n    $dumpfile("wave.vcd");\n    $dumpvars(0, ${slug}_tb);\n    #12 rst = 0;\n    #50 $finish;\n  end\nendmodule\n`,
+        },
+      ],
+    };
+
+    setWorkspaceProject(nextProj);
+    setNewProjectTitle('');
+    setNewProjectDesc('');
+    setCreateModalOpen(false);
+    navigate('/hdl-studio');
+
+    if (fbUser) {
+      await handleSaveWorkspaceToDb(nextProj);
+    }
+  };
+
+  const activeRoute =
+    APP_ROUTES.find((r) => r.path === currentPath) ?? APP_ROUTES[0];
+
+  const renderPage = () => {
+    switch (activeRoute.path) {
+      case '/':
+        return (
+          <HomePage
+            onNavigate={navigate}
+            onReplayOpening={() => setShowOpening(true)}
+            edaCapabilities={edaCapabilities}
+            healthStatus={healthStatus}
+          />
+        );
+      case '/dashboard':
+        return (
+          <DashboardPage
+            onNavigate={navigate}
+            fbUser={fbUser}
+            userSummary={userSummary}
+            projects={projects}
+            healthStatus={healthStatus}
+            edaCapabilities={edaCapabilities}
+            onOpenProjectInStudio={handleOpenProjectInStudio}
+            onStartExperimentInStudio={handleStartExperimentInStudio}
+            onRequestNewProject={() => setCreateModalOpen(true)}
+            onSignIn={() => void handleSignIn()}
+          />
+        );
+      case '/digital-logic-lab':
+        return (
+          <DigitalLogicLabPage
+            fbUser={fbUser}
+            onSignIn={() => void handleSignIn()}
+          />
+        );
+      case '/hdl-studio':
+        return (
+          <HdlWorkspacePage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveToDatabase={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            fbUser={fbUser}
+            edaCapabilities={edaCapabilities}
+            onSignIn={() => void handleSignIn()}
+          />
+        );
+      case '/projects':
+        return (
+          <ProjectsPage
+            fbUser={fbUser}
+            projects={projects}
+            loading={projectsLoading}
+            error={projectsError}
+            onRefresh={() => void fetchUserProfileAndProjects()}
+            onSignIn={() => void handleSignIn()}
+            onCreateProject={() => setCreateModalOpen(true)}
+            onOpenProjectInStudio={handleOpenProjectInStudio}
+          />
+        );
+      case '/settings':
+        return (
+          <SettingsPage
+            fbUser={fbUser}
+            userSummary={userSummary}
+            healthStatus={healthStatus}
+            edaCapabilities={edaCapabilities}
+            diagnosticsLoading={diagnosticsLoading}
+            diagnosticsError={diagnosticsError}
+            onRefreshDiagnostics={() => void fetchDiagnostics()}
+            onSignIn={() => void handleSignIn()}
+            onSignOut={() => void handleSignOut()}
+          />
+        );
+      default:
+        return (
+          <ModulePlaceholderPage
+            route={activeRoute}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+    }
   };
 
   return (
-    <div className="flex min-h-screen bg-[#0B0F17] text-slate-100">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-slate-800/80 bg-[#0D121D] lg:flex">
-        <div className="flex h-14 items-center gap-2.5 border-b border-slate-800/80 px-4">
-          <SilqorixLogo className="h-9 w-9 rounded-lg" />
-          <span className="font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap">
-            SILQORIX
-          </span>
-        </div>
+    <>
+      <VlsiStudioOpeningOverlay
+        isOpen={showOpening}
+        onComplete={() => setShowOpening(false)}
+      />
+      <AppShell
+        currentPath={activeRoute.path}
+        onNavigate={navigate}
+        onReplayOpening={() => setShowOpening(true)}
+        fbUser={fbUser}
+        userSummary={userSummary}
+        healthStatus={healthStatus}
+        edaCapabilities={edaCapabilities}
+        authError={authError}
+        onDismissAuthError={() => setAuthError(null)}
+        onSignIn={() => void handleSignIn()}
+        onSignOut={() => void handleSignOut()}
+        fullBleed={
+          activeRoute.path === '/hdl-studio' ||
+          activeRoute.path === '/digital-logic-lab'
+        }
+      >
+        {renderPage()}
+      </AppShell>
 
-        <nav className="flex-1 px-3 py-4">
-          <p className="px-3 text-[11px] font-medium text-slate-500">Learn</p>
-          <div className="mt-1">
+      <Modal
+        isOpen={createModalOpen}
+        title="Create New Verilog Project"
+        subtitle="Creates starter RTL and testbench files and opens them in HDL Coding."
+        onClose={() => setCreateModalOpen(false)}
+      >
+        <form onSubmit={(e) => void handleCreateNewProjectSubmit(e)} className="space-y-4 text-xs">
+          <div>
+            <label className="mb-1 block font-medium text-slate-300">Project Title</label>
+            <input
+              type="text"
+              required
+              autoFocus
+              value={newProjectTitle}
+              onChange={(e) => setNewProjectTitle(e.target.value)}
+              placeholder="e.g. 8-Bit Shift Register"
+              className="w-full rounded-lg border border-slate-700 bg-[#0B0E14] px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block font-medium text-slate-300">Description (optional)</label>
+            <input
+              type="text"
+              value={newProjectDesc}
+              onChange={(e) => setNewProjectDesc(e.target.value)}
+              placeholder="Brief design objective"
+              className="w-full rounded-lg border border-slate-700 bg-[#0B0E14] px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex justify-end gap-2 pt-1">
             <button
               type="button"
-              className="flex w-full items-center gap-2.5 rounded-lg bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-300 cursor-pointer whitespace-nowrap"
+              onClick={() => setCreateModalOpen(false)}
+              className="cursor-pointer rounded-lg border border-slate-700 px-3.5 py-2 font-medium text-slate-300 hover:bg-slate-800"
             >
-              <BookOpen className="h-4 w-4 shrink-0 text-amber-400" />
-              <span className="truncate">Learning Academy</span>
+              Cancel
             </button>
-          </div>
-        </nav>
-
-        <div className="border-t border-slate-800/80 p-3">
-          {fbUser ? (
-            <div className="flex items-center justify-between gap-2 rounded-lg bg-[#0B0F17] px-3 py-2">
-              <div className="min-w-0">
-                <p className="truncate text-xs font-medium text-slate-100">
-                  {userSummary?.user.displayName ?? fbUser.displayName ?? 'Engineer'}
-                </p>
-                <p className="truncate font-mono text-[11px] text-amber-400 tabular-nums">
-                  {userSummary?.user.xp ?? 0} XP
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleSignOut}
-                title="Sign out"
-                className="rounded-md p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 cursor-pointer"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
-          ) : (
             <button
-              type="button"
-              onClick={handleSignIn}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors cursor-pointer"
+              type="submit"
+              className="cursor-pointer rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500"
             >
-              <LogIn className="h-3.5 w-3.5" />
-              Sign in with Google
-            </button>
-          )}
-        </div>
-      </aside>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="flex w-64 flex-col border-r border-slate-800 bg-[#0D121D] p-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div className="flex items-center gap-2.5">
-                <SilqorixLogo className="h-8 w-8 rounded-lg" />
-                <span className="font-display text-lg font-bold text-slate-50">SILQORIX</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <div className="mt-4 flex-1">
-              <p className="px-2 text-[11px] text-slate-500">Learn</p>
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mt-1 flex w-full items-center gap-2.5 rounded-lg bg-amber-500/15 px-2.5 py-2 text-xs font-medium text-amber-300 cursor-pointer"
-              >
-                <BookOpen className="h-4 w-4" />
-                Learning Academy
-              </button>
-            </div>
-          </div>
-          <div className="flex-1 bg-black/60" onClick={() => setMobileMenuOpen(false)} />
-        </div>
-      )}
-
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-slate-800/80 bg-[#0B0F17]/95 px-5 backdrop-blur-md">
-          <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
-              className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800 lg:hidden cursor-pointer"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div className="flex items-center gap-2 text-sm">
-              <SilqorixLogo className="h-7 w-7 rounded-md lg:hidden" />
-              <span className="text-slate-400 whitespace-nowrap">SILQORIX</span>
-              <span className="text-slate-600">/</span>
-              <span className="truncate font-medium text-slate-100">Learning Academy</span>
-            </div>
-          </div>
-
-          {fbUser && (
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden text-xs font-medium text-slate-300 md:inline whitespace-nowrap">
-                {userSummary?.user.displayName ?? fbUser.displayName ?? fbUser.email}
-              </span>
-            </div>
-          )}
-        </header>
-
-        {authError && (
-          <div className="mx-5 mt-4 flex items-center justify-between rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-300">
-            <span>{authError}</span>
-            <button type="button" onClick={() => setAuthError(null)} className="underline cursor-pointer">
-              Dismiss
+              Create &amp; Open
             </button>
           </div>
-        )}
-
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-5 lg:p-6">
-          <AcademyView />
-        </main>
-      </div>
-    </div>
+        </form>
+      </Modal>
+    </>
   );
 }
