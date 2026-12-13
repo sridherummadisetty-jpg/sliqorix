@@ -14,6 +14,9 @@ import { EdaToolsWorkspace } from './edaTools/EdaToolsWorkspace.tsx';
 import { VlsiCareersWorkspace } from './vlsiCareers/VlsiCareersWorkspace.tsx';
 import { VlsiLabsWorkspace } from './vlsiLabs/VlsiLabsWorkspace.tsx';
 import { VlsiProjectsWorkspace } from './vlsiProjects/VlsiProjectsWorkspace.tsx';
+import { VlsiAssessmentsWorkspace } from './vlsiAssessments/VlsiAssessmentsWorkspace.tsx';
+import { VlsiGlossaryWorkspace } from './vlsiGlossary/VlsiGlossaryWorkspace.tsx';
+import { SilqorixLogo } from './SilqorixLogo.tsx';
 
 interface ModuleWorkspaceShellProps {
   module: AcademyModuleItem;
@@ -58,7 +61,8 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
               <span className="sm:hidden">Back</span>
             </button>
             <div className="hidden h-4 w-px bg-slate-800 sm:block" />
-            <div className="flex min-w-0 items-center gap-1.5 truncate">
+            <div className="flex min-w-0 items-center gap-2 truncate">
+              <SilqorixLogo className="h-7 w-7 rounded-md" />
               <span className="font-mono text-xs font-bold text-amber-400">SILQORIX</span>
               <span className="text-slate-600">·</span>
               <span className="truncate text-xs font-semibold text-white sm:text-sm">
@@ -99,6 +103,10 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
           <VlsiLabsWorkspace />
         ) : module.id === 'vlsi-projects-implementation' ? (
           <VlsiProjectsWorkspace />
+        ) : module.id === 'assessments-quizzes-certifications' ? (
+          <VlsiAssessmentsWorkspace />
+        ) : module.id === 'glossary-standards-resources' ? (
+          <VlsiGlossaryWorkspace />
         ) : null}
       </main>
     </div>

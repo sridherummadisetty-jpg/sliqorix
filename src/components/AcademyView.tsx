@@ -25,6 +25,7 @@ import {
   type AcademyModuleIconKey,
 } from '../data/academyDashboard.ts';
 import { ModuleWorkspaceShell } from './ModuleWorkspaceShell.tsx';
+import { SilqorixLogo } from './SilqorixLogo.tsx';
 
 const MODULE_ICONS: Record<AcademyModuleIconKey, React.ComponentType<{ className?: string }>> = {
   cpu: Cpu,
@@ -119,6 +120,7 @@ export default function AcademyView() {
               </button>
               <div className="hidden h-4 w-px bg-slate-800 sm:block" />
               <div className="flex min-w-0 items-center gap-2 truncate">
+                <SilqorixLogo className="h-7 w-7 rounded-md" />
                 <span className="font-mono text-xs font-bold text-amber-400">SILQORIX</span>
                 <span className="text-slate-600">·</span>
                 <span className="truncate text-xs font-semibold text-white sm:text-sm">

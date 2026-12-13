@@ -4,6 +4,7 @@ import { BookOpen, LogIn, LogOut, Menu, X } from 'lucide-react';
 import { auth, authFetch, logOut, signInWithGoogle } from './lib/firebase.ts';
 import type { UserSummaryData } from './types/app.ts';
 import AcademyView from './components/AcademyView.tsx';
+import { SilqorixLogo } from './components/SilqorixLogo.tsx';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -54,8 +55,9 @@ export default function App() {
     <div className="flex min-h-screen bg-[#0B0F17] text-slate-100">
       {/* Desktop Sidebar */}
       <aside className="hidden w-[248px] shrink-0 flex-col border-r border-slate-800/80 bg-[#0D121D] lg:flex">
-        <div className="flex h-14 items-center border-b border-slate-800/80 px-5">
-          <span className="font-display text-lg font-bold tracking-tight text-slate-50">
+        <div className="flex h-14 items-center gap-2.5 border-b border-slate-800/80 px-4">
+          <SilqorixLogo className="h-9 w-9 rounded-lg" />
+          <span className="font-display text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap">
             SILQORIX
           </span>
         </div>
@@ -111,7 +113,10 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="flex w-64 flex-col border-r border-slate-800 bg-[#0D121D] p-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-              <span className="font-display text-lg font-bold text-slate-50">SILQORIX</span>
+              <div className="flex items-center gap-2.5">
+                <SilqorixLogo className="h-8 w-8 rounded-lg" />
+                <span className="font-display text-lg font-bold text-slate-50">SILQORIX</span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -149,6 +154,7 @@ export default function App() {
               <Menu className="h-5 w-5" />
             </button>
             <div className="flex items-center gap-2 text-sm">
+              <SilqorixLogo className="h-7 w-7 rounded-md lg:hidden" />
               <span className="text-slate-400 whitespace-nowrap">SILQORIX</span>
               <span className="text-slate-600">/</span>
               <span className="truncate font-medium text-slate-100">Learning Academy</span>
