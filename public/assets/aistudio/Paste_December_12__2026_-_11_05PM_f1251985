@@ -1,0 +1,1056 @@
+# SILQORIX LEARNING ACADEMY
+## Complete Implementation Prompt — Stage 1, Subtopic 3: Stakeholder Identification
+
+### 1. Project Identity
+
+Build a complete, interactive, professional-grade learning module for:
+
+**Platform:** SILQORIX Learning Academy  
+**Main stage:** Stage 1 — Product Idea and Requirements Engineering  
+**Subtopic:** 3 — Stakeholder Identification  
+**Brand positioning:** The Complete Semiconductor Engineering Ecosystem  
+**Tagline:** Learn. Design. Simulate. Verify. Implement. Innovate.  
+**Teaching language:** English
+
+This module is part of a comprehensive semiconductor and VLSI engineering education platform.
+
+Do not create a simple article, static course page, or ordinary video lesson. Create an interactive engineering-learning experience that explains concepts visually, connects them to real semiconductor development workflows, and helps students understand how professional engineering teams work.
+
+### 2. Main Learning Objective
+
+Teach students how to identify, classify, analyze, document, communicate with, and manage stakeholders during semiconductor product development.
+
+Begin from absolute beginner level and gradually advance toward professional engineering practice.
+
+By the end, students must understand:
+
+- What a stakeholder is.
+- Why stakeholder identification is necessary.
+- How stakeholders differ from users, customers, buyers, operators and decision-makers.
+- Which stakeholder groups participate in semiconductor development.
+- How stakeholder roles change across the chip lifecycle.
+- How to discover stakeholders systematically.
+- How to identify their interests, needs, expectations and responsibilities.
+- How to assess influence and interest.
+- How to document stakeholders in a stakeholder register.
+- How to resolve conflicting stakeholder needs.
+- How stakeholder needs become engineering requirements.
+- How to maintain stakeholder communication, approval and traceability.
+
+### 3. Reuse the Existing SILQORIX Lesson Engine
+
+This lesson must reuse the architecture, components, navigation, typography, interaction patterns and design system established in:
+
+- Stage 1, Subtopic 1 — Product Concept and Vision.
+- Stage 1, Subtopic 2 — Application and Use-Case Analysis.
+
+Do not create a disconnected design or a different lesson architecture.
+
+Use reusable components wherever possible:
+
+- Lesson header.
+- Learning objectives.
+- Table of contents.
+- Section navigation.
+- Interactive diagrams.
+- Animation player.
+- Engineering artifact viewer.
+- Code and data viewer.
+- Glossary.
+- Knowledge checks.
+- Assignments.
+- Progress tracking.
+- Related concepts.
+- AI learning assistant.
+- References and resources.
+
+Preserve existing navigation and lesson content. Do not delete or overwrite previously approved modules.
+
+### 4. Lesson Structure
+
+Create the following sections in the specified order.
+
+#### Section 1 — Introduction to Stakeholders
+
+Explain:
+
+1. Definition of a stakeholder.
+2. Meaning of stakeholder identification.
+3. Why stakeholder identification occurs early in product development.
+4. Relationship between stakeholders and product requirements.
+5. Difference between stakeholder identification and stakeholder management.
+6. Consequences of overlooking important stakeholders.
+7. Stakeholder identification in semiconductor projects.
+8. Examples from ASIC, SoC, FPGA, automotive, consumer, industrial and educational products.
+
+Include a beginner-friendly animated introduction:
+
+Product idea → Identify affected parties → Understand needs → Analyze interests → Document stakeholders → Derive requirements → Maintain engagement.
+
+#### Section 2 — Stakeholder, User, Customer and Related Roles
+
+Explain the differences between:
+
+- Stakeholder.
+- End user.
+- Customer.
+- Buyer.
+- Purchaser.
+- Product owner.
+- Product manager.
+- System operator.
+- System integrator.
+- Supplier.
+- Manufacturer.
+- Approver.
+- Decision-maker.
+- Regulator.
+- Service and maintenance provider.
+
+Explain that one person or organization can occupy multiple roles.
+
+Include practical examples demonstrating why these terms must not be treated as interchangeable.
+
+#### Section 3 — Stakeholder Categories in Semiconductor Development
+
+Create an interactive stakeholder classification explorer.
+
+Include the following groups:
+
+**A. Business stakeholders**
+- Company leadership.
+- Product management.
+- Business development.
+- Sales and marketing.
+- Finance.
+- Procurement.
+- Investors.
+- Program management.
+
+**B. Customer and application stakeholders**
+- Direct customers.
+- OEMs.
+- End users.
+- System integrators.
+- Application engineers.
+- Customer support.
+- Product operators.
+
+**C. System and architecture stakeholders**
+- System architects.
+- Hardware architects.
+- Software architects.
+- Platform architects.
+- Interface architects.
+
+**D. Design and implementation stakeholders**
+- RTL designers.
+- Logic designers.
+- Design leads.
+- Physical-design engineers.
+- Analog and mixed-signal engineers.
+- Power-integrity engineers.
+- Timing engineers.
+- Clock-design engineers.
+
+**E. Verification and quality stakeholders**
+- Design verification engineers.
+- Formal verification engineers.
+- CDC and RDC engineers.
+- DFT engineers.
+- Silicon validation engineers.
+- Quality engineers.
+- Reliability engineers.
+
+**F. Manufacturing stakeholders**
+- Foundry.
+- Process integration engineers.
+- Wafer fabrication teams.
+- Assembly providers.
+- Packaging engineers.
+- Production engineers.
+- Manufacturing test teams.
+
+**G. Software and development ecosystem**
+- Firmware developers.
+- Driver developers.
+- Compiler developers.
+- Operating-system developers.
+- EDA tool providers.
+- IP vendors.
+- Development-board designers.
+
+**H. External stakeholders**
+- Standards organizations.
+- Regulatory authorities.
+- Certification bodies.
+- Independent laboratories.
+- Suppliers.
+- Technology partners.
+- Logistics providers.
+
+For each category explain:
+- Who they are.
+- What they do.
+- Why they matter.
+- What they expect.
+- What information they provide.
+- What decisions they can influence.
+- What project risks arise if they are overlooked.
+- When they become involved in the lifecycle.
+
+Do not imply every project requires every stakeholder group. Explain applicability by project type.
+
+#### Section 4 — Stakeholders Across the Chip Development Lifecycle
+
+Build an interactive lifecycle map using all 24 SILQORIX Chip Design Journey stages.
+
+The map must show which stakeholder groups are commonly involved in each stage:
+
+1. Product idea and requirements.
+2. Chip specification.
+3. Architecture design.
+4. Microarchitecture design.
+5. RTL coding.
+6. RTL linting and code review.
+7. Functional simulation.
+8. Functional verification and formal checks.
+9. CDC and RDC analysis.
+10. Logic synthesis.
+11. Static timing analysis.
+12. DFT insertion.
+13. Floorplanning and power planning.
+14. Placement.
+15. Clock tree synthesis.
+16. Routing.
+17. Parasitic extraction and optimization.
+18. Physical verification and sign-off.
+19. Tape-out.
+20. Semiconductor fabrication.
+21. Wafer testing.
+22. Packaging.
+23. Final testing and validation.
+24. Post-silicon bring-up.
+
+Features:
+- Select a lifecycle stage.
+- Highlight relevant stakeholders.
+- Show their responsibilities.
+- Display their inputs and outputs.
+- Explain their dependencies.
+- Show how stakeholder involvement changes over time.
+
+Clearly explain that actual project flows and stakeholder involvement vary by product, organization, foundry and methodology. The lifecycle map is an educational model, not a mandatory universal sequence.
+
+#### Section 5 — Stakeholder Discovery Process
+
+Teach the complete identification workflow:
+
+1. Understand the product concept.
+2. Understand the application and system context.
+3. Define product and project boundaries.
+4. Identify internal stakeholders.
+5. Identify external stakeholders.
+6. Identify direct and indirect stakeholders.
+7. Identify users and affected parties.
+8. Identify decision-makers and approvers.
+9. Identify technical contributors.
+10. Identify suppliers and dependencies.
+11. Record stakeholder needs and expectations.
+12. Assess influence and interest.
+13. Identify missing stakeholders.
+14. Review findings with the project team.
+15. Maintain and update the stakeholder register.
+
+For every step explain its purpose, procedure, expected output and common mistakes.
+
+#### Section 6 — Stakeholder Discovery Techniques
+
+Explain and compare:
+
+- Brainstorming.
+- Stakeholder interviews.
+- Questionnaires and surveys.
+- Workshops.
+- Organizational analysis.
+- Organization charts.
+- System-context analysis.
+- Interface analysis.
+- Supplier and customer analysis.
+- Existing-project review.
+- Lessons-learned analysis.
+- Regulatory and standards review.
+- Contract and procurement review.
+
+For every method include:
+- How it works.
+- Why it is used.
+- Advantages.
+- Disadvantages.
+- When it is appropriate.
+- When it is insufficient.
+- Alternative approaches.
+
+Create a comparison table and an interactive method-selection exercise.
+
+#### Section 7 — Stakeholder Needs, Expectations and Concerns
+
+Explain the distinction between:
+
+- Needs.
+- Expectations.
+- Wants.
+- Concerns.
+- Constraints.
+- Responsibilities.
+- Assumptions.
+- Commitments.
+- Approval conditions.
+
+Give semiconductor examples.
+
+For instance:
+
+Stakeholder statement: "The processor must be affordable."
+
+Explain why this is not yet a complete technical requirement.
+
+Show how the team investigates:
+- Target market.
+- Production volume.
+- Package cost.
+- Die-area implications.
+- Foundry cost.
+- Testing cost.
+- Development cost.
+- Supply-chain assumptions.
+
+Then show how stakeholder needs are analyzed and translated into measurable requirements where appropriate.
+
+Clearly distinguish stakeholder needs from system requirements and chip-level requirements.
+
+#### Section 8 — Stakeholder Influence and Interest Analysis
+
+Teach the influence-interest matrix.
+
+Explain:
+
+- Influence.
+- Interest.
+- Power.
+- Decision authority.
+- Technical impact.
+- Urgency.
+- Dependency.
+- Risk exposure.
+
+Create an interactive four-quadrant matrix:
+
+1. High influence, high interest — manage closely.
+2. High influence, low interest — keep satisfied.
+3. Low influence, high interest — keep informed.
+4. Low influence, low interest — monitor appropriately.
+
+Allow students to drag stakeholder cards into quadrants.
+
+Include example stakeholders, but clearly label their placement as illustrative. Actual classification must be determined from project context.
+
+Explain why low influence does not mean a stakeholder's needs can be ignored, especially for safety, accessibility, legal compliance and operational concerns.
+
+#### Section 9 — Stakeholder Mapping and Relationships
+
+Add professional stakeholder-mapping techniques:
+
+- Stakeholder map.
+- Stakeholder relationship map.
+- Organizational hierarchy.
+- Stakeholder network diagram.
+- Dependency map.
+- Communication relationship map.
+- Responsibility map.
+
+Explain:
+- Who communicates with whom.
+- Who provides information to whom.
+- Who approves decisions.
+- Who depends on external parties.
+- Where communication bottlenecks can occur.
+- How stakeholder relationships create project risks.
+
+Provide interactive node-and-connection diagrams.
+
+#### Section 10 — Stakeholder Roles and Responsibility Assignment
+
+Teach the RACI framework:
+
+- Responsible.
+- Accountable.
+- Consulted.
+- Informed.
+
+Explain the difference between doing the work and being accountable for its approval.
+
+Build an editable RACI matrix using an illustrative semiconductor project.
+
+Include activities such as:
+- Product requirement approval.
+- Architecture review.
+- RTL implementation.
+- Verification planning.
+- DFT review.
+- Physical-design sign-off.
+- Manufacturing readiness.
+- Tape-out approval.
+
+Explain RACI limitations:
+- It does not replace formal organizational authority.
+- It must not create multiple conflicting accountable owners for one decision.
+- It must be agreed upon by the relevant teams.
+- It should be updated when responsibilities change.
+
+Also explain decision ownership, approval authority, escalation paths and responsibility boundaries.
+
+#### Section 11 — Stakeholder Conflicts and Competing Priorities
+
+This is an essential professional topic.
+
+Explain why stakeholders may disagree.
+
+Examples:
+- Product management wants lower cost.
+- Architecture wants greater performance.
+- Physical design needs manageable implementation complexity.
+- Manufacturing wants process compatibility.
+- Verification needs sufficient observability and testability.
+- Customers want more features without increased price.
+
+Teach:
+- Conflict identification.
+- Conflict documentation.
+- Root-cause analysis.
+- Requirement prioritization.
+- Negotiation.
+- Technical trade-off analysis.
+- Decision records.
+- Escalation.
+- Formal approval.
+
+Include an interactive scenario where students must evaluate competing stakeholder priorities.
+
+Never automatically select one stakeholder's preference. Explain how decisions are justified using evidence, constraints, risk and project objectives.
+
+#### Section 12 — Stakeholder Communication Planning
+
+Explain why communication must be planned.
+
+Cover:
+- Stakeholder communication needs.
+- Communication frequency.
+- Technical versus nontechnical communication.
+- Meetings and workshops.
+- Design reviews.
+- Requirement reviews.
+- Status reports.
+- Decision logs.
+- Issue tracking.
+- Approval records.
+- Escalation communication.
+- Confidentiality and access control.
+
+Create an editable communication plan containing:
+
+- Stakeholder.
+- Information required.
+- Information provided.
+- Communication method.
+- Frequency or milestone.
+- Owner.
+- Approval or acknowledgement requirement.
+
+Explain why different stakeholders need different levels of technical detail.
+
+#### Section 13 — Stakeholder Register
+
+Create a realistic, interactive stakeholder register.
+
+Required fields:
+
+- Stakeholder ID.
+- Stakeholder name or group.
+- Organization or department.
+- Internal or external classification.
+- Stakeholder category.
+- Role.
+- Responsibilities.
+- Needs.
+- Expectations.
+- Concerns.
+- Influence.
+- Interest.
+- Decision authority.
+- Required involvement.
+- Communication method.
+- Communication frequency.
+- Related requirements.
+- Approval responsibilities.
+- Dependencies.
+- Risks.
+- Current status.
+- Last review date.
+
+Allow students to:
+- Add a stakeholder.
+- Edit an entry.
+- Filter by category.
+- Search by role.
+- Sort by influence or interest.
+- View stakeholder details.
+- Export a sample register as CSV.
+
+Use fictional educational example data only.
+
+#### Section 14 — Stakeholder Needs to Engineering Requirements
+
+Create an interactive traceability demonstration:
+
+Stakeholder → Need → System requirement → Chip requirement → Design element → Verification evidence.
+
+Use multiple examples:
+
+- Affordable product.
+- Low power.
+- High performance.
+- Easy programming.
+- Reliable operation.
+- Manufacturing compatibility.
+- Testability.
+- Security.
+- Safety.
+
+For each example explain:
+- Original stakeholder statement.
+- Ambiguity.
+- Clarifying questions.
+- Engineering interpretation.
+- Potential measurable requirement.
+- Requirement owner.
+- Verification approach.
+- Acceptance evidence.
+
+Do not invent universal numerical limits. Any sample numerical target must be explicitly labeled illustrative.
+
+#### Section 15 — Stakeholder Changes and Project Change Management
+
+Add this often-overlooked topic.
+
+Explain:
+- New stakeholders joining the project.
+- Existing stakeholders leaving.
+- Changes in customer needs.
+- Supplier changes.
+- Changes in foundry or process assumptions.
+- Organizational restructuring.
+- Changes in approval authority.
+- Changes in regulations or standards.
+- Changes in project scope.
+
+Show how to:
+1. Identify the change.
+2. Assess its impact.
+3. Update stakeholder records.
+4. Review affected requirements.
+5. Reassess risks.
+6. Obtain necessary approvals.
+7. Update communication plans.
+8. Preserve decision history.
+
+Include a change-history panel.
+
+#### Section 16 — Stakeholder Risks and Missing Stakeholders
+
+Explain:
+- Missing customer representatives.
+- Missing software stakeholders.
+- Missing manufacturing stakeholders.
+- Missing testing stakeholders.
+- Missing safety stakeholders.
+- Missing regulatory stakeholders.
+- Supplier dependency risks.
+- Unclear decision ownership.
+- Conflicting expectations.
+- Communication failures.
+
+Create a risk-identification exercise.
+
+Explain that stakeholder risk analysis is not the same as a complete project risk-management process, although the two are connected.
+
+#### Section 17 — Industry-Specific Stakeholder Examples
+
+Create interactive case studies for:
+
+1. Automotive semiconductor.
+2. Mobile and consumer electronics.
+3. Industrial control.
+4. Medical electronics.
+5. Data-center processor.
+6. IoT device.
+7. Educational processor.
+8. Analog and mixed-signal chip.
+
+For each case study show:
+- Product context.
+- Important stakeholders.
+- Their main needs.
+- Their influence.
+- Special constraints.
+- Important external parties.
+- Stakeholders that may be overlooked.
+
+Explain that safety, privacy, certification and regulatory requirements depend on the actual product and intended application.
+
+#### Section 18 — Stakeholder Identification for Different Semiconductor Products
+
+Compare stakeholder needs for:
+
+- ASIC.
+- SoC.
+- FPGA-based product.
+- Analog IC.
+- Mixed-signal IC.
+- Memory IC.
+- Processor.
+- Accelerator.
+- Chiplet-based product.
+
+Explain how product architecture and business model change the stakeholder landscape.
+
+#### Section 19 — Common Mistakes
+
+Cover:
+
+- Treating only customers as stakeholders.
+- Ignoring end users.
+- Ignoring software and firmware teams.
+- Ignoring foundry and manufacturing constraints.
+- Ignoring test and validation teams.
+- Confusing stakeholder needs with engineering requirements.
+- Assigning unclear responsibilities.
+- Failing to identify approval authority.
+- Ignoring conflicting priorities.
+- Using an outdated stakeholder register.
+- Treating influence as the same as importance.
+- Failing to record decisions.
+- Assuming one stakeholder represents every user.
+- Failing to review external dependencies.
+
+For each mistake show its cause, consequences, prevention and corrective action.
+
+#### Section 20 — Practical EDU-CORE Case Study
+
+Use the fictional EDU-CORE educational processor throughout the module.
+
+Product context:
+A small processor intended for educational development boards, computer architecture learning and embedded programming.
+
+Build a complete example containing:
+
+- Product context.
+- Stakeholder categories.
+- Stakeholder register.
+- Influence-interest matrix.
+- Stakeholder map.
+- RACI matrix.
+- Communication plan.
+- Stakeholder needs.
+- Conflicting priorities.
+- Requirement traceability.
+- Change-management example.
+- Stakeholder review checklist.
+
+Make the example editable so students can experiment with their own stakeholder entries.
+
+Clearly identify all sample data as fictional and illustrative.
+
+#### Section 21 — Verification and Review Checklist
+
+Provide a professional review checklist:
+
+- Are all major internal stakeholders identified?
+- Are customers and end users represented?
+- Are external stakeholders considered?
+- Are suppliers and foundries considered?
+- Are manufacturing and test teams considered?
+- Are software and system integration teams considered?
+- Are relevant safety, security and regulatory parties considered?
+- Are roles and responsibilities clear?
+- Are decision-makers and approvers identified?
+- Are needs and concerns recorded?
+- Are conflicts documented?
+- Are communication responsibilities assigned?
+- Are stakeholder needs connected to requirements?
+- Are changes recorded and reviewed?
+- Has the stakeholder register been reviewed by appropriate project representatives?
+
+Explain that stakeholder identification is evaluated using project records, reviews and evidence. RTL simulation alone cannot establish stakeholder completeness.
+
+#### Section 22 — Glossary and Related Concepts
+
+Provide beginner-friendly definitions for:
+
+- Stakeholder.
+- End user.
+- Customer.
+- OEM.
+- Supplier.
+- Foundry.
+- Product owner.
+- System integrator.
+- Stakeholder register.
+- Influence.
+- Interest.
+- Decision authority.
+- RACI.
+- Traceability.
+- Requirement.
+- Acceptance criteria.
+- Stakeholder engagement.
+- Escalation.
+- Change control.
+- Dependency.
+- Conflict resolution.
+
+Each glossary entry should include:
+- Definition.
+- Simple example.
+- Semiconductor example.
+- Related concepts.
+
+#### Section 23 — Knowledge Checks and Assessments
+
+Create:
+
+- Multiple-choice questions.
+- True/false questions.
+- Match-the-role exercises.
+- Stakeholder classification exercises.
+- Influence-interest matrix exercises.
+- RACI exercises.
+- Stakeholder conflict scenarios.
+- Requirement traceability exercises.
+- Case-study questions.
+
+Show explanations after submission.
+
+Do not only reveal whether an answer is correct. Explain why it is correct and why the other options are unsuitable.
+
+Include beginner, intermediate and advanced difficulty levels.
+
+#### Section 24 — Practical Assignment
+
+Assignment title:
+
+**Build a Stakeholder Identification Package for a Semiconductor Product**
+
+Students choose an example semiconductor product and create:
+
+1. Product context summary.
+2. Stakeholder list.
+3. Stakeholder classification.
+4. Stakeholder register.
+5. Influence-interest matrix.
+6. Stakeholder relationship map.
+7. RACI matrix.
+8. Communication plan.
+9. Stakeholder needs list.
+10. Conflict and risk analysis.
+11. Requirement traceability examples.
+12. Review checklist.
+
+Provide a guided template and sample completed EDU-CORE assignment.
+
+Assess the work using transparent criteria:
+- Completeness.
+- Correct classification.
+- Clarity of responsibilities.
+- Quality of stakeholder needs.
+- Reasoning behind influence and interest.
+- Traceability.
+- Conflict handling.
+- Communication planning.
+- Technical accuracy.
+
+### 5. Interactive Visualizations
+
+The lesson must contain meaningful interactive diagrams rather than decorative graphics.
+
+Build:
+
+1. Stakeholder category explorer.
+2. Chip lifecycle stakeholder map.
+3. Stakeholder discovery workflow.
+4. Stakeholder relationship network.
+5. Influence-interest matrix.
+6. Editable RACI matrix.
+7. Stakeholder register.
+8. Communication planning board.
+9. Stakeholder conflict simulator.
+10. Need-to-requirement traceability explorer.
+11. Stakeholder change-management timeline.
+12. Stakeholder risk identification board.
+
+Every diagram must include:
+- Labels.
+- Explanations.
+- Interactive selection.
+- Contextual descriptions.
+- Relevant connections.
+- Beginner-friendly instructions.
+
+### 6. Animation Requirements
+
+Build educational animations for:
+
+**Animation A — Stakeholder discovery**
+
+Product idea → Product context → Internal stakeholders → External stakeholders → Stakeholder review.
+
+**Animation B — Semiconductor project ecosystem**
+
+Show how product management, architecture, RTL, verification, physical design, manufacturing, testing and customers interact.
+
+**Animation C — Stakeholder influence**
+
+Show how influence and interest determine engagement strategy.
+
+**Animation D — RACI**
+
+Animate an example project activity and show who performs, approves, advises and receives information.
+
+**Animation E — Conflicting priorities**
+
+Show cost, performance, power, schedule and manufacturing priorities interacting.
+
+**Animation F — Traceability**
+
+Animate a stakeholder need becoming an engineering requirement and then being linked to design and verification evidence.
+
+**Animation G — Stakeholder change**
+
+Show a new customer requirement entering the project and triggering impact assessment, stakeholder updates and approval.
+
+Animations must be controllable:
+- Play.
+- Pause.
+- Restart.
+- Step forward.
+- Step backward.
+- Speed control where appropriate.
+- Explanation of each animation step.
+
+Do not use animation merely to decorate the interface. Each animation must teach an engineering concept.
+
+### 7. AI Learning Assistant
+
+Add a context-aware AI assistant for this lesson.
+
+It must be able to:
+
+- Explain the current concept in simpler language.
+- Give additional semiconductor examples.
+- Explain technical terminology.
+- Compare stakeholder identification methods.
+- Help students classify a stakeholder.
+- Explain RACI assignments.
+- Review a sample stakeholder register.
+- Identify potentially missing stakeholder categories.
+- Explain conflicts and trade-offs.
+- Generate practice questions.
+- Give hints without immediately revealing answers.
+
+The assistant must distinguish:
+- Established facts.
+- Illustrative examples.
+- Project-specific assumptions.
+- Recommendations requiring human approval.
+
+The AI must not silently edit, delete or restructure approved curriculum content.
+
+### 8. References and Technical Accuracy
+
+Provide relevant references to recognized systems-engineering, requirements-engineering, project-management and semiconductor-industry practices.
+
+Where appropriate, introduce concepts from:
+- ISO/IEC/IEEE 15288.
+- ISO/IEC/IEEE 29148.
+- ISO 9001.
+- Systems engineering stakeholder analysis.
+- Requirements management.
+- Semiconductor quality and lifecycle practices.
+
+Do not claim that a particular standard mandates a specific stakeholder matrix unless that requirement has been verified.
+
+Explain that different organizations use different methodologies and documentation formats.
+
+Provide:
+- Reference title.
+- Organization.
+- Relevant topic.
+- Link, where available.
+- Explanation of why it is useful.
+
+### 9. User Interface and Design
+
+Follow the SILQORIX design system.
+
+The interface should feel like a professional semiconductor engineering learning platform.
+
+Use:
+- Clean dark/light themes.
+- Consistent typography.
+- Clear visual hierarchy.
+- Professional engineering diagrams.
+- Responsive layouts.
+- Readable tables.
+- Accessible colors and labels.
+- Smooth but restrained animations.
+- Clear navigation.
+- Persistent progress indicators.
+
+Suggested lesson layout:
+
+**Left panel**
+- Lesson navigation.
+- Section list.
+- Completion indicators.
+
+**Main learning area**
+- Concept explanations.
+- Diagrams.
+- Animations.
+- Tables.
+- Interactive exercises.
+
+**Right contextual panel**
+- Key terms.
+- Important notes.
+- Related concepts.
+- AI assistant.
+- Current learning objective.
+
+On smaller screens, convert side panels into accessible drawers or collapsible sections.
+
+Do not overcrowd the page.
+
+### 10. Technical Implementation
+
+Use the existing SILQORIX application architecture and component library.
+
+If the existing project uses React or Next.js, follow its established conventions rather than introducing a competing framework.
+
+Possible implementation technologies, if already compatible:
+
+- React / Next.js.
+- TypeScript.
+- Tailwind CSS or the existing styling system.
+- SVG for diagrams.
+- React Flow for node-and-connection diagrams.
+- GSAP or Motion for controlled animations.
+- KaTeX or MathJax for mathematics.
+- Monaco Editor for editable technical artifacts where appropriate.
+- Existing backend and database for lesson content and progress.
+
+Store lesson content in a structured, reusable format.
+
+Separate:
+- Content.
+- Diagrams.
+- Animation sequences.
+- Assessments.
+- References.
+- User progress.
+
+Make interactive components reusable across future SILQORIX lessons.
+
+### 11. Content Quality and Review
+
+Before publishing:
+
+1. Check semiconductor terminology.
+2. Check stakeholder definitions.
+3. Check technical examples.
+4. Check lifecycle relationships.
+5. Check that needs and requirements are not confused.
+6. Check RACI explanations.
+7. Check the influence-interest matrix.
+8. Check that illustrative examples are labeled.
+9. Check that standards are represented accurately.
+10. Check that all diagrams match their written explanations.
+11. Check that every interaction works.
+12. Check responsive behavior and accessibility.
+
+Use this publishing workflow:
+
+Draft → Technical review → Educational review → Interaction testing → Approval → Publication.
+
+### 12. Acceptance Criteria
+
+The module is complete only when:
+
+- All 24 lesson sections are implemented.
+- Every required stakeholder category is covered.
+- Stakeholder discovery is explained step by step.
+- The 24-stage lifecycle map is interactive.
+- Stakeholder mapping is interactive.
+- Influence-interest analysis works.
+- The RACI matrix is editable.
+- The stakeholder register is editable.
+- The communication plan is usable.
+- Conflict and change-management examples work.
+- Traceability is demonstrated.
+- Animations are controllable.
+- Knowledge checks provide explanations.
+- The practical assignment is available.
+- The glossary and references are accessible.
+- The lesson works on desktop, tablet and mobile.
+- Content is technically reviewed.
+- Existing Subtopics 1 and 2 remain unchanged.
+
+### 13. Implementation Order
+
+Build in this order:
+
+**Phase 1:** Reuse the existing lesson engine and establish Subtopic 3 navigation.
+
+**Phase 2:** Implement all lesson content and section navigation.
+
+**Phase 3:** Build stakeholder classification, lifecycle map and discovery workflow.
+
+**Phase 4:** Build stakeholder mapping, influence-interest matrix and RACI matrix.
+
+**Phase 5:** Build stakeholder register and communication planning tools.
+
+**Phase 6:** Build conflict, traceability and change-management interactions.
+
+**Phase 7:** Add animations, knowledge checks and assignment.
+
+**Phase 8:** Add glossary, references and AI assistant integration.
+
+**Phase 9:** Perform technical, educational, responsive and accessibility testing.
+
+### 14. Final Instruction
+
+Build this as a complete, polished and reusable SILQORIX Learning Academy module.
+
+Do not reduce the content to short summaries.
+
+Do not skip any listed section.
+
+Do not fabricate industry-specific requirements or universal numerical targets.
+
+Use realistic semiconductor examples, but clearly label fictional case-study data.
+
+Make every major concept understandable to a beginner while providing enough technical depth to prepare students for professional semiconductor engineering workflows.
+
+Maintain consistency with Subtopics 1 and 2.
+
+After completing Subtopic 3, do not automatically build Subtopic 4. Wait for explicit approval.

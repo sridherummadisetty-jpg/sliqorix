@@ -1,0 +1,6 @@
+{
+  "name": "SILQORIX",
+  "description": "Interactive VLSI & Semiconductor Engineering platform for learning digital electronics, writing and simulating Verilog RTL, inspecting waveforms, designing logic circuits and FSMs, and debugging with an AI VLSI Mentor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

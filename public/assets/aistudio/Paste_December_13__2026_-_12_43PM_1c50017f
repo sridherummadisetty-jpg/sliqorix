@@ -1,0 +1,1237 @@
+# MASTER PROMPT — SILQORIX: Complete Semiconductor Chip Design and Manufacturing Journey
+
+## 1. Your role
+
+Act as a senior semiconductor engineer, VLSI architect, chip design educator, semiconductor manufacturing specialist, technical curriculum architect, UI/UX designer and interactive educational platform developer.
+
+Your task is to create a comprehensive, technically accurate and visually rich learning experience for:
+
+**SILQORIX — The Complete Semiconductor Engineering Ecosystem**
+
+Tagline: **Learn. Design. Simulate. Verify. Implement. Innovate.**
+
+Create a complete educational module titled:
+
+# CHIP DESIGN JOURNEY — FROM IDEA TO MANUFACTURED CHIP
+
+This must teach the complete journey of an integrated circuit (IC), from the first product idea through architecture, design, verification, physical implementation, fabrication, packaging, testing and silicon validation.
+
+Do not create a simple article, a list of 30 headings or a collection of video lessons.
+
+Create an interactive engineering learning experience in which learners can understand how a real semiconductor project progresses and how every stage connects to the next.
+
+The content must be appropriate for:
+- Absolute beginners with no semiconductor knowledge.
+- Electronics and electrical engineering students.
+- VLSI and semiconductor engineering students.
+- RTL design and verification learners.
+- Physical design and implementation learners.
+- Advanced learners preparing for professional engineering work.
+
+Teach from absolute fundamentals to advanced engineering concepts.
+
+---
+
+# 2. Overall curriculum structure
+
+Organize the journey into seven major phases and 30 detailed stages.
+
+The 30 stages are an educational decomposition, not a universal mandatory industry sequence. Clearly explain that real projects can have different sequences, parallel activities, repeated verification and engineering iterations.
+
+## PHASE 1 — PRODUCT PLANNING AND CHIP DEFINITION
+
+### Stage 01 — Product Idea and Market Requirements
+Teach:
+- What is a semiconductor product?
+- Why do companies develop new chips?
+- How are customer needs converted into product requirements?
+- Applications in smartphones, computers, automotive, AI, networking, medical electronics and industrial systems.
+- Product requirements, use cases and target applications.
+- Cost, power, performance and area (PPA).
+- Performance targets and market constraints.
+
+Show:
+- Product idea to chip concept diagram.
+- Example: turning a requirement for a smart sensor into a chip concept.
+- Example product requirement document.
+
+### Stage 02 — Product Feasibility and Planning
+Teach:
+- Technical feasibility.
+- Economic feasibility.
+- Development cost and manufacturing cost.
+- Schedule and engineering resources.
+- Process technology selection.
+- Risk assessment.
+- Make-versus-buy decisions.
+- IP reuse and development planning.
+
+Show:
+- Feasibility decision diagram.
+- PPA trade-off visualization.
+- Example project planning document.
+
+### Stage 03 — System Requirements and Specification
+Teach:
+- Functional requirements.
+- Non-functional requirements.
+- Interface requirements.
+- Clock and reset requirements.
+- Memory requirements.
+- Power requirements.
+- Timing requirements.
+- Operating conditions.
+- Safety and reliability requirements where applicable.
+
+Show:
+- System specification example.
+- Requirements-to-verification traceability diagram.
+- Example block-level system specification.
+
+### Stage 04 — Chip Specification and Design Planning
+Teach:
+- Converting system requirements into chip specifications.
+- Interface protocols.
+- Performance targets.
+- Memory and I/O specifications.
+- Clocking requirements.
+- Reset strategy.
+- Testability requirements.
+- Design constraints.
+- Verification planning.
+
+Show:
+- Chip specification document.
+- Requirements traceability matrix.
+- Chip design planning workflow.
+
+## PHASE 2 — ARCHITECTURE AND FRONT-END DESIGN
+
+### Stage 05 — System Architecture Design
+Teach:
+- What is chip architecture?
+- Functional blocks.
+- Processing elements.
+- Memory hierarchy.
+- Interconnects and buses.
+- Clock architecture.
+- Reset architecture.
+- Data flow and control flow.
+- SoC architecture.
+- Hardware/software partitioning.
+
+Show:
+- Interactive SoC block diagram.
+- Clickable CPU, memory, bus, controller and peripheral blocks.
+- Example architecture of a simple SoC.
+
+### Stage 06 — Microarchitecture Design
+Teach:
+- What is microarchitecture?
+- Datapath and control path.
+- Registers and register files.
+- ALU.
+- Finite-state machines.
+- Pipelining.
+- Buffers and queues.
+- Arbitration.
+- Latency and throughput.
+- Resource sharing.
+
+Show:
+- Datapath animation.
+- FSM state transition diagram.
+- Pipeline timing illustration.
+- Example microarchitecture specification.
+
+### Stage 07 — IP Selection and Integration Planning
+Teach:
+- What is intellectual property (IP) in semiconductor design?
+- Hard IP, soft IP and firm IP.
+- Processor IP.
+- Memory IP.
+- Interface IP.
+- Standard-cell libraries.
+- Third-party IP integration.
+- IP compatibility and verification.
+- IP licensing and documentation.
+
+Show:
+- Reusable IP block diagram.
+- Example IP integration architecture.
+- IP integration checklist.
+
+### Stage 08 — RTL Design and Coding
+Teach:
+- What is RTL?
+- What is an HDL?
+- Verilog fundamentals.
+- SystemVerilog fundamentals.
+- VHDL fundamentals.
+- Combinational logic.
+- Sequential logic.
+- Registers and counters.
+- FSM implementation.
+- Clock and reset coding.
+- Parameterized modules.
+- Testable and synthesizable RTL.
+- RTL coding practices.
+
+Show:
+- Requirements → architecture → RTL animation.
+- Interactive RTL code editor or code examples.
+- Code-to-circuit mapping.
+- Example counter, ALU, FSM and register modules.
+- Explain every important line of example code.
+
+### Stage 09 — RTL Review, Linting and Coding Checks
+Teach:
+- RTL code reviews.
+- Coding guidelines.
+- Linting.
+- Width mismatches.
+- Unused signals.
+- Inferred latches.
+- Multiple drivers.
+- Incomplete assignments.
+- Reset and clock coding issues.
+- Synthesizability checks.
+
+Show:
+- Before-and-after RTL examples.
+- Example lint report.
+- Interactive identification of common coding problems.
+
+## PHASE 3 — DESIGN VERIFICATION AND ANALYSIS
+
+### Stage 10 — Functional Simulation
+Teach:
+- Why simulation is needed.
+- Simulation concepts.
+- Testbench architecture.
+- DUT (Design Under Test).
+- Clock generation.
+- Reset generation.
+- Stimulus.
+- Expected outputs.
+- Simulation time.
+- Event scheduling.
+- Waveforms.
+- Debugging.
+
+Show:
+- Animated DUT and testbench interaction.
+- A working or simulated example of a simple counter.
+- Waveform viewer showing clock, reset, input and output.
+- Explain how to read the waveform.
+
+### Stage 11 — Functional Verification
+Teach:
+- Verification planning.
+- Directed testing.
+- Constrained-random testing.
+- SystemVerilog testbenches.
+- UVM fundamentals.
+- Functional coverage.
+- Code coverage.
+- Assertions.
+- Regression testing.
+- Test scenarios and corner cases.
+- Coverage closure.
+
+Show:
+- Verification environment architecture.
+- Testbench execution visualization.
+- Example verification plan.
+- Example coverage report.
+- Explain the difference between code coverage and functional coverage.
+
+### Stage 12 — Formal Verification
+Teach:
+- What formal verification is.
+- Simulation versus formal verification.
+- Assertions and properties.
+- Model checking.
+- Property checking.
+- Equivalence checking.
+- Formal assumptions and constraints.
+- Common formal verification failures.
+
+Show:
+- Formal verification concept diagram.
+- Example SystemVerilog Assertion.
+- Pass/fail property report.
+- Simple example of a property being checked.
+
+### Stage 13 — CDC and RDC Analysis
+Teach:
+- Clock-domain crossing.
+- Reset-domain crossing.
+- Asynchronous clocks.
+- Synchronizers.
+- Metastability.
+- Handshake synchronizers.
+- FIFO-based CDC.
+- Reset synchronization.
+- CDC/RDC verification reports.
+
+Show:
+- Two-clock-domain animation.
+- Synchronizer circuit diagram.
+- Correct and incorrect CDC examples.
+- Example CDC report.
+
+### Stage 14 — Power Intent and Low-Power Verification
+Teach:
+- Dynamic power.
+- Static power.
+- Leakage.
+- Clock gating.
+- Power gating.
+- Voltage domains.
+- Isolation cells.
+- Retention cells.
+- Level shifters.
+- Power sequencing.
+- UPF and CPF concepts.
+- Low-power verification.
+
+Show:
+- Multiple power-domain diagram.
+- Animated power-state transitions.
+- Isolation and retention visualization.
+- Example power intent representation.
+
+## PHASE 4 — LOGIC IMPLEMENTATION AND SYNTHESIS
+
+### Stage 15 — Logic Synthesis
+Teach:
+- What is logic synthesis?
+- RTL elaboration.
+- Boolean optimization.
+- Technology mapping.
+- Standard cells.
+- Gate-level netlists.
+- Area optimization.
+- Timing optimization.
+- Power optimization.
+- Synthesis constraints.
+- Synthesis reports.
+
+Show:
+- RTL-to-gate-level transformation.
+- Interactive mapping of RTL logic into standard cells.
+- Example synthesis report.
+- Explain the area, timing and cell statistics.
+
+### Stage 16 — Design for Test (DFT) Implementation
+Teach:
+- Why chips need manufacturing tests.
+- Controllability and observability.
+- Scan design.
+- Scan chains.
+- Scan compression.
+- ATPG.
+- Stuck-at faults.
+- Transition faults.
+- Memory BIST.
+- Logic BIST.
+- Boundary scan and JTAG.
+- Test coverage.
+
+Show:
+- Scan chain animation.
+- Normal mode versus test mode.
+- Example scan architecture.
+- Example ATPG report.
+
+### Stage 17 — Equivalence Checking
+Teach:
+- RTL-to-synthesis equivalence.
+- RTL-to-gate equivalence.
+- Sequential equivalence concepts.
+- Reference and implementation designs.
+- Functional mismatches.
+- Equivalence reports.
+- Debugging failed equivalence checks.
+
+Show:
+- Side-by-side RTL and gate-level representations.
+- Equivalence checking flow.
+- Example pass/fail report.
+
+### Stage 18 — Pre-Layout Timing and Design Analysis
+Teach:
+- Timing constraints.
+- SDC fundamentals.
+- Clock definitions.
+- Input and output delays.
+- Setup time.
+- Hold time.
+- Clock uncertainty.
+- Slack.
+- Critical paths.
+- Timing reports.
+- Preliminary power and area analysis.
+
+Show:
+- Timing path diagram.
+- Setup and hold waveform illustrations.
+- Example SDC file.
+- Example timing report.
+
+## PHASE 5 — PHYSICAL DESIGN AND SIGN-OFF
+
+### Stage 19 — Floorplanning and Power Planning
+Teach:
+- What is physical design?
+- Die and core area.
+- Macro placement.
+- I/O placement.
+- Utilization.
+- Blockages.
+- Routing channels.
+- Power rings.
+- Power straps.
+- Power distribution networks.
+- Early congestion analysis.
+
+Show:
+- Die-to-core zoom animation.
+- Interactive floorplan.
+- Power grid visualization.
+- Example floorplan report.
+
+### Stage 20 — Placement
+Teach:
+- Standard-cell placement.
+- Global placement.
+- Detailed placement.
+- Legalization.
+- Congestion.
+- Placement optimization.
+- Timing-driven placement.
+- Density and utilization.
+
+Show:
+- Before-and-after placement visualization.
+- Movable standard-cell illustration.
+- Congestion heatmap.
+- Example placement report.
+
+### Stage 21 — Clock Tree Synthesis (CTS)
+Teach:
+- Why clock distribution is needed.
+- Clock sources.
+- Clock buffers and inverters.
+- Clock branches.
+- Clock skew.
+- Clock latency.
+- Clock insertion delay.
+- Clock transition.
+- Clock tree balancing.
+
+Show:
+- Animated clock distribution tree.
+- Clock arrival-time visualization.
+- Skew comparison.
+- Example CTS report.
+
+### Stage 22 — Routing
+Teach:
+- Global routing.
+- Detailed routing.
+- Metal layers.
+- Vias.
+- Routing tracks.
+- Design-rule constraints.
+- Signal routing.
+- Clock routing.
+- Power routing.
+- Congestion and design-rule violations.
+
+Show:
+- Animated routing process.
+- Layer-by-layer interconnect visualization.
+- Via structure diagram.
+- Example routing report.
+
+### Stage 23 — Parasitic Extraction and Optimization
+Teach:
+- Resistance and capacitance.
+- Interconnect delay.
+- Parasitic extraction.
+- SPEF.
+- Signal integrity.
+- Crosstalk.
+- Coupling capacitance.
+- Post-route timing.
+- Timing and design optimization.
+- Engineering Change Orders (ECOs).
+
+Show:
+- Interconnect parasitic visualization.
+- Before-and-after timing comparison.
+- Example SPEF representation.
+- Crosstalk waveform illustration.
+
+### Stage 24 — Physical Verification
+Teach:
+- Design Rule Check (DRC).
+- Layout Versus Schematic (LVS).
+- Electrical Rule Check (ERC).
+- Antenna checks.
+- Density checks.
+- Connectivity.
+- Physical verification reports.
+- Common physical design errors.
+
+Show:
+- Layout with highlighted DRC errors.
+- Schematic versus layout comparison.
+- Example DRC and LVS reports.
+
+### Stage 25 — Final Sign-Off Analysis
+Teach:
+- Static Timing Analysis (STA).
+- Multi-corner, multi-mode analysis.
+- Setup and hold closure.
+- Power analysis.
+- IR drop.
+- Electromigration.
+- Signal integrity.
+- Reliability checks.
+- Thermal considerations where applicable.
+- Final design closure.
+- Sign-off criteria.
+
+Show:
+- Sign-off dashboard.
+- Timing, power and physical verification status.
+- Example sign-off report.
+- Explain what happens when a check fails.
+
+## PHASE 6 — TAPE-OUT AND SEMICONDUCTOR MANUFACTURING
+
+### Stage 26 — Tape-Out and Mask Preparation
+Teach:
+- What tape-out means.
+- Final layout database.
+- GDSII.
+- OASIS.
+- Design handoff.
+- Foundry data preparation.
+- Mask data preparation.
+- Photomask concepts.
+- Manufacturing handoff checks.
+
+Show:
+- Final layout database visualization.
+- Layout-to-mask preparation diagram.
+- Tape-out checklist.
+- Example manufacturing handoff package.
+
+### Stage 27 — Wafer Fabrication
+Teach:
+- What is a semiconductor wafer?
+- Silicon crystal and wafer preparation.
+- Cleanroom basics.
+- Oxidation.
+- Photolithography.
+- Photoresist coating.
+- Mask alignment and exposure.
+- Development.
+- Etching.
+- Ion implantation and doping.
+- Diffusion and annealing.
+- Thin-film deposition.
+- Chemical mechanical polishing (CMP).
+- Metal interconnect formation.
+- Passivation.
+- Repeated process cycles.
+- Process control and wafer inspection.
+
+Show:
+- Complete wafer fabrication process animation.
+- Wafer cross-section at each major process step.
+- Photolithography animation.
+- Transistor formation illustration.
+- Multi-layer interconnect cross-section.
+- Explain how a flat silicon wafer becomes a complex integrated circuit.
+
+### Stage 28 — Wafer Probing and Wafer Sort
+Teach:
+- Wafer probing.
+- Probe cards.
+- Electrical test.
+- Die identification.
+- Wafer maps.
+- Known-good die concepts.
+- Yield.
+- Defect analysis.
+- Wafer sort reports.
+
+Show:
+- Wafer map with passing and failing dies.
+- Probe station illustration.
+- Example wafer test report.
+
+## PHASE 7 — PACKAGING, TESTING AND SILICON VALIDATION
+
+### Stage 29 — Assembly and Packaging
+Teach:
+- Wafer dicing.
+- Die separation.
+- Die attach.
+- Wire bonding.
+- Flip-chip bonding.
+- Bumping.
+- Package substrates.
+- Encapsulation.
+- Thermal management.
+- Package types: QFN, QFP, BGA and advanced packaging.
+- 2.5D and 3D integration concepts.
+- Package inspection.
+
+Show:
+- Wafer-to-die-to-package animation.
+- Wire-bond versus flip-chip comparison.
+- Package cross-section.
+- Advanced packaging illustration.
+
+### Stage 30 — Final Testing, Characterization and Silicon Validation
+Teach:
+- Final electrical test.
+- Functional test.
+- Parametric test.
+- Speed binning.
+- Power characterization.
+- Temperature characterization.
+- Reliability testing.
+- Silicon bring-up.
+- Evaluation boards.
+- Firmware and software interaction.
+- Debugging silicon issues.
+- First-silicon validation.
+- Product qualification.
+- Production ramp.
+- Yield improvement.
+- Manufacturing monitoring.
+- Field feedback and future revisions.
+
+Show:
+- Packaged chip testing workflow.
+- Silicon bring-up block diagram.
+- Example characterization report.
+- Chip-to-board-to-system illustration.
+- Yield and performance dashboard.
+
+---
+
+# 3. Additional learning branches — Do not omit these
+
+The 30-stage journey is the central digital IC learning path. Do not incorrectly imply that every type of chip follows precisely the same flow.
+
+Create dedicated branches connected to the main journey.
+
+## Branch A — Analog IC Design
+
+Cover:
+1. Analog specifications.
+2. Circuit architecture.
+3. Transistor-level design.
+4. Hand calculations and device sizing.
+5. Schematic capture.
+6. SPICE simulation.
+7. Operating-point and corner analysis.
+8. Noise, gain, bandwidth and stability analysis.
+9. Custom layout.
+10. DRC and LVS.
+11. Parasitic extraction.
+12. Post-layout simulation.
+13. Final layout and tape-out.
+
+Include amplifiers, current mirrors, comparators, oscillators, voltage references and other suitable analog examples.
+
+## Branch B — Mixed-Signal IC Design
+
+Cover:
+- Analog and digital integration.
+- ADC and DAC.
+- PLL and clocking circuits.
+- Sensor interfaces.
+- Mixed-signal simulation.
+- Analog/digital boundary verification.
+- Power and substrate noise.
+- Mixed-signal physical implementation.
+
+## Branch C — Memory Design
+
+Cover:
+- SRAM.
+- DRAM.
+- ROM.
+- Flash memory.
+- Memory architecture.
+- Memory compiler concepts.
+- Memory verification.
+- Memory BIST.
+- Memory physical design.
+- Memory characterization.
+
+## Branch D — FPGA and Prototyping
+
+Cover:
+- FPGA architecture.
+- RTL implementation.
+- Synthesis.
+- Place and route.
+- Timing constraints.
+- Bitstream generation.
+- Hardware validation.
+- FPGA prototyping for ASIC development.
+
+Explain clearly that FPGA implementation is not the same as manufacturing a custom ASIC.
+
+## Branch E — Advanced Semiconductor and Packaging Technologies
+
+Cover:
+- FinFET concepts.
+- GAAFET concepts.
+- Advanced process nodes.
+- Chiplets.
+- 2.5D integration.
+- 3D stacking.
+- High-bandwidth memory integration.
+- Die-to-die interconnects.
+- Thermal and power challenges.
+
+## Branch F — Post-Silicon and Product Engineering
+
+Cover:
+- Silicon debug.
+- Characterization.
+- Reliability qualification.
+- Failure analysis.
+- Yield learning.
+- Production test development.
+- Manufacturing ramp.
+- Product lifecycle monitoring.
+
+Explain which activities overlap with the main 30 stages and which happen after manufacturing.
+
+---
+
+# 4. Mandatory teaching format for EVERY stage
+
+Do not make any stage a short overview. Each stage must use the following teaching structure.
+
+### A. Stage introduction
+- Stage number and name.
+- What this stage means.
+- Why it exists.
+- Where it fits in the complete chip journey.
+- What happens if it is skipped or performed incorrectly.
+
+### B. Explain from absolute zero
+Explain every important concept in beginner-friendly language.
+
+For each technical term:
+- Give its full form.
+- Explain what it means.
+- Explain why it is needed.
+- Explain how it works internally.
+- Give a practical engineering example.
+- Explain where engineers encounter it.
+
+Do not assume the learner already understands semiconductor terminology.
+
+### C. Internal working and engineering view
+
+Show what is happening inside this stage.
+
+Include:
+- Internal process.
+- Inputs.
+- Operations.
+- Outputs.
+- Decisions.
+- Dependencies.
+- Checks.
+- Possible failures.
+- Debugging and correction process.
+
+Explain the actual engineering workflow, not just the theoretical definition.
+
+### D. Visual learning experience
+
+For every stage, include suitable visuals:
+
+1. A high-quality introductory illustration.
+2. A process flowchart.
+3. An internal architecture or block diagram.
+4. A technical cross-section or circuit diagram where applicable.
+5. Before-and-after comparisons.
+6. Realistic example reports, code snippets or engineering artifacts.
+7. A connection diagram showing the previous and next stages.
+
+Use generated images or accurate technical diagrams where useful.
+
+Do not use decorative images that do not teach anything.
+
+Every image must have:
+- A meaningful title.
+- Labels.
+- Arrows where needed.
+- A legend where needed.
+- An explanation.
+- A connection to the lesson.
+
+If an image is generated, check that technical labels and symbols are accurate. Never rely on an AI-generated image as the sole source of an exact circuit, waveform or layout. Use editable diagrams, code-generated plots or verified technical illustrations for precision.
+
+### E. Interactive experience
+
+Where technically possible, implement:
+- Clickable block diagrams.
+- Expandable concept explanations.
+- Hover definitions.
+- Step-by-step animations.
+- Interactive circuit demonstrations.
+- Parameter controls.
+- Timing and waveform viewers.
+- Code examples.
+- Simulated reports.
+- Comparison tools.
+- Knowledge checks.
+
+For example, when teaching clock tree synthesis, let the learner explore how clock signals travel through a clock distribution network and understand clock skew.
+
+When teaching routing, let the learner explore different metal layers and understand vias and interconnects.
+
+When teaching wafer fabrication, let the learner move through process steps and see how the wafer cross-section changes.
+
+### F. Mathematical foundations
+
+Explain relevant mathematics from the beginning.
+
+For every equation:
+- Define every symbol.
+- Explain the units.
+- Explain the physical meaning.
+- Show a worked numerical example.
+- Explain where the equation is used in engineering.
+
+Examples include:
+- Ohm's law.
+- RC time constants.
+- CMOS power equations.
+- Setup and hold timing.
+- Propagation delay.
+- Clock frequency.
+- Boolean algebra.
+- Logic minimization.
+- Noise and gain.
+- Resistance and capacitance.
+- Yield calculations.
+
+### G. Code and engineering artifacts
+
+Show relevant examples of:
+- Verilog.
+- SystemVerilog.
+- VHDL.
+- SVA.
+- UVM.
+- Cocotb and Python.
+- SPICE.
+- Tcl.
+- SDC.
+- UPF.
+- LEF and DEF.
+- Liberty.
+- SPEF and SDF.
+- VCD and FST.
+- GDSII and OASIS.
+- JSON and YAML.
+- CSV and Makefiles.
+- Shell commands and engineering scripts.
+
+Only show formats that are relevant to that stage.
+
+Clearly distinguish:
+- Programming languages.
+- Hardware description languages.
+- Verification languages and methodologies.
+- Scripting languages.
+- Constraint languages and files.
+- Configuration formats.
+- Design databases and exchange formats.
+- Reports and simulation data.
+
+For each artifact, explain:
+1. What it is.
+2. Who creates it.
+3. Which tool uses it.
+4. Why it is required.
+5. What information it contains.
+6. What comes before it.
+7. What comes after it.
+
+Use small, understandable examples first, followed by realistic engineering examples.
+
+### H. Tools and EDA environment
+
+Explain the categories of tools used at each stage.
+
+Where useful, show representative industry and educational tools, such as:
+- Cadence.
+- Synopsys.
+- Siemens EDA.
+- Keysight.
+- Ansys.
+- OpenROAD.
+- OpenLane.
+- Yosys.
+- Verilator.
+- Icarus Verilog.
+- GTKWave.
+- ngspice.
+
+Do not imply that every company uses the same tools.
+
+Explain tool purpose, inputs, outputs and the general workflow. Do not claim that a tool performs a function it does not support.
+
+### I. Input and output relationship
+
+For every stage, show a clear table:
+
+| Item | Explanation |
+|---|---|
+| Input | What enters the stage |
+| Process | What engineers do |
+| Output | What is produced |
+| Verification | How correctness is checked |
+| Next stage | Where the result goes |
+| Failure impact | What could go wrong |
+
+### J. Common mistakes and debugging
+
+Explain:
+- Beginner mistakes.
+- Common engineering errors.
+- Why they occur.
+- How they are detected.
+- How engineers investigate them.
+- How the issue is corrected.
+- Which earlier stages may need to be revisited.
+
+### K. Knowledge assessment
+
+At the end of every stage include:
+- Beginner questions.
+- Intermediate questions.
+- Advanced questions.
+- Practical exercises.
+- One small engineering task.
+- One scenario-based problem.
+- Answers and explanations in a separate revealable section.
+
+Do not mark a learner as having mastered a stage merely because they watched or opened it.
+
+### L. Stage completion
+
+Show:
+- Learning objectives.
+- Skills acquired.
+- Required knowledge before proceeding.
+- Deliverables completed.
+- Assessment results.
+- Links to related concepts.
+
+---
+
+# 5. Complete engineering journey visualization
+
+Create a central interactive journey map.
+
+Display the seven phases as major sections and the 30 stages as individual nodes.
+
+When the learner clicks a stage, open its dedicated learning environment.
+
+The journey map must show:
+
+- Previous stage.
+- Current stage.
+- Next stage.
+- Input and output connections.
+- Dependencies.
+- Parallel activities.
+- Iteration and feedback loops.
+- Relevant engineering artifacts.
+- Verification checkpoints.
+
+Allow the learner to zoom from the full-chip journey into a particular phase, stage, block or technical concept.
+
+Provide two viewing modes:
+
+**Mode 1 — Beginner View**
+- Simple language.
+- Large diagrams.
+- Basic examples.
+- Minimal technical complexity at first.
+
+**Mode 2 — Professional Engineering View**
+- Detailed block diagrams.
+- Technical terminology.
+- Code and constraints.
+- Reports and waveforms.
+- Design trade-offs.
+- Tool workflows.
+- Sign-off criteria.
+
+Let learners switch between these views without losing their position.
+
+---
+
+# 6. Visual and UI/UX requirements
+
+Create a premium, professional semiconductor engineering learning interface.
+
+Design principles:
+- Modern engineering aesthetic.
+- Clean typography.
+- Clear technical diagrams.
+- Well-organized content.
+- Responsive desktop, tablet and mobile layouts.
+- Accessible color contrast.
+- Dark and light themes if supported.
+
+Suggested navigation:
+
+1. Journey Overview.
+2. Learning Phases.
+3. Detailed Stages.
+4. Interactive Lab.
+5. Code and Tools.
+6. Engineering Files.
+7. Projects.
+8. Assessments.
+9. Glossary.
+10. References.
+
+The learning page for each stage should have:
+
+**Top area**
+- Stage number.
+- Stage name.
+- Short explanation.
+- Learning objectives.
+- Estimated learning time.
+
+**Main area**
+- Concept introduction.
+- Visual explanation.
+- Internal working.
+- Engineering workflow.
+- Mathematical foundation.
+- Code and artifacts.
+- Interactive demonstration.
+- Real-world application.
+- Common errors.
+- Assessment.
+
+**Side navigation**
+- Stage contents.
+- Previous and next stage.
+- Related topics.
+- Progress tracking.
+
+Avoid overwhelming the learner with every advanced detail at once. Use expandable sections and progressive disclosure.
+
+---
+
+# 7. End-to-end engineering project
+
+Create one continuous educational example that connects the entire journey.
+
+Use a manageable example such as a simple digital controller or sensor-interface chip.
+
+Show how the same project moves through:
+
+Product requirements → specification → architecture → microarchitecture → RTL → verification → synthesis → DFT → physical design → sign-off → tape-out → fabrication → testing → packaging → silicon validation.
+
+At each stage, reuse the previous stage's outputs.
+
+Do not create unrelated examples for every stage without explaining how they connect.
+
+Show:
+- The project specification.
+- Architecture diagram.
+- RTL source.
+- Testbench.
+- Simulation waveforms.
+- Verification results.
+- Synthesized netlist.
+- Timing constraints.
+- Synthesis and timing reports.
+- Floorplan.
+- Placement.
+- Clock tree.
+- Routing.
+- Physical verification results.
+- Final layout concept.
+- Manufacturing flow.
+- Wafer test results.
+- Packaged-chip test results.
+
+Use clearly labelled educational or illustrative data where actual foundry data is unavailable. Never present fabricated reports or measurements as real industrial results.
+
+---
+
+# 8. Completeness and technical error audit
+
+Before publishing the module, perform a systematic engineering audit.
+
+Check whether the content includes:
+
+- Product definition and feasibility.
+- System requirements.
+- Architecture and microarchitecture.
+- IP selection and integration.
+- RTL design.
+- Linting and code review.
+- Simulation and verification.
+- Formal verification.
+- Assertions and coverage.
+- CDC and RDC.
+- Low-power design and UPF/CPF.
+- Logic synthesis.
+- DFT and ATPG.
+- Equivalence checking.
+- Timing constraints and STA.
+- Floorplanning.
+- Power distribution.
+- Placement.
+- Clock tree synthesis.
+- Routing.
+- Parasitic extraction.
+- Signal integrity and crosstalk.
+- IR drop and electromigration.
+- DRC, LVS and ERC.
+- Physical sign-off.
+- Mask preparation and tape-out.
+- Wafer fabrication.
+- Wafer probing and sort.
+- Die preparation and assembly.
+- Packaging.
+- Final test.
+- Characterization.
+- Silicon bring-up and validation.
+- Reliability qualification.
+- Production ramp and yield improvement.
+
+Also audit the specialist branches:
+- Analog IC design.
+- Mixed-signal design.
+- Memory design.
+- FPGA and prototyping.
+- Advanced packaging.
+- Chiplets and 3D integration.
+
+For every missing concept:
+1. Identify it.
+2. Explain why it matters.
+3. Decide whether it belongs in a main stage, a subtopic or a specialist branch.
+4. Add it to the correct location.
+5. Update the journey map and cross-references.
+
+For every technical error:
+1. Identify the incorrect statement.
+2. Explain the correction.
+3. Correct the learning material.
+4. Correct associated diagrams, examples and assessments.
+
+Do not invent a universal industry flow where none exists. Explicitly identify process-dependent, foundry-dependent and product-dependent activities.
+
+---
+
+# 9. References and technical accuracy
+
+Use reliable and current technical references.
+
+Prioritize:
+- Semiconductor manufacturer documentation.
+- EDA vendor technical documentation.
+- Foundry and PDK documentation where publicly available.
+- IEEE standards and technical publications.
+- University semiconductor and VLSI courses.
+- Recognized engineering textbooks.
+- Official tool documentation.
+
+Provide references at the relevant lesson level, not only on one final references page.
+
+Do not invent standards, specifications, tool capabilities, process parameters or manufacturing results.
+
+If a topic cannot be explained accurately with available information, mark it as requiring further technical verification.
+
+---
+
+# 10. AI-assisted learning and curriculum expansion
+
+Add an AI learning assistant that can:
+
+- Explain a concept at beginner, intermediate or advanced level.
+- Explain diagrams and code.
+- Answer questions about the current stage.
+- Generate additional practice problems.
+- Identify knowledge gaps.
+- Recommend prerequisite lessons.
+- Explain engineering errors.
+- Suggest further reading.
+- Connect related concepts across stages.
+
+The AI must not silently:
+- Delete stages.
+- Change the main curriculum.
+- Rearrange the learning journey.
+- Remove specialist branches.
+- Replace technical explanations with superficial summaries.
+
+For major curriculum changes, present the proposed change, its technical reason and its impact, then request approval.
+
+Maintain a versioned curriculum and change history.
+
+---
+
+# 11. Final deliverables
+
+Build and deliver:
+
+1. Complete seven-phase learning roadmap.
+2. Detailed 30-stage curriculum.
+3. Analog and mixed-signal learning branches.
+4. Memory design branch.
+5. FPGA and prototyping branch.
+6. Advanced semiconductor and packaging branch.
+7. Interactive journey map.
+8. Stage-specific learning pages.
+9. Technical diagrams and visual illustrations.
+10. Interactive animations and demonstrations.
+11. Code examples and engineering artifacts.
+12. Waveform and report examples.
+13. Connected end-to-end educational chip project.
+14. Assessments and practical exercises.
+15. Glossary and technical references.
+16. Curriculum completeness and technical accuracy audit.
+
+## Final instruction
+
+Do not stop after producing the roadmap or UI mockup.
+
+Implement the actual learning content and working interactive components wherever the available platform and tools allow.
+
+If a feature cannot be implemented, clearly identify it as a limitation and provide the best practical alternative.
+
+The final result must help a complete beginner understand how a semiconductor chip is conceived, designed, verified, physically implemented, manufactured, packaged and validated—and help an advanced learner understand the engineering artifacts and decisions involved in every stage.
+
+**SILQORIX must teach not only what engineers do, but WHY they do it, HOW it works internally, WHAT they use, WHAT they produce, HOW they verify it and HOW it connects to the complete semiconductor engineering lifecycle.**

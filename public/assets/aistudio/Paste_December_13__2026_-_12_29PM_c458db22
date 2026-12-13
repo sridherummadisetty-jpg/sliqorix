@@ -1,0 +1,1386 @@
+# SILQORIX LEARNING ACADEMY
+# COMPLETE WEBSITE IMPLEMENTATION PROMPT
+## Lesson: Product Concept and Vision
+### Adaptive Interface | Interactive Learning | Visual Explanations | Engineering Simulations
+
+---
+
+## 1. PROJECT IDENTITY AND OBJECTIVE
+
+You are working on SILQORIX, positioned as:
+
+**The Complete Semiconductor Engineering Ecosystem**
+
+Tagline:
+
+**Learn. Design. Simulate. Verify. Implement. Innovate.**
+
+Your task is to implement the complete learning experience for:
+
+- Learning Academy
+- Stage 1: Product Idea and Requirements Engineering
+- Subtopic 1: Product Concept and Vision
+
+This must not become an ordinary article, static documentation page, conventional LMS lesson, or video-course page.
+
+Build a professional, interactive semiconductor engineering learning environment where absolute beginners can understand the subject visually and gradually develop professional engineering knowledge.
+
+The learner should understand the concept through:
+
+1. Clear explanations.
+2. Interactive illustrations.
+3. Animated engineering workflows.
+4. Clickable diagrams.
+5. Realistic examples.
+6. Interactive decision-making.
+7. Practical exercises.
+8. Failure and risk scenarios.
+9. Knowledge checks.
+10. Engineering deliverables.
+
+The implementation must be technically functional, not merely a static mockup.
+
+---
+
+# 2. MOST IMPORTANT REQUIREMENT: ADAPTIVE USER INTERFACE
+
+Create a highly adaptive interface that intelligently reorganizes itself according to the user's screen size, available space, interaction method, and learning activity.
+
+Support:
+
+- Large desktop screens.
+- Standard desktop screens.
+- Laptops.
+- Tablets in landscape orientation.
+- Tablets in portrait orientation.
+- Mobile phones.
+- Small mobile screens.
+
+Do not simply shrink the desktop layout on mobile.
+
+The interface must adapt its structure, navigation, diagrams, controls, content density and interactions.
+
+## 2.1 Desktop experience
+
+Use a professional engineering learning workspace.
+
+Recommended layout:
+
+LEFT SIDEBAR:
+- Academy navigation.
+- Stage 1 navigation.
+- Subtopic list.
+- Lesson progress.
+- Learning resources.
+- Glossary.
+- Bookmarks.
+
+MAIN CONTENT:
+- Lesson heading.
+- Learning objectives.
+- Explanations.
+- Interactive diagrams.
+- Animations.
+- Practical activities.
+- Assessments.
+
+RIGHT CONTEXTUAL PANEL:
+- Current concept explanation.
+- Important terminology.
+- Engineering notes.
+- Related concepts.
+- Why this matters.
+- What happens if skipped.
+- Relevant learning resources.
+
+The side panels should be collapsible and resizable where appropriate.
+
+Do not let the side panels unnecessarily reduce the main learning area.
+
+## 2.2 Tablet experience
+
+- Use a collapsible navigation drawer.
+- Display the lesson in a comfortable single-column or two-column layout depending on available width.
+- Convert the contextual panel into a drawer or expandable section.
+- Make diagrams touch-friendly.
+- Keep important controls accessible.
+- Prevent horizontal overflow.
+
+## 2.3 Mobile experience
+
+Create a purpose-designed mobile learning interface.
+
+- Use a compact lesson header.
+- Replace the desktop sidebar with a navigation drawer.
+- Put the lesson content in a single readable column.
+- Convert multi-column content into vertically stacked sections.
+- Turn wide tables into responsive comparison cards.
+- Make diagrams scrollable or transform them into simplified vertical diagrams.
+- Use large touch targets.
+- Keep interactive controls usable without a mouse.
+- Make contextual explanations available through expandable panels.
+- Use a compact bottom navigation only when it improves usability.
+
+Do not hide essential educational content on mobile.
+
+## 2.4 Adaptive learning layout
+
+Provide three optional viewing modes:
+
+1. **Focus Mode:** Main explanation occupies most of the screen.
+2. **Visual Mode:** Diagrams and animations receive more screen space.
+3. **Engineering Mode:** Explanation, diagram and technical details are visible together.
+
+Remember the selected mode during the current learning session.
+
+Allow the learner to switch modes at any time.
+
+## 2.5 Accessibility
+
+Implement:
+
+- Keyboard navigation.
+- Visible focus indicators.
+- Screen-reader labels.
+- Proper semantic headings.
+- Sufficient text contrast.
+- Reduced-motion support.
+- Captions and transcripts for media.
+- Alternatives to color-only information.
+- Resizable readable text.
+- Touch-friendly controls.
+
+Respect the device's reduced-motion preference.
+
+---
+
+# 3. LESSON INTRODUCTION SCREEN
+
+Create an attractive introductory experience.
+
+Display:
+
+SILQORIX LEARNING ACADEMY
+
+Stage 01 — Product Idea and Requirements Engineering
+
+Lesson 01 — Product Concept and Vision
+
+Subtitle:
+
+"Understand how a simple product idea becomes a clearly defined semiconductor product concept."
+
+Include a relevant semiconductor engineering illustration showing a conceptual processor product, development board, system components and engineering blueprint elements.
+
+Provide:
+
+- Lesson overview.
+- Estimated learning time, clearly marked as an estimate.
+- Learning objectives.
+- Prerequisites.
+- Interactive lesson preview.
+- Lesson navigation.
+- Progress indicator.
+
+Learning objectives:
+
+By completing the lesson, the learner should be able to:
+
+1. Explain what a product idea is.
+2. Distinguish an idea, product concept and product vision.
+3. Identify the problem a product intends to solve.
+4. Identify target users.
+5. Explain the product's purpose and value.
+6. Identify core capabilities.
+7. Define product boundaries.
+8. Understand the product's high-level system context.
+9. Compare FPGA, ASIC, existing processor and licensed IP approaches.
+10. Identify early engineering constraints.
+11. Identify assumptions and risks.
+12. Prepare a basic product concept document.
+
+---
+
+# 4. CENTRAL INTERACTIVE LEARNING EXPERIENCE
+
+Use one continuous fictional case study throughout the lesson.
+
+## EDU-CORE: Educational Computing Platform
+
+The fictional EDU-CORE project is an educational computing platform intended to help students understand processor architecture and semiconductor engineering.
+
+Important:
+
+All fictional product specifications and example values must be clearly labelled as illustrative.
+
+Do not present invented performance, power, cost, production volume or market data as real industry facts.
+
+Use EDU-CORE consistently across:
+
+- Explanations.
+- Diagrams.
+- Animations.
+- Architecture illustrations.
+- Practical exercises.
+- Implementation decisions.
+- Failure scenarios.
+- Assessment.
+- Final deliverable.
+
+---
+
+# 5. SECTION 1 — IDEA TO PRODUCT CONCEPT
+
+Create a large interactive visual journey.
+
+Show these seven steps:
+
+1. IDEA
+   "I want to create an educational computing platform."
+
+2. PROBLEM
+   "Students need a practical way to understand computer architecture."
+
+3. TARGET USERS
+   Students, educators and engineering laboratories.
+
+4. PRODUCT VISION
+   "An accessible educational computing platform that helps learners explore how computing systems work."
+
+5. CORE CAPABILITIES
+   Processor execution, memory, input/output, debugging and learning interfaces.
+
+6. IMPLEMENTATION OPTIONS
+   FPGA, custom ASIC, existing processor or licensed IP.
+
+7. PRODUCT CONCEPT
+   A structured proposal describing what the product is, why it exists, who uses it and what it is expected to provide.
+
+## Interaction requirements
+
+- Each step must be selectable.
+- Selecting a step expands its explanation.
+- Show the relationship between adjacent steps.
+- Animate the transition between steps.
+- Explain the purpose of every step.
+- Show an EDU-CORE example.
+- Identify common mistakes.
+- Include a "What happens if we skip this?" explanation.
+
+Provide a step-by-step mode and an overview mode.
+
+---
+
+# 6. SECTION 2 — IDEA VS PRODUCT CONCEPT VS PRODUCT VISION
+
+Create a visual comparison experience.
+
+Explain:
+
+IDEA:
+An initial thought about something that could be created.
+
+PRODUCT CONCEPT:
+A structured description of the proposed product, its purpose, intended users, major capabilities and boundaries.
+
+PRODUCT VISION:
+A broader description of the desired future and direction of the product.
+
+Include:
+
+- Definitions.
+- Differences.
+- Examples.
+- When each is used.
+- How they relate.
+- Common misunderstandings.
+- Practical examples.
+
+Use a three-column desktop comparison and responsive stacked cards on mobile.
+
+Add an interactive exercise where the learner classifies statements as an idea, product concept or product vision.
+
+Provide immediate explanations after each answer.
+
+---
+
+# 7. SECTION 3 — PROBLEM DEFINITION
+
+Teach learners how to identify the problem before deciding how to implement a product.
+
+Cover:
+
+1. What is a product problem?
+2. Why must it be understood?
+3. Who experiences the problem?
+4. What is happening today?
+5. What limitations exist?
+6. What improvement is desired?
+7. What evidence supports the problem?
+8. What assumptions remain unverified?
+9. How to write a problem statement.
+
+Create an interactive problem-definition workspace.
+
+Fields:
+
+- Problem description.
+- Affected users.
+- Existing solution.
+- Current limitations.
+- Desired improvement.
+- Supporting evidence.
+- Open questions.
+
+Show an example for EDU-CORE.
+
+Add a problem-statement quality analyzer.
+
+The analyzer should flag:
+
+- Vague statements.
+- Missing users.
+- Missing problem descriptions.
+- Unsupported assumptions.
+- Statements that describe a solution without identifying the problem.
+
+Do not claim that an AI-generated assessment is a formally validated engineering review.
+
+---
+
+# 8. SECTION 4 — TARGET USERS AND CUSTOMER NEEDS
+
+Create an interactive user exploration area.
+
+Example users:
+
+- Students.
+- University instructors.
+- Semiconductor training laboratories.
+- Educational institutions.
+
+For each user, show:
+
+- Who they are.
+- What they need.
+- What problem they face.
+- How they interact with the product.
+- What they expect.
+- What limitations matter.
+
+Create clickable user cards.
+
+Add a user-needs mapping diagram:
+
+USER → NEED → PROBLEM → EXPECTED BENEFIT → PRODUCT CAPABILITY
+
+Teach the difference between:
+
+- Customer.
+- Buyer.
+- End user.
+- Operator.
+- Administrator.
+- Developer.
+- Maintainer.
+
+Include realistic examples and a short classification activity.
+
+---
+
+# 9. SECTION 5 — PRODUCT PURPOSE AND VALUE PROPOSITION
+
+Explain:
+
+- Product purpose.
+- Value proposition.
+- Customer value.
+- Product usefulness.
+- Differentiation.
+- Expected benefits.
+- Measurable success.
+
+Create a visual comparison:
+
+CURRENT SITUATION → PRODUCT CAPABILITY → EXPECTED BENEFIT.
+
+Include examples showing how an EDU-CORE capability provides value.
+
+Do not confuse a claimed benefit with verified evidence.
+
+Add a practical activity:
+
+"Explain why someone would choose this product."
+
+Evaluate whether the learner has explained:
+
+- The intended user.
+- The problem.
+- The proposed benefit.
+- The reason the product is useful.
+
+---
+
+# 10. SECTION 6 — APPLICATION AND OPERATING ENVIRONMENT
+
+Show the environment in which the product is expected to operate.
+
+Cover:
+
+- Educational laboratory.
+- Classroom.
+- Home learning environment.
+- Development laboratory.
+- Connected computer environment.
+
+Explain how the environment influences:
+
+- Power.
+- Connectivity.
+- Temperature.
+- Physical interfaces.
+- Maintenance.
+- Reliability.
+- User interaction.
+- Debugging.
+- Safety.
+
+Create a clickable environment illustration.
+
+Selecting an environment should reveal the engineering considerations associated with it.
+
+Clearly distinguish product assumptions from confirmed environmental requirements.
+
+---
+
+# 11. SECTION 7 — PRODUCT GOALS AND SUCCESS CRITERIA
+
+Explain the difference between a goal and a measurable success criterion.
+
+Create examples of:
+
+- Educational goals.
+- Technical goals.
+- Usability goals.
+- Business goals.
+- Manufacturing goals.
+- Reliability goals.
+
+Build an interactive success-criteria editor.
+
+Each criterion should include:
+
+- Criterion name.
+- Description.
+- Measurement method.
+- Target value, if known.
+- Source or justification.
+- Verification method.
+- Status: proposed, under review, approved or rejected.
+
+Do not invent target values.
+
+If a target is unknown, show "To be determined."
+
+---
+
+# 12. SECTION 8 — PRODUCT SCOPE AND BOUNDARIES
+
+This section is essential.
+
+Explain:
+
+- What belongs to the product?
+- What is outside the product?
+- What is included in the chip?
+- What belongs to the development board?
+- What belongs to firmware?
+- What belongs to software?
+- What depends on external equipment?
+
+Create an interactive system-boundary diagram.
+
+Show:
+
+EDU-CORE PRODUCT
+- Processor.
+- Memory.
+- Input/output.
+- Debugging.
+- Power.
+
+EXTERNAL ENVIRONMENT
+- Computer.
+- External power source.
+- User.
+- Programming tools.
+- External devices.
+
+Selecting a component should reveal whether it is:
+
+- Inside the product boundary.
+- Outside the boundary.
+- An external dependency.
+- An unresolved responsibility.
+
+Include examples of boundary mistakes and their possible consequences.
+
+---
+
+# 13. SECTION 9 — CORE CAPABILITIES AND FEATURES
+
+Create a visual product capability explorer.
+
+Include:
+
+- Processor execution.
+- Arithmetic operations.
+- Logical operations.
+- Memory access.
+- Input/output.
+- Debugging.
+- Configuration.
+- Reset and initialization.
+- Communication.
+- Monitoring.
+
+For every capability show:
+
+1. What it means.
+2. Why it is required.
+3. Who needs it.
+4. What product problem it solves.
+5. Possible implementation choices.
+6. Related hardware or software.
+7. Dependencies.
+8. How its existence could be verified.
+
+Make the capabilities clickable.
+
+Do not prematurely convert every capability into a low-level RTL implementation.
+
+---
+
+# 14. SECTION 10 — HIGH-LEVEL SYSTEM CONTEXT
+
+Create an interactive architecture-style diagram.
+
+Illustrate the relationships between:
+
+- User.
+- EDU-CORE platform.
+- Processor.
+- Memory.
+- Input/output.
+- Debug interface.
+- Power system.
+- External computer.
+- Programming environment.
+
+Use animated directional arrows to explain information, control and power relationships.
+
+Allow the learner to:
+
+- Select a block.
+- Inspect its purpose.
+- View its inputs and outputs.
+- Identify dependencies.
+- Trace a simple interaction.
+- Understand what happens if the block is unavailable.
+
+Provide both a simplified beginner view and a more technical engineering view.
+
+Do not imply that this preliminary concept diagram is a completed microarchitecture or RTL block design.
+
+---
+
+# 15. SECTION 11 — HIGH-LEVEL PRODUCT ARCHITECTURE
+
+Explain the difference between:
+
+- Product architecture.
+- System architecture.
+- Chip architecture.
+- Microarchitecture.
+- RTL implementation.
+
+Create a layered interactive illustration:
+
+PRODUCT
+↓
+SYSTEM
+↓
+CHIP
+↓
+ARCHITECTURAL BLOCKS
+↓
+IMPLEMENTATION
+
+Show how the level of detail increases.
+
+Include examples of what decisions belong at each level.
+
+Add a navigation action that opens related future lessons without marking them as completed.
+
+---
+
+# 16. SECTION 12 — IMPLEMENTATION APPROACH COMPARISON
+
+Build an interactive implementation decision simulator.
+
+Include four choices:
+
+A. FPGA
+B. Custom ASIC
+C. Existing processor
+D. Licensed IP
+
+For each choice explain:
+
+- What it is.
+- How it works at a high level.
+- When it is useful.
+- Advantages.
+- Disadvantages.
+- Engineering effort.
+- Flexibility.
+- Development considerations.
+- Cost considerations.
+- Production-volume considerations.
+- Power, performance and area considerations.
+- Technical and schedule risks.
+
+Create a comparison matrix.
+
+Do not declare a universal winner.
+
+## Interactive decision simulation
+
+Allow the learner to choose a hypothetical project scenario:
+
+- Low initial production volume.
+- High production volume.
+- Rapid prototyping.
+- Specialized performance requirement.
+- Reconfigurable hardware requirement.
+- Limited development resources.
+- Existing compatible processor available.
+
+Show which implementation approaches may deserve investigation and why.
+
+Do not produce fabricated numerical scores.
+
+If a numerical decision matrix is implemented, require explicit assumptions and let the learner edit the weights.
+
+Explain that final selection requires feasibility analysis.
+
+---
+
+# 17. SECTION 13 — EARLY ENGINEERING CONSTRAINTS
+
+Introduce the engineering constraints that may influence product concepts.
+
+Cover:
+
+- Performance.
+- Power.
+- Energy.
+- Area.
+- Cost.
+- Production volume.
+- Schedule.
+- Manufacturing.
+- Reliability.
+- Thermal conditions.
+- Interfaces.
+- Security.
+- Safety.
+- Maintainability.
+
+Explain these at an introductory level.
+
+Do not teach all detailed requirement engineering topics here; link to their dedicated upcoming lessons.
+
+Use a visual trade-off diagram.
+
+Show that improving one dimension can affect another.
+
+Include a warning that the constraints and targets are project-specific and must be established using evidence.
+
+---
+
+# 18. SECTION 14 — ASSUMPTIONS, UNKNOWNs AND CONSTRAINTS
+
+Create three separate interactive categories.
+
+ASSUMPTIONS:
+Things currently believed to be true but not fully confirmed.
+
+UNKNOWNS:
+Questions that still need investigation.
+
+CONSTRAINTS:
+Limits that restrict possible solutions.
+
+For EDU-CORE, provide clearly labelled illustrative examples.
+
+Allow learners to create and classify their own entries.
+
+Each entry should have:
+
+- Description.
+- Reason.
+- Owner.
+- Evidence.
+- Status.
+- Investigation action.
+- Review date, if applicable.
+
+Explain why assumptions must not silently become confirmed requirements.
+
+---
+
+# 19. SECTION 15 — EARLY RISK ANALYSIS
+
+Teach introductory risk identification.
+
+Cover:
+
+- Technical risk.
+- Business risk.
+- Schedule risk.
+- Manufacturing risk.
+- Supply-chain risk.
+- Integration risk.
+- Product usability risk.
+- Reliability risk.
+
+Build an interactive risk register.
+
+Each risk should include:
+
+- Risk description.
+- Cause.
+- Possible impact.
+- Likelihood estimate.
+- Severity estimate.
+- Mitigation.
+- Owner.
+- Status.
+
+Allow the learner to create illustrative risks.
+
+Clearly distinguish a learning exercise from a formal safety or risk assessment.
+
+Add a "What could go wrong?" interactive scenario.
+
+---
+
+# 20. SECTION 16 — PRODUCT DIFFERENTIATION AND ALTERNATIVES
+
+Explain:
+
+- What alternatives already exist?
+- Why might someone choose this product?
+- What makes it different?
+- What is the product's intended advantage?
+- What evidence would support that advantage?
+
+Create an editable comparison matrix.
+
+Never invent competitor names, market statistics or claims.
+
+Use fictional alternatives for educational exercises and label them clearly.
+
+---
+
+# 21. SECTION 17 — PRODUCT ROADMAP AND FUTURE EXPANSION
+
+Create an interactive illustrative roadmap:
+
+CONCEPT
+→ REQUIREMENTS
+→ ARCHITECTURE
+→ IMPLEMENTATION
+→ VERIFICATION
+→ VALIDATION
+→ RELEASE
+
+Explain that this is a simplified overview, not a universal semiconductor project schedule.
+
+Show:
+
+- Immediate goals.
+- Future possibilities.
+- Dependencies.
+- Decisions that must be made first.
+- Features deliberately postponed.
+
+Do not present roadmap dates as real commitments.
+
+---
+
+# 22. SECTION 18 — PRODUCT CONCEPT DOCUMENT GENERATOR
+
+Create a practical product concept document builder.
+
+The learner should be able to create, edit and review a structured document.
+
+Include these fields:
+
+1. Product name.
+2. Product summary.
+3. Problem statement.
+4. Product vision.
+5. Intended users.
+6. Application environment.
+7. Product purpose.
+8. Value proposition.
+9. Core capabilities.
+10. Product boundaries.
+11. High-level system context.
+12. Possible implementation approaches.
+13. Preliminary constraints.
+14. Assumptions.
+15. Unknowns.
+16. Risks.
+17. Success criteria.
+18. Dependencies.
+19. Open questions.
+20. Approval and revision history.
+
+Allow:
+
+- Autosave, if supported by the existing application architecture.
+- Draft status.
+- Editing.
+- Review.
+- Export to PDF.
+- Print-friendly output.
+- Version history.
+- AI-assisted feedback.
+
+Do not silently approve or modify a learner's document.
+
+---
+
+# 23. SECTION 19 — "WHAT IF WE SKIP THIS?" EXPERIENCE
+
+Create a dedicated interactive area.
+
+Every major concept must have a corresponding omission scenario.
+
+Include at least these examples:
+
+1. Skip problem definition.
+2. Skip target-user analysis.
+3. Skip product vision.
+4. Skip value proposition.
+5. Skip product boundaries.
+6. Skip core capability identification.
+7. Skip system context.
+8. Skip implementation comparison.
+9. Skip feasibility analysis.
+10. Skip assumptions tracking.
+11. Skip risk identification.
+12. Skip success criteria.
+13. Skip external dependency analysis.
+14. Skip product concept documentation.
+
+For each scenario explain:
+
+- What was omitted?
+- What might happen?
+- Why might it happen?
+- How would engineers detect it?
+- What could prevent it?
+- At which later lifecycle stage might the problem become more expensive to resolve?
+
+Avoid implying that every omission always causes failure.
+
+Explain the risk and context.
+
+---
+
+# 24. SECTION 20 — INTERACTIVE ANIMATION LIBRARY
+
+Build educational animations for:
+
+1. Idea becoming a product concept.
+2. Problem → user → solution.
+3. Product vision.
+4. Product boundaries.
+5. Product system context.
+6. Product architecture layers.
+7. Processor and memory relationship.
+8. Input/output interaction.
+9. FPGA versus ASIC.
+10. Existing processor versus custom design.
+11. Implementation decision trade-offs.
+12. Engineering assumptions and unknowns.
+13. Risk identification.
+14. Product concept to requirements transition.
+
+Animation standards:
+
+- Use smooth transitions.
+- Include play, pause and replay.
+- Provide step-by-step controls.
+- Provide a reduced-motion alternative.
+- Include a short explanation for every animation.
+- Keep labels readable.
+- Make animations useful for learning, not decorative.
+- Ensure animation layouts work on mobile.
+
+Use SVG, CSS animations, Canvas or the existing visualization framework where appropriate.
+
+Do not use large video files when a lightweight interactive animation is sufficient.
+
+---
+
+# 25. SECTION 21 — INTERACTIVE KNOWLEDGE CHECKS
+
+Provide multiple types of exercises.
+
+Include:
+
+A. Multiple-choice questions.
+B. True/false questions.
+C. Match the concept.
+D. Classify idea, concept and vision.
+E. Identify product boundaries.
+F. Find missing information.
+G. Compare implementation choices.
+H. Identify assumptions and constraints.
+I. Build a problem statement.
+J. Create a product concept.
+
+For each answer:
+
+- Explain why it is correct or incorrect.
+- Show the underlying concept.
+- Provide a useful hint.
+- Allow retry.
+- Track attempts.
+- Track mastery.
+
+Do not show only a percentage score.
+
+The feedback must teach.
+
+---
+
+# 26. SECTION 22 — FINAL PRACTICAL PROJECT
+
+Ask the learner to create a complete introductory product concept for EDU-CORE or a new educational product idea.
+
+Require:
+
+- Product idea.
+- Problem statement.
+- Target users.
+- Product vision.
+- Purpose.
+- Core capabilities.
+- Product boundaries.
+- System context diagram.
+- Implementation alternatives.
+- Preliminary constraints.
+- Assumptions.
+- Unknowns.
+- Initial risks.
+- Success criteria.
+
+Provide a structured evaluation rubric:
+
+1. Clarity.
+2. Completeness.
+3. Consistency.
+4. User relevance.
+5. Technical reasoning.
+6. Boundary clarity.
+7. Alternative analysis.
+8. Risk awareness.
+9. Evidence quality.
+10. Traceability to future requirements.
+
+Show missing information and recommendations.
+
+Do not automatically mark work as professionally approved.
+
+---
+
+# 27. SECTION 23 — GLOSSARY AND ENGINEERING REFERENCE
+
+Create an interactive glossary.
+
+Include:
+
+- Product.
+- Product idea.
+- Product concept.
+- Product vision.
+- Problem statement.
+- Value proposition.
+- Customer.
+- User.
+- Stakeholder.
+- Capability.
+- Feature.
+- Product boundary.
+- System context.
+- Product architecture.
+- ASIC.
+- FPGA.
+- IP.
+- Feasibility.
+- Assumption.
+- Constraint.
+- Risk.
+- Success criterion.
+- Requirement.
+- Traceability.
+
+Each term must have:
+
+- Beginner-friendly definition.
+- Engineering definition.
+- Example.
+- Related concepts.
+- Link to the relevant lesson section.
+
+---
+
+# 28. SECTION 24 — AI LEARNING ASSISTANT
+
+Provide an optional AI assistant for the current lesson.
+
+The assistant should be able to:
+
+- Explain difficult concepts in simpler language.
+- Explain technical terminology.
+- Give additional examples.
+- Explain diagrams.
+- Identify missing information.
+- Review product concept drafts.
+- Ask guided questions.
+- Generate practice exercises.
+- Compare implementation approaches.
+- Explain trade-offs.
+- Identify possible assumptions.
+- Recommend relevant learning topics.
+
+The assistant must:
+
+- Distinguish confirmed information from assumptions.
+- Avoid inventing specifications.
+- Explain uncertainty.
+- Preserve the official curriculum.
+- Never silently change lesson content.
+- Never mark a lesson complete without the required learner activity.
+- Avoid replacing technical review with unsupported AI claims.
+
+---
+
+# 29. SECTION 25 — LEARNING PROGRESS AND NAVIGATION
+
+Track:
+
+- Lesson started.
+- Sections viewed.
+- Diagrams explored.
+- Activities completed.
+- Exercises attempted.
+- Assessment results.
+- Practical project status.
+- Bookmarked concepts.
+- Topics requiring revision.
+
+Provide a clear progress overview.
+
+Allow learners to revisit completed sections.
+
+Do not force a learner to follow a rigid path when the learning design permits free exploration.
+
+However, distinguish:
+
+- Viewed.
+- Practiced.
+- Assessed.
+- Mastered.
+
+Do not treat opening a page as proof of understanding.
+
+## Lesson completion criteria
+
+The learner should demonstrate that they can:
+
+1. Explain idea, concept and vision.
+2. Define a product problem.
+3. Identify target users.
+4. Describe product purpose.
+5. Identify capabilities.
+6. Explain product boundaries.
+7. Understand the system context.
+8. Compare implementation approaches.
+9. Identify assumptions and risks.
+10. Prepare a product concept document.
+
+---
+
+# 30. VISUAL DESIGN SYSTEM
+
+Use SILQORIX's existing brand identity and design system if already available.
+
+Do not replace or damage the existing website design.
+
+Visual direction:
+
+- Professional semiconductor engineering environment.
+- Clean technical interface.
+- Modern typography.
+- Clear visual hierarchy.
+- Carefully spaced content.
+- High-quality diagrams.
+- Restrained use of accent colors.
+- Consistent component styling.
+- Clear interaction feedback.
+
+Avoid:
+
+- Excessive gradients.
+- Excessive glowing effects.
+- Too many cards.
+- Tiny text.
+- Decorative animations without educational value.
+- Crowded dashboards.
+- Unnecessary borders.
+- Overly complicated navigation.
+
+Support existing light and dark themes if the website provides them.
+
+---
+
+# 31. TECHNICAL IMPLEMENTATION REQUIREMENTS
+
+Before coding:
+
+1. Inspect the existing SILQORIX application.
+2. Identify its framework and routing system.
+3. Identify its design system and component library.
+4. Inspect the existing Learning Academy structure.
+5. Reuse existing authentication and progress systems.
+6. Identify existing animation and visualization libraries.
+7. Understand the existing responsive breakpoints.
+8. Identify existing data models and storage.
+9. Preserve the existing website's architecture.
+
+Do not introduce an unnecessary new framework.
+
+Implement reusable components.
+
+Potential component structure:
+
+- LessonShell
+- LessonHeader
+- LessonSidebar
+- LessonContextPanel
+- ResponsiveNavigation
+- LearningModeSwitcher
+- LearningObjectives
+- InteractiveJourney
+- ConceptComparison
+- ProblemDefinitionBuilder
+- UserExplorer
+- ValuePropositionBuilder
+- SystemBoundaryExplorer
+- CapabilityExplorer
+- SystemContextDiagram
+- ArchitectureLayerExplorer
+- ImplementationDecisionSimulator
+- ConstraintExplorer
+- AssumptionRegister
+- RiskRegister
+- ProductConceptBuilder
+- OmissionScenarioExplorer
+- AnimationController
+- KnowledgeCheck
+- PracticalProject
+- Glossary
+- AILearningAssistant
+- LessonProgress
+
+Separate:
+
+- Lesson content.
+- UI components.
+- Diagram data.
+- Interactive activity logic.
+- Assessment logic.
+- Progress tracking.
+- AI functionality.
+
+Use structured lesson data so the content can be maintained and expanded without rewriting the interface.
+
+---
+
+# 32. PERFORMANCE AND RELIABILITY
+
+Ensure:
+
+- Fast initial rendering.
+- Lazy loading of nonessential diagrams.
+- Optimized illustrations.
+- Lightweight animations.
+- No unnecessary dependencies.
+- Stable state management.
+- Reliable autosave where implemented.
+- Useful loading and error states.
+- No broken navigation.
+- No console errors.
+- No horizontal overflow.
+- No inaccessible interactive controls.
+
+Do not load every large visual asset when the lesson first opens.
+
+---
+
+# 33. RESPONSIVE QUALITY ASSURANCE
+
+Test the complete experience at representative viewport sizes:
+
+- 360px mobile width.
+- 390px mobile width.
+- 430px mobile width.
+- 768px tablet width.
+- 1024px tablet or small laptop width.
+- 1280px desktop width.
+- 1440px desktop width.
+- 1920px large desktop width.
+
+These are test targets, not the only supported screen sizes.
+
+Test:
+
+- Navigation.
+- Lesson reading.
+- Diagrams.
+- Animations.
+- Interactive controls.
+- Comparison layouts.
+- Forms.
+- Document generation.
+- Assessment.
+- Progress tracking.
+- Accessibility.
+- Light and dark themes.
+
+Verify that each experience is usable with touch, keyboard and pointer input.
+
+---
+
+# 34. CONTENT QUALITY CONTROL
+
+Every lesson section must be reviewed for:
+
+- Technical correctness.
+- Beginner comprehension.
+- Engineering relevance.
+- Clear terminology.
+- Appropriate examples.
+- Complete explanations.
+- Useful visuals.
+- Correct cause-and-effect.
+- Missing concepts.
+- Unsupported claims.
+
+When an important concept is missing, identify and add it.
+
+Do not add irrelevant content merely to increase the lesson length.
+
+Clearly distinguish:
+
+- Product concept.
+- Product requirements.
+- Chip requirements.
+- Architecture.
+- Implementation.
+
+These are related but different engineering activities.
+
+---
+
+# 35. FINAL ACCEPTANCE CRITERIA
+
+The implementation is accepted only when:
+
+1. The lesson works within the existing SILQORIX Learning Academy.
+2. The interface adapts correctly to mobile, tablet and desktop.
+3. All specified sections are implemented.
+4. Interactive diagrams work.
+5. Animations have controls.
+6. The learner can explore EDU-CORE.
+7. Implementation choices can be compared.
+8. Product boundaries can be explored.
+9. The learner can build a product concept.
+10. Missing-information feedback works.
+11. Omission scenarios work.
+12. Knowledge checks provide explanations.
+13. The final practical project is functional.
+14. Progress tracking works.
+15. Glossary navigation works.
+16. Accessibility requirements are addressed.
+17. No essential content disappears on mobile.
+18. Existing website functionality is preserved.
+
+---
+
+# 36. IMPLEMENTATION EXECUTION INSTRUCTIONS
+
+Do not stop after generating a design mockup.
+
+Implement the actual working lesson using the existing project architecture.
+
+Work in this order:
+
+PHASE 1 — Inspect the existing application and architecture.
+
+PHASE 2 — Create the responsive lesson shell and adaptive navigation.
+
+PHASE 3 — Implement the lesson content and reusable learning components.
+
+PHASE 4 — Implement diagrams, animations and interactive explorers.
+
+PHASE 5 — Implement practical exercises and the product concept document builder.
+
+PHASE 6 — Implement assessment, glossary and progress tracking.
+
+PHASE 7 — Integrate the AI assistant if the existing system supports it.
+
+PHASE 8 — Test all screen sizes, interactions and accessibility.
+
+PHASE 9 — Fix issues and verify the completed experience.
+
+Provide a final implementation report describing:
+
+- What was implemented.
+- Which components were created.
+- Which existing components were reused.
+- Which interactions work.
+- Which screen sizes were tested.
+- Which features remain incomplete.
+- Any technical limitations.
+
+Do not claim that a feature works unless it has actually been implemented and tested.
+
+## FINAL PRODUCT EXPERIENCE
+
+The result should feel like an interactive semiconductor engineering learning laboratory.
+
+A beginner should be able to understand the lesson without prior semiconductor knowledge.
+
+An experienced engineering learner should still find meaningful technical reasoning, practical decision-making and useful reference material.
+
+The interface should adapt to the learner's device while preserving the depth of the lesson.
+
+**The central principle: Do not just show the learner information. Let the learner explore, understand, experiment, make decisions and produce an engineering deliverable.**

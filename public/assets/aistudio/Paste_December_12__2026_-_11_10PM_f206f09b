@@ -1,0 +1,1347 @@
+# SILQORIX LEARNING ACADEMY
+## Complete Implementation Prompt — Stage 1, Subtopic 4: Market and Business Requirements
+
+### 1. Project Identity
+
+Build a complete, professional, interactive learning module for:
+
+**Platform:** SILQORIX Learning Academy  
+**Main Stage:** Stage 1 — Product Idea and Requirements Engineering  
+**Subtopic:** 4 — Market and Business Requirements  
+**Brand:** SILQORIX  
+**Brand Positioning:** The Complete Semiconductor Engineering Ecosystem  
+**Tagline:** Learn. Design. Simulate. Verify. Implement. Innovate.  
+**Teaching Language:** English.
+
+This module belongs to the larger SILQORIX semiconductor and VLSI education ecosystem.
+
+It must teach students how semiconductor products are evaluated from market, customer, business, financial and commercial perspectives before detailed engineering requirements and implementation decisions are finalized.
+
+Do not create a simple article, static webpage or ordinary video-course page.
+
+Create an interactive, visual-first engineering-learning experience that progresses from absolute beginner level to professional semiconductor product-development knowledge.
+
+### 2. Main Learning Objectives
+
+By completing this module, students should understand:
+
+- What market requirements are.
+- What business requirements are.
+- Why both are necessary before chip development.
+- How to identify target markets and customer segments.
+- How to understand customer problems and validate demand.
+- How to conduct market research.
+- How to analyze competitors and alternative solutions.
+- How to estimate market opportunity.
+- How to establish product positioning and differentiation.
+- How to define business objectives.
+- How to estimate development and manufacturing costs.
+- How to understand production-volume assumptions.
+- How to evaluate pricing and commercial models.
+- How to understand semiconductor product economics.
+- How to evaluate technical, financial and market feasibility.
+- How to plan product launch and market entry.
+- How to connect market and business needs to system and chip requirements.
+- How to document, approve, prioritize and maintain market and business requirements.
+
+### 3. Reuse Existing SILQORIX Lesson Architecture
+
+Reuse the existing lesson engine and visual design system developed for:
+
+- Stage 1, Subtopic 1 — Product Concept and Vision.
+- Stage 1, Subtopic 2 — Application and Use-Case Analysis.
+- Stage 1, Subtopic 3 — Stakeholder Identification.
+
+Do not create a separate or inconsistent lesson system.
+
+Reuse existing components:
+
+- Lesson header.
+- Section navigation.
+- Learning objectives.
+- Interactive content panels.
+- Diagram viewer.
+- Animation player.
+- Comparison tables.
+- Engineering artifact explorer.
+- Knowledge checks.
+- Assignments.
+- Glossary.
+- References.
+- Progress tracking.
+- AI learning assistant.
+
+Preserve all existing approved lessons and their content.
+
+### 4. Complete Lesson Content
+
+Implement every section below.
+
+#### Section 1 — Introduction to Market and Business Requirements
+
+Explain:
+
+1. Definition of market requirements.
+2. Definition of business requirements.
+3. Difference between market and business requirements.
+4. Why they are necessary in semiconductor product development.
+5. Relationship with product concept and stakeholder identification.
+6. Relationship with application and use-case analysis.
+7. Relationship with product and chip requirements.
+8. Consequences of skipping market and business analysis.
+9. Examples from ASIC, SoC, FPGA, processor, memory, analog, mixed-signal and accelerator products.
+
+Include an animated overview:
+
+Product concept → Market research → Customer analysis → Business objectives → Feasibility → Product positioning → Business approval → Engineering requirements.
+
+#### Section 2 — Market Requirements vs. Business Requirements
+
+Explain the differences between:
+
+**Market requirements**
+- Customer needs.
+- User problems.
+- Target applications.
+- Market demand.
+- Product capabilities.
+- Product differentiation.
+- Market expectations.
+- Customer adoption factors.
+
+**Business requirements**
+- Business objectives.
+- Development budget.
+- Target cost.
+- Revenue objectives.
+- Profitability assumptions.
+- Production volume.
+- Product launch schedule.
+- Investment justification.
+- Business risks.
+- Commercial constraints.
+
+Include a detailed comparison table.
+
+Demonstrate why a market requirement is not automatically a chip-level requirement.
+
+#### Section 3 — Semiconductor Market Classification
+
+Create an interactive semiconductor market explorer.
+
+Include:
+
+- Automotive semiconductors.
+- Consumer electronics.
+- Mobile devices.
+- Industrial electronics.
+- Data-center computing.
+- Artificial intelligence accelerators.
+- Networking and telecommunications.
+- IoT devices.
+- Medical electronics.
+- Aerospace and defense electronics.
+- Educational electronics.
+- Memory and storage.
+- Analog and mixed-signal products.
+- Power-management ICs.
+- Sensors and sensor interfaces.
+- Microcontrollers and processors.
+
+For each market explain:
+
+- Typical products.
+- Applications.
+- Customer categories.
+- Main technical expectations.
+- Cost expectations.
+- Power expectations.
+- Reliability considerations.
+- Product lifecycle considerations.
+- Common semiconductor product types.
+- Potential business opportunities.
+
+Clearly distinguish illustrative market examples from verified market data.
+
+#### Section 4 — Target Market Identification
+
+Teach how to identify and select the intended market.
+
+Explain:
+
+- Market definition.
+- Industry segmentation.
+- Application segmentation.
+- Customer segmentation.
+- Geographic segmentation.
+- Company-size segmentation.
+- Production-volume segmentation.
+- Price-segment analysis.
+- Technology-segment analysis.
+
+Include examples showing how the same processor architecture might serve different markets but require different product specifications.
+
+Build an interactive target-market selector.
+
+#### Section 5 — Customer Identification and Customer Analysis
+
+Explain:
+
+- Direct customers.
+- Indirect customers.
+- OEMs.
+- Original design manufacturers.
+- System integrators.
+- Distributors.
+- Educational institutions.
+- Industrial customers.
+- End users.
+- Procurement teams.
+- Technical decision-makers.
+
+Explain the difference between:
+- Buyer.
+- User.
+- Customer.
+- Technical evaluator.
+- Procurement decision-maker.
+- Product owner.
+
+Show how the buying process for a semiconductor product can involve multiple organizations and departments.
+
+#### Section 6 — Customer Problems and Voice of Customer
+
+Teach Voice of Customer (VoC) research.
+
+Cover:
+
+- Customer interviews.
+- Surveys.
+- Technical workshops.
+- Customer observation.
+- Field studies.
+- Prototype feedback.
+- Customer complaints.
+- Support-ticket analysis.
+- Existing product feedback.
+- Customer requirement workshops.
+
+Explain how to convert customer statements into structured needs.
+
+Example:
+
+Customer statement:
+"The development platform is too difficult for beginners."
+
+Show:
+1. What the customer actually said.
+2. What problem might exist.
+3. What additional questions should be asked.
+4. What evidence is needed.
+5. What potential product improvements could address it.
+6. How to avoid making unsupported assumptions.
+
+Clearly label fictional examples and never present fabricated research results as real market evidence.
+
+#### Section 7 — Customer Needs and Market Validation
+
+Explain:
+
+- Customer need.
+- Customer preference.
+- Customer expectation.
+- Customer pain point.
+- Market demand.
+- Product adoption.
+- Willingness to pay.
+- Purchase intention.
+- Product-market fit.
+
+Teach methods to validate whether a market need is real:
+
+- Interviews.
+- Surveys.
+- Prototype testing.
+- Pilot programs.
+- Letters of intent.
+- Customer evaluations.
+- Paid trials where appropriate.
+- Evidence from existing product purchases.
+
+Explain the limitations of each validation method.
+
+#### Section 8 — Market Size and Market Opportunity
+
+Add professional market-sizing concepts.
+
+Explain:
+
+**TAM — Total Addressable Market**
+
+The total potential market under clearly defined assumptions.
+
+**SAM — Serviceable Available Market**
+
+The portion of TAM that the product can realistically serve based on its scope, geography, technology and business model.
+
+**SOM — Serviceable Obtainable Market**
+
+The portion of SAM that the company could reasonably expect to capture under defined assumptions and a defined time horizon.
+
+Teach:
+- Market-sizing assumptions.
+- Top-down estimation.
+- Bottom-up estimation.
+- Unit-based market sizing.
+- Revenue-based market sizing.
+- Customer-count estimation.
+- Production-volume estimation.
+- Geographic scope.
+- Market-growth assumptions.
+- Sensitivity analysis.
+
+Create an interactive TAM/SAM/SOM calculator.
+
+Use fictional sample data. Clearly label every assumption and calculated result as illustrative, not real industry research.
+
+#### Section 9 — Market Research Methods
+
+Explain and compare:
+
+- Primary research.
+- Secondary research.
+- Customer interviews.
+- Surveys.
+- Industry reports.
+- Public company information.
+- Product documentation.
+- Competitor websites.
+- Trade exhibitions.
+- Technical conferences.
+- Distributor feedback.
+- Supply-chain research.
+- Patent and technology research.
+
+For each method explain:
+
+- What it provides.
+- How to perform it.
+- Advantages.
+- Limitations.
+- Reliability considerations.
+- When to use it.
+- What it cannot establish.
+
+Add a research-method comparison explorer.
+
+#### Section 10 — Competitor Analysis
+
+Teach semiconductor competitor analysis.
+
+Cover:
+
+- Direct competitors.
+- Indirect competitors.
+- Substitute products.
+- Existing commercial solutions.
+- Open-source alternatives.
+- FPGA alternatives.
+- Custom ASIC alternatives.
+- Licensed IP alternatives.
+
+Compare competitors using:
+
+- Product features.
+- Performance.
+- Power consumption.
+- Area or physical footprint where relevant.
+- Price.
+- Interfaces.
+- Software ecosystem.
+- Development tools.
+- Documentation.
+- Reliability.
+- Product availability.
+- Long-term support.
+- Customer integration effort.
+
+Build an editable competitor comparison matrix.
+
+Clearly distinguish verified specifications from estimates and assumptions.
+
+Do not fabricate competitor prices, performance figures or market share.
+
+#### Section 11 — Competitive Positioning and Product Differentiation
+
+Explain:
+
+- Product positioning.
+- Value proposition.
+- Competitive advantage.
+- Differentiation.
+- Product specialization.
+- Feature prioritization.
+- Customer value.
+- Total cost of ownership.
+
+Potential differentiation factors:
+
+- Performance.
+- Power efficiency.
+- Cost.
+- Reliability.
+- Security.
+- Integration simplicity.
+- Software support.
+- Development tools.
+- Documentation.
+- Specialized functionality.
+- Long-term product availability.
+
+Create a positioning map with selectable comparison dimensions.
+
+Use fictional EDU-CORE examples where appropriate.
+
+#### Section 12 — Business Objectives and Strategic Alignment
+
+Explain:
+
+- Business objectives.
+- Company strategy.
+- Product strategy.
+- Product portfolio.
+- Technology roadmap.
+- Strategic investment.
+- New-market entry.
+- Customer retention.
+- Product-family development.
+- Reusable technology platforms.
+
+Show how a chip project can support a broader company strategy.
+
+Distinguish product objectives from business objectives.
+
+#### Section 13 — Business Models for Semiconductor Products
+
+Add this important commercial topic.
+
+Explain different business models:
+
+- Direct chip sales.
+- Component distribution.
+- Fabless semiconductor business.
+- Integrated device manufacturer model.
+- IP licensing.
+- Royalty-based licensing.
+- Chiplet or subsystem sales.
+- Platform and development-kit sales.
+- Design services.
+- Reference-design and ecosystem-based business.
+
+Explain advantages, disadvantages, dependencies and suitable use cases.
+
+Do not imply that all business models are interchangeable.
+
+#### Section 14 — Pricing Strategy
+
+Explain:
+
+- Cost-based pricing.
+- Value-based pricing.
+- Competition-based pricing.
+- Volume-based pricing.
+- Tiered pricing.
+- Licensing fees.
+- Royalty pricing.
+- Development-kit pricing.
+
+Explain how pricing can be affected by:
+
+- Production volume.
+- Wafer cost.
+- Die area.
+- Yield.
+- Package.
+- Testing.
+- Distribution.
+- Support.
+- Warranty.
+- Licensing.
+- Market positioning.
+
+Create a simple pricing scenario simulator with clearly labeled fictional assumptions.
+
+Do not present calculated sample prices as actual market prices.
+
+#### Section 15 — Semiconductor Development Costs
+
+Explain the different cost categories:
+
+**A. Research and development**
+- Engineering personnel.
+- Architecture.
+- RTL design.
+- Verification.
+- Physical design.
+- Software and firmware.
+- Validation.
+
+**B. EDA and development infrastructure**
+- EDA software.
+- Computing infrastructure.
+- Storage.
+- License support.
+- Design environments.
+
+**C. IP and technology**
+- Processor IP.
+- Interface IP.
+- Memory IP.
+- Foundry technology access.
+- Third-party technology dependencies.
+
+**D. Manufacturing**
+- Wafer fabrication.
+- Mask and reticle costs where applicable.
+- Wafer probing.
+- Packaging.
+- Final test.
+- Yield loss.
+
+**E. Product commercialization**
+- Development boards.
+- Documentation.
+- Marketing.
+- Distribution.
+- Logistics.
+- Customer support.
+- Warranty.
+
+Explain one-time costs versus recurring costs.
+
+Explain why the cost structure differs between ASIC, FPGA, analog IC and other product categories.
+
+#### Section 16 — Wafer Cost, Die Cost, Yield and Unit Economics
+
+Add an engineering-focused financial explanation.
+
+Teach:
+
+- Wafer.
+- Gross dies per wafer.
+- Good dies per wafer.
+- Die area.
+- Wafer cost.
+- Yield.
+- Defect density.
+- Packaging cost.
+- Test cost.
+- Unit manufacturing cost.
+
+Explain the relationship between die area, yield and estimated die cost.
+
+Create an educational calculator using clearly labeled simplified assumptions.
+
+Do not imply that a simplified die-cost model is a complete foundry cost model.
+
+Explain how process node, wafer pricing, design complexity, redundancy and manufacturing conditions affect estimates.
+
+#### Section 17 — Production Volume and Supply Planning
+
+Explain:
+
+- Prototype volume.
+- Pilot production.
+- Low-volume production.
+- High-volume production.
+- Forecast demand.
+- Manufacturing capacity.
+- Wafer procurement.
+- Packaging capacity.
+- Test capacity.
+- Lead times.
+- Inventory.
+- Supply continuity.
+- Product lifecycle planning.
+
+Show how volume affects:
+- Unit economics.
+- Foundry selection.
+- Packaging options.
+- Testing strategy.
+- Inventory risk.
+- Supplier negotiations.
+
+Use illustrative examples.
+
+#### Section 18 — Development Budget and Investment Planning
+
+Explain:
+
+- Project budget.
+- Engineering budget.
+- EDA budget.
+- IP budget.
+- Prototype budget.
+- Foundry and manufacturing budget.
+- Validation budget.
+- Contingency.
+- Schedule risk.
+- Investment approval.
+
+Teach how a business case justifies investment.
+
+Include:
+- Cost assumptions.
+- Expected benefits.
+- Technical risks.
+- Market risks.
+- Development milestones.
+- Alternative investments.
+- Sensitivity analysis.
+
+Explain why budget approval does not guarantee technical or commercial success.
+
+#### Section 19 — Revenue, Profitability and Financial Evaluation
+
+Add foundational financial concepts relevant to semiconductor product planning.
+
+Explain:
+
+- Revenue.
+- Gross margin.
+- Operating expenses.
+- Contribution margin.
+- Break-even point.
+- Return on investment.
+- Net present value at an introductory level.
+- Cash flow.
+- Recurring revenue.
+- One-time revenue.
+- Licensing revenue.
+
+Build simple educational calculators for:
+- Break-even analysis.
+- Unit contribution.
+- Revenue scenarios.
+- Cost sensitivity.
+
+Clearly state that these are educational estimates, not professional financial advice or verified company forecasts.
+
+#### Section 20 — Product Schedule and Time-to-Market
+
+Explain:
+
+- Product-development schedule.
+- Time-to-market.
+- Development milestones.
+- Product roadmap.
+- Engineering dependencies.
+- Tape-out target.
+- Silicon availability.
+- Validation period.
+- Product release.
+- Customer qualification.
+- Schedule contingency.
+
+Explain why tape-out does not mean that a commercial product is ready.
+
+Build an interactive simplified milestone timeline.
+
+#### Section 21 — Go-to-Market Strategy
+
+Add this important missing commercial topic.
+
+Explain:
+
+- Target customer selection.
+- Product launch strategy.
+- Direct sales.
+- Distribution partners.
+- OEM relationships.
+- Technical marketing.
+- Reference designs.
+- Evaluation boards.
+- Developer ecosystem.
+- Documentation and support.
+- Customer onboarding.
+- Product availability.
+
+Show how semiconductor products are introduced to customers.
+
+Explain why a technically successful chip may still struggle without an effective go-to-market strategy.
+
+#### Section 22 — Business Feasibility Analysis
+
+Explain five dimensions:
+
+1. Technical feasibility.
+2. Financial feasibility.
+3. Market feasibility.
+4. Manufacturing feasibility.
+5. Operational feasibility.
+
+Add:
+- Resource feasibility.
+- Supply-chain feasibility.
+- Technology availability.
+- Customer adoption feasibility.
+- Product-support feasibility.
+
+Create an interactive feasibility assessment.
+
+Explain that feasibility results depend on evidence, assumptions and risk tolerance. Do not create a universal numerical pass/fail threshold.
+
+#### Section 23 — Risk, Uncertainty and Sensitivity Analysis
+
+Explain:
+
+- Market uncertainty.
+- Customer demand uncertainty.
+- Competitor risk.
+- Technology risk.
+- Manufacturing risk.
+- Foundry dependency.
+- IP dependency.
+- Cost escalation.
+- Schedule delay.
+- Supply-chain disruption.
+- Product obsolescence.
+- Pricing uncertainty.
+
+Teach:
+- Risk identification.
+- Probability and impact.
+- Risk prioritization.
+- Mitigation.
+- Contingency planning.
+- Scenario analysis.
+- Sensitivity analysis.
+
+Build an editable risk matrix.
+
+Distinguish known facts, estimates, assumptions and unknowns.
+
+#### Section 24 — Market and Business Requirements Documentation
+
+Teach how to document market and business requirements.
+
+Explain:
+- Requirement identification.
+- Requirement ID.
+- Requirement description.
+- Business justification.
+- Market evidence.
+- Source.
+- Owner.
+- Priority.
+- Measurable acceptance criteria.
+- Dependencies.
+- Assumptions.
+- Constraints.
+- Approval.
+- Verification or validation method.
+- Change history.
+
+Create an editable requirements register.
+
+Use example requirement IDs such as:
+
+- MR-001 for market requirements.
+- BR-001 for business requirements.
+
+Make it clear that these are suggested naming conventions, not universal standards.
+
+#### Section 25 — Requirement Prioritization and Conflict Resolution
+
+Explain prioritization methods such as:
+
+- Must-have, should-have, could-have and won't-have for now.
+- Weighted scoring.
+- Customer-value assessment.
+- Business-value assessment.
+- Cost-benefit analysis.
+- Risk-based prioritization.
+- Technical feasibility assessment.
+
+Show how to resolve conflicts between:
+- Lower cost and higher performance.
+- Lower power and higher throughput.
+- More features and shorter schedule.
+- Custom silicon and existing solutions.
+- Short-term revenue and long-term platform investment.
+
+Include a decision simulator.
+
+Do not let a scoring formula automatically make the final decision. Explain the assumptions and human approval required.
+
+#### Section 26 — Connecting Market and Business Requirements to Engineering
+
+Create an interactive traceability flow:
+
+Market observation → Customer need → Business objective → Market requirement → Business requirement → Product requirement → System requirement → Chip requirement → Design implementation → Verification evidence.
+
+Demonstrate several examples:
+
+- Affordable educational processor.
+- Low-power sensor device.
+- High-performance accelerator.
+- Reliable industrial controller.
+- Secure connected device.
+
+For each example explain:
+- Original need.
+- Business rationale.
+- Technical interpretation.
+- Potential implementation paths.
+- Verification evidence.
+- Possible trade-offs.
+
+Clearly distinguish product-level requirements from chip-level requirements.
+
+#### Section 27 — Product Strategy Alternatives
+
+Compare:
+
+- Custom ASIC.
+- FPGA.
+- Commercial processor.
+- Licensed processor IP.
+- Custom SoC.
+- Chiplet-based approach.
+- Off-the-shelf component.
+- Custom-designed subsystem.
+
+Explain:
+- Why a company might select each.
+- Why it might reject each.
+- Advantages.
+- Disadvantages.
+- Development effort.
+- Flexibility.
+- Cost.
+- Schedule.
+- Production volume.
+- Technology dependency.
+- Long-term support.
+
+Do not claim that custom silicon is always the best solution.
+
+#### Section 28 — Industry-Specific Case Studies
+
+Build interactive case studies for:
+
+1. Automotive semiconductor.
+2. Consumer processor.
+3. Industrial controller.
+4. Medical electronics.
+5. Data-center accelerator.
+6. IoT device.
+7. Educational processor.
+8. Analog and mixed-signal IC.
+9. Memory product.
+10. Networking semiconductor.
+
+For each case study include:
+- Market context.
+- Target customers.
+- Customer problems.
+- Market requirements.
+- Business objectives.
+- Competitors and alternatives.
+- Pricing and cost considerations.
+- Manufacturing considerations.
+- Risks.
+- Feasibility.
+- Potential engineering requirements.
+
+Clearly mark fictional information and illustrative assumptions.
+
+#### Section 29 — Complete EDU-CORE Case Study
+
+Use the fictional EDU-CORE educational processor as the central example.
+
+Product context:
+
+An educational processor platform intended for development boards, computer architecture learning and embedded programming.
+
+Build a complete example containing:
+
+- Product concept.
+- Target market.
+- Target customer groups.
+- Customer problems.
+- Voice-of-customer examples.
+- Market segmentation.
+- TAM/SAM/SOM illustrative calculation.
+- Competitor comparison.
+- Product positioning.
+- Value proposition.
+- Business objectives.
+- Business model.
+- Pricing assumptions.
+- Development-cost categories.
+- Production-volume assumptions.
+- Unit-economics example.
+- Revenue and break-even scenarios.
+- Product schedule.
+- Go-to-market strategy.
+- Feasibility analysis.
+- Risk register.
+- Market and business requirements register.
+- Engineering traceability.
+
+All EDU-CORE research, numbers, prices, forecasts and assumptions must be explicitly labeled fictional and illustrative.
+
+#### Section 30 — Common Mistakes
+
+Cover:
+
+- Confusing market and business requirements.
+- Assuming that customer opinions represent the entire market.
+- Treating market estimates as verified facts.
+- Ignoring competitors and substitutes.
+- Ignoring customer purchasing processes.
+- Underestimating development costs.
+- Confusing wafer cost with total product cost.
+- Ignoring packaging and testing costs.
+- Making unrealistic production-volume assumptions.
+- Ignoring software and ecosystem costs.
+- Confusing revenue with profit.
+- Ignoring supply-chain dependencies.
+- Failing to consider time-to-market.
+- Overestimating product differentiation.
+- Converting vague market statements directly into chip requirements.
+- Ignoring changing customer demand.
+
+For each mistake show:
+- Why it happens.
+- Consequences.
+- How to prevent it.
+- How to correct it.
+
+#### Section 31 — Verification and Review Checklist
+
+Provide a professional checklist:
+
+- Is the target market defined?
+- Are target customers identified?
+- Are customer needs supported by evidence?
+- Have customer assumptions been validated?
+- Have competitors and substitutes been studied?
+- Is product differentiation clear?
+- Are business objectives documented?
+- Are business constraints defined?
+- Are development-cost categories considered?
+- Are manufacturing and unit-cost assumptions documented?
+- Is production volume estimated?
+- Are pricing assumptions justified?
+- Are revenue assumptions documented?
+- Is feasibility assessed?
+- Are market and business risks documented?
+- Is the product schedule realistic?
+- Is a go-to-market approach defined?
+- Are requirements measurable where appropriate?
+- Are sources, assumptions and approvals recorded?
+- Are market and business needs connected to engineering requirements?
+
+#### Section 32 — Glossary and Related Concepts
+
+Create beginner-friendly glossary entries for:
+
+- Market requirement.
+- Business requirement.
+- Target market.
+- Market segmentation.
+- Customer segment.
+- Voice of Customer.
+- Product-market fit.
+- TAM.
+- SAM.
+- SOM.
+- Competitor.
+- Substitute product.
+- Value proposition.
+- Product positioning.
+- Business model.
+- Pricing strategy.
+- Revenue.
+- Profit.
+- Gross margin.
+- Break-even.
+- ROI.
+- Unit economics.
+- Wafer cost.
+- Die cost.
+- Yield.
+- Production volume.
+- Time-to-market.
+- Business case.
+- Feasibility.
+- Sensitivity analysis.
+- Go-to-market strategy.
+- Traceability.
+
+Each entry must include a simple definition, an example and related concepts.
+
+#### Section 33 — Knowledge Checks and Assessments
+
+Create:
+
+- Multiple-choice questions.
+- True/false questions.
+- Match-the-concept exercises.
+- Market versus business classification.
+- Customer-segment identification.
+- Competitor analysis exercises.
+- TAM/SAM/SOM calculations.
+- Cost-model exercises.
+- Break-even exercises.
+- Product-positioning exercises.
+- Feasibility scenarios.
+- Risk analysis exercises.
+- Requirement traceability exercises.
+
+Provide beginner, intermediate and advanced difficulty levels.
+
+After submission, explain:
+- Why the correct answer is correct.
+- Why other answers are unsuitable.
+- Which concept the question tests.
+
+#### Section 34 — Practical Assignment
+
+Assignment title:
+
+**Develop a Market and Business Requirements Package for a Semiconductor Product**
+
+Students choose a semiconductor product and prepare:
+
+1. Product and market context.
+2. Target-market definition.
+3. Customer segmentation.
+4. Customer problem analysis.
+5. Voice-of-customer plan.
+6. Market validation approach.
+7. TAM/SAM/SOM estimate.
+8. Competitor comparison.
+9. Product positioning.
+10. Value proposition.
+11. Business objectives.
+12. Business model.
+13. Pricing assumptions.
+14. Development-cost estimate.
+15. Manufacturing-cost assumptions.
+16. Production-volume estimate.
+17. Unit-economics model.
+18. Product schedule.
+19. Go-to-market plan.
+20. Feasibility assessment.
+21. Risk register.
+22. Market requirements register.
+23. Business requirements register.
+24. Traceability to engineering requirements.
+
+Provide:
+- A guided assignment template.
+- A completed fictional EDU-CORE example.
+- Transparent assessment criteria.
+- Feedback and correction guidance.
+
+### 5. Interactive Visualizations
+
+Build meaningful interactive learning tools:
+
+1. Semiconductor market explorer.
+2. Customer segmentation map.
+3. Customer journey map.
+4. Voice-of-customer analysis board.
+5. Market research method comparison.
+6. TAM/SAM/SOM calculator.
+7. Competitor comparison matrix.
+8. Product positioning map.
+9. Business model comparison.
+10. Pricing simulator.
+11. Semiconductor cost breakdown explorer.
+12. Wafer and die-cost calculator.
+13. Production-volume simulator.
+14. Break-even calculator.
+15. Product milestone timeline.
+16. Go-to-market planning board.
+17. Feasibility assessment.
+18. Risk matrix.
+19. Requirements register.
+20. Market-to-chip traceability explorer.
+
+All calculators must show:
+- Input assumptions.
+- Calculation method.
+- Units.
+- Results.
+- Limitations.
+- An explanation of what the results mean.
+
+### 6. Animation Requirements
+
+Create controlled educational animations for:
+
+**Animation A — Market discovery**
+
+Product concept → Market research → Customer segmentation → Customer needs → Market validation.
+
+**Animation B — Market-to-product connection**
+
+Customer problem → Product value proposition → Product capabilities → Engineering requirements.
+
+**Animation C — TAM/SAM/SOM**
+
+Show the relationship between total market, serviceable market and realistically obtainable market.
+
+**Animation D — Competitor positioning**
+
+Show how products can differ across performance, cost, power and integration.
+
+**Animation E — Semiconductor economics**
+
+Show the relationship between wafer, dies, yield, packaging, testing and unit cost.
+
+**Animation F — Business feasibility**
+
+Show technical, market, financial, manufacturing and operational feasibility interacting.
+
+**Animation G — Product launch**
+
+Show development → prototype → validation → product readiness → launch → customer adoption.
+
+**Animation H — Requirement traceability**
+
+Show market needs becoming business objectives, product requirements and engineering requirements.
+
+Every animation must support:
+- Play.
+- Pause.
+- Restart.
+- Step forward.
+- Step backward.
+- Explanation of each step.
+- Speed control where appropriate.
+
+### 7. AI Learning Assistant
+
+Add a context-aware AI assistant.
+
+It must be able to:
+
+- Explain market and business terminology.
+- Compare market and business requirements.
+- Help classify a requirement.
+- Explain market research methods.
+- Help structure customer interviews.
+- Explain competitor analysis.
+- Guide students through TAM/SAM/SOM calculations.
+- Explain semiconductor cost models.
+- Help interpret business feasibility.
+- Explain pricing and unit economics.
+- Review fictional requirement registers.
+- Identify missing assumptions.
+- Generate practice questions.
+- Explain trade-offs and limitations.
+
+The AI must distinguish:
+- Verified information.
+- User-provided data.
+- Fictional examples.
+- Estimates.
+- Assumptions.
+- Recommendations.
+
+It must never fabricate real market research, competitor data, customer feedback, industry statistics or financial forecasts.
+
+AI recommendations must not silently alter approved curriculum content or product decisions.
+
+### 8. References and Research Integrity
+
+Include relevant references from recognized sources for:
+
+- Semiconductor industry fundamentals.
+- Market research.
+- Product management.
+- Requirements engineering.
+- Systems engineering.
+- Semiconductor manufacturing economics.
+- Business case development.
+- Financial evaluation.
+
+Where useful, introduce concepts from recognized systems and requirements engineering standards, including ISO/IEC/IEEE 15288 and ISO/IEC/IEEE 29148.
+
+Do not claim that a standard mandates a specific business model, market-sizing method or financial target unless verified.
+
+For every external market statistic:
+- Show the source.
+- Show its publication date.
+- Show the geographic and market scope.
+- Explain its limitations.
+
+Separate real sourced data from illustrative educational data.
+
+### 9. User Interface and Design
+
+Use the established SILQORIX visual design system.
+
+The interface must look like a professional semiconductor engineering education platform.
+
+Include:
+
+**Left panel**
+- Lesson navigation.
+- Section list.
+- Progress indicators.
+
+**Main panel**
+- Detailed explanations.
+- Interactive diagrams.
+- Animations.
+- Calculators.
+- Tables.
+- Case studies.
+- Assessments.
+
+**Right contextual panel**
+- Important concepts.
+- Glossary.
+- Related topics.
+- Assumptions and limitations.
+- AI learning assistant.
+
+Use responsive layouts for desktop, tablet and mobile.
+
+Do not overcrowd the interface.
+
+Make tables readable and calculators easy to understand.
+
+### 10. Technical Implementation
+
+Follow the existing SILQORIX project architecture and coding conventions.
+
+If the project uses React or Next.js, continue with the established framework rather than introducing an unrelated framework.
+
+Possible technologies, when compatible with the existing project:
+
+- React / Next.js.
+- TypeScript.
+- Existing styling system.
+- SVG for diagrams.
+- React Flow for interactive maps.
+- GSAP or Motion for animations.
+- KaTeX or MathJax for formulas.
+- Existing database and backend for lesson content and progress.
+
+Keep the following separate and reusable:
+
+- Lesson content.
+- Market examples.
+- Business examples.
+- Calculators.
+- Diagrams.
+- Animation sequences.
+- Assessment questions.
+- References.
+- Student progress.
+
+All calculations must be validated, and units must be displayed clearly.
+
+Do not hardcode fictional sample values as real-world market data.
+
+### 11. Content Quality and Review
+
+Before publication:
+
+1. Verify terminology.
+2. Verify market-versus-business distinctions.
+3. Verify TAM/SAM/SOM explanations.
+4. Verify financial formulas.
+5. Verify semiconductor cost terminology.
+6. Verify that assumptions are visible.
+7. Verify competitor comparisons.
+8. Verify all sample data is labeled.
+9. Verify requirement traceability.
+10. Verify that all calculators produce correct results.
+11. Verify diagrams and animations.
+12. Verify mobile and accessibility behavior.
+
+Publishing workflow:
+
+Draft → Technical review → Business-content review → Educational review → Calculation testing → Interaction testing → Approval → Publication.
+
+### 12. Acceptance Criteria
+
+The module is complete only when:
+
+- All 34 sections are implemented.
+- All major market and business concepts are explained.
+- Market research and customer validation are covered.
+- TAM/SAM/SOM calculator works.
+- Competitor comparison works.
+- Product positioning tool works.
+- Business model comparisons are available.
+- Pricing simulator works.
+- Semiconductor cost explorer works.
+- Die-cost calculator works with documented assumptions.
+- Production-volume simulator works.
+- Break-even calculator works.
+- Product schedule is interactive.
+- Go-to-market planning tool is available.
+- Feasibility and risk analysis tools work.
+- Requirements registers are editable.
+- Market-to-chip traceability is interactive.
+- Animations are controllable.
+- Assessments provide explanations.
+- Practical assignment is available.
+- Glossary and references are accessible.
+- All examples and assumptions are correctly labeled.
+- The module works on desktop, tablet and mobile.
+- Subtopics 1, 2 and 3 remain unchanged.
+
+### 13. Implementation Order
+
+**Phase 1:** Reuse the existing lesson engine and create Subtopic 4 navigation.
+
+**Phase 2:** Implement all lesson content and section navigation.
+
+**Phase 3:** Build market classification, target-market and customer-analysis tools.
+
+**Phase 4:** Build market research, customer validation and competitor-analysis tools.
+
+**Phase 5:** Build TAM/SAM/SOM, positioning and business-model interactions.
+
+**Phase 6:** Build pricing, cost, production-volume and financial calculators.
+
+**Phase 7:** Build schedule, go-to-market, feasibility and risk tools.
+
+**Phase 8:** Build requirements registers and traceability.
+
+**Phase 9:** Add animations, case studies, knowledge checks and assignments.
+
+**Phase 10:** Add glossary, references and AI assistant integration.
+
+**Phase 11:** Perform technical, educational, financial-calculation, responsive and accessibility testing.
+
+### 14. Final Instruction
+
+Build this as a complete, technically accurate and professionally structured SILQORIX Learning Academy module.
+
+Do not reduce the content to short summaries.
+
+Do not skip any listed section.
+
+Do not fabricate market data, competitor specifications, customer feedback, financial results or industry forecasts.
+
+Clearly label fictional case studies and illustrative calculations.
+
+Explain why each method is used, its alternatives, advantages, disadvantages, limitations and appropriate selection criteria.
+
+Connect business decisions to actual semiconductor engineering consequences.
+
+Reuse the existing lesson engine and preserve all previously approved modules.
+
+After completing Subtopic 4, do not automatically implement Subtopic 5. Wait for explicit user approval.

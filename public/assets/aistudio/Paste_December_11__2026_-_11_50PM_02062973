@@ -1,0 +1,377 @@
+SILQORIX Learning System Logic
+1. The complete learning hierarchy
+Every subject will follow this hierarchy:
+Level
+
+Beginner, Basic, Intermediate, Advanced, Professional, Expert
+Module
+
+A major subject area, such as Number Systems
+Topic
+
+A specific concept, such as Binary Number System
+Subtopic
+
+A smaller concept, such as Binary Place Values
+Detailed lesson
+
+A complete explanation, examples, calculations and applications
+Animation → Experiment → Practical Lab → Assessment
+A topic is not considered complete just because its title has been covered. Each subtopic gets its own learning material and activities.
+2. What every detailed lesson contains
+Every lesson should use a consistent teaching template.
+Stage	What the learner receives
+1. Introduction	What the concept is and why it matters
+2. Prerequisites	What must be understood first
+3. Detailed theory	How it works, explained step by step
+4. Internal working	What happens inside the circuit or system
+5. Mathematics	Equations, derivations and calculations
+6. Worked examples	Easy, medium and advanced examples
+7. Animation	A visual explanation of the concept
+8. Interactive experiment	Learner changes inputs and observes outputs
+9. Engineering implementation	How to use it in circuits, RTL or tools
+10. Real applications	Where engineers use it
+11. Common mistakes	Misconceptions, debugging and limitations
+12. Practice	Exercises and problem solving
+13. Assessment	Questions that check actual understanding
+14. Advanced insights	Trade-offs, design considerations and interview preparation
+Not every lesson needs every type of mathematical or RTL exercise. The template adapts to the subject, while keeping the same overall learning standard.
+3. Example: Number Systems — exhaustive topic structure
+This example shows how deeply we should break down even one module.
+Module: Number Systems
+Example structure
+Topic 1 — Introduction to Number Systems
+- What is a number?
+- What is a number system?
+- Why do we need number systems?
+- What is a radix?
+- What is a base?
+- What are digits and symbols?
+- Positional number systems
+- Non-positional number systems
+- Face value
+- Place value
+- Difference between face value and place value
+- Expanded form of a number
+- General positional-number formula
+Topic 2 — Decimal Number System
+- Meaning of decimal
+- Why its base is 10
+- Digits 0 through 9
+- Ones, tens, hundreds and higher places
+- Place values to the left of the decimal point
+- Fractional places to the right
+- Expanded notation
+- Integer representation
+- Fraction representation
+- Decimal values in computers
+- Decimal-to-other-base conversion
+Topic 3 — Binary Number System
+- Meaning of binary
+- Why digital systems use binary
+- Base 2
+- Binary digits 0 and 1
+- Powers of two
+- Binary place values
+- Binary integer representation
+- Binary fractional representation
+- Bit positions
+- Most Significant Bit (MSB)
+- Least Significant Bit (LSB)
+- Bit, nibble, byte and word
+- Binary values in logic circuits
+- Binary values in registers and buses
+Topic 4 — Octal Number System
+- Meaning of octal
+- Base 8
+- Digits 0 through 7
+- Octal place values
+- Expanded form
+- Octal integers
+- Octal fractions
+- Relationship between octal and binary
+- Why octal is useful
+Topic 5 — Hexadecimal Number System
+- Meaning of hexadecimal
+- Base 16
+- Digits 0 through 9
+- Symbols A through F
+- Hexadecimal place values
+- Expanded form
+- Hexadecimal integers and fractions
+- Relationship between hexadecimal and binary
+- Memory addresses
+- Register values and debugging
+Topic 6 — Number-System Conversions
+- Decimal to binary
+- Binary to decimal
+- Decimal to octal
+- Octal to decimal
+- Decimal to hexadecimal
+- Hexadecimal to decimal
+- Binary to octal
+- Octal to binary
+- Binary to hexadecimal
+- Hexadecimal to binary
+- Octal to hexadecimal
+- Hexadecimal to octal
+- Fractional conversions
+- Mixed integer-and-fraction conversions
+- Checking conversion accuracy
+Topic 7 — Advanced Number-System Concepts
+- Positional expansion method
+- Repeated division method
+- Repeated multiplication method
+- Bit grouping
+- Fractional precision
+- Rounding and truncation
+- Representation limits
+- Overflow
+- Conversion errors
+- Efficient conversion techniques
+Topic 8 — Semiconductor Engineering Applications
+- Binary inside digital circuits
+- Binary signals and logic states
+- Binary data in registers
+- Binary data buses
+- Hexadecimal memory addresses
+- Hexadecimal debugging
+- Binary and hexadecimal in Verilog
+- Number representations in processors
+- Number systems in digital design
+Each bullet above will itself be expanded into individual lessons. For example, “Binary place values” will not be one paragraph hidden inside a binary lesson. It will have its own detailed lesson, animation, experiment and assessment.
+4. Example of one fully designed lesson
+Lesson: Binary Place Values
+
+The learner sees the binary number 1011.
+
+The lesson explains that each position represents a power of two:
+\[
+1011_2 =
+1(2^3)+0(2^2)+1(2^1)+1(2^0)
+\]
+\[
+=8+0+2+1=11_{10}
+\]
+Interactive binary place-value experiment
+
+Toggle the bits to see how each position contributes to the decimal value.
+2^3 = 8
+1
+8 added
+2^2 = 4
+0
+0 added
+2^1 = 2
+1
+2 added
+2^0 = 1
+1
+1 added
+Binary value
+1011
+Decimal value
+11
+Reset experiment
+After this experiment, the learner will:
+- Explain why binary positions use powers of two.
+- Calculate a binary number's decimal value.
+- Change bits and predict the result.
+- Identify MSB and LSB.
+- Explain how this relates to a digital register.
+Then the lesson progresses to an assessment and a small engineering activity.
+5. Learning progression logic
+A learner should not be forced to study everything in a rigid, one-speed sequence.
+
+The learning system should use these rules:
+1. Check prerequisites before starting a lesson.
+2. Teach the concept.
+3. Ask short understanding questions.
+4. Provide an experiment.
+5. Give practice problems.
+6. Evaluate the result.
+7. If the learner struggles, identify the specific concept they missed.
+8. Recommend a short remedial lesson.
+9. Allow the learner to try again.
+10. Mark the lesson complete only after the required activities are passed.
+Example: If someone struggles with binary-to-decimal conversion because they do not understand powers, SILQORIX should recommend a powers-of-two refresher rather than repeating the entire Number Systems module.
+6. Visual Learning Engine
+The animations should be reusable components, not unrelated videos scattered across the site.
+Animation component	What it teaches
+Number Conversion Animator	Base conversions
+Binary Place-Value Animator	Binary weights
+Logic Gate Animator	Gate operation
+Boolean Expression Animator	Boolean evaluation
+Multiplexer Animator	Data selection
+Adder Animator	Binary addition
+Flip-Flop Animator	State storage
+Counter Animator	Sequential counting
+FSM Animator	State transitions
+Timing Diagram Animator	Signal timing
+RTL-to-Netlist Animator	Hardware translation
+ASIC Flow Animator	Chip-design stages
+Each animation should support play, pause, replay, step, speed control and interactive input where appropriate. When an animation claims to show a real simulation or synthesis result, it must use genuine tool output rather than invented results.
+Part 2 — SILQORIX Website Programming Logic
+Now we translate the learning design into a real software system.
+7. Main website architecture
+SILQORIX Website
+
+Next.js + React + Tailwind CSS
+Learning Interface
+
+Courses, lessons, animations, quizzes, dashboard
+Engineering Interface
+
+RTL editor, circuits, simulation, waveforms, reports
+Backend API — FastAPI
+
+Authentication, course logic, projects, assessments, job management
+PostgreSQL
+
+Users, courses, progress, projects, results
+AI Services
+
+Teaching, hints, explanations, debugging support
+Job Queue
+
+Schedules long-running engineering jobs
+Artifact Storage
+
+Waveforms, logs, reports, project files
+Isolated Engineering Workers
+
+Icarus Verilog · Verilator · Cocotb · Yosys · OpenSTA
+The backend manages requests. Separate isolated workers execute user-submitted HDL and other engineering jobs. User code must never run directly inside the main web server.
+8. Website divisions and pages
+Division	Main pages
+Learn	Learning Academy, Fundamentals, courses, lessons
+Design	RTL Studio, Digital Logic Lab, FSM Designer, FPGA Lab
+Simulate & Verify	Simulation Engine, Waveform Studio, Verification Lab, DFT
+Implement	Synthesis, STA, Power Analysis, Physical Design
+Build	AI Mentor, Project Centre, Engineering Workspace, Portfolio
+Connect	Community, Challenges, Instructor Academy, Job Manager
+The public website also needs a homepage, sign-in, sign-up, pricing or access information if applicable, help centre and user settings.
+9. Database logic
+The database stores the content and the learner's progress.
+Core learning data
+- levels
+- modules
+- topics
+- subtopics
+- lessons
+- lesson_prerequisites
+- lesson_content
+- animations
+- experiments
+- questions
+- assessments
+Learner data
+- users
+- profiles
+- enrollments
+- lesson_progress
+- quiz_attempts
+- assessment_results
+- achievements
+Engineering data
+- projects
+- project_files
+- simulation_jobs
+- simulation_results
+- artifact_references
+- ai_sessions
+- assignments
+- grades
+The important relationship is:
+
+Level → Module → Topic → Subtopic → Lesson
+
+Each lesson can then connect to its content, animations, experiments, prerequisites and assessments.
+10. Example: what happens when a learner opens a lesson?
+#chatgpt-mermaid-_r_1o7_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1o7_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1o7_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1o7_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_1o7_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1o7_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1o7_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1o7_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1o7_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1o7_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o7_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o7_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1o7_ p{margin:0;}#chatgpt-mermaid-_r_1o7_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1o7_ .label text,#chatgpt-mermaid-_r_1o7_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .node rect,#chatgpt-mermaid-_r_1o7_ .node circle,#chatgpt-mermaid-_r_1o7_ .node ellipse,#chatgpt-mermaid-_r_1o7_ .node polygon,#chatgpt-mermaid-_r_1o7_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .rough-node .label text,#chatgpt-mermaid-_r_1o7_ .node .label text,#chatgpt-mermaid-_r_1o7_ .image-shape .label,#chatgpt-mermaid-_r_1o7_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1o7_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .rough-node .label,#chatgpt-mermaid-_r_1o7_ .node .label,#chatgpt-mermaid-_r_1o7_ .image-shape .label,#chatgpt-mermaid-_r_1o7_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1o7_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1o7_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o7_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o7_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_1o7_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_1o7_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o7_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o7_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_1o7_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1o7_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o7_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1o7_ .icon-shape,#chatgpt-mermaid-_r_1o7_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_1o7_ .icon-shape p,#chatgpt-mermaid-_r_1o7_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_1o7_ .icon-shape .label rect,#chatgpt-mermaid-_r_1o7_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o7_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1o7_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1o7_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1o7_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1o7_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1o7_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1o7_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1o7_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o7_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1o7_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o7_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_1o7_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_1o7_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1o7_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1o7_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .node rect,#chatgpt-mermaid-_r_1o7_ .node circle,#chatgpt-mermaid-_r_1o7_ .node ellipse,#chatgpt-mermaid-_r_1o7_ .node polygon,#chatgpt-mermaid-_r_1o7_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1o7_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1o7_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1o7_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1o7_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o7_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}User signs inOpen Learning AcademyChoose LevelChoose ModuleChoose TopicChoose SubtopicOpen LessonCheck prerequisitesPrerequisites met?Recommend prerequisitelessonLoad lesson contentShow explanation andexamplesRun animationInteractive experimentPractice exercisesAssessmentPass requirements?Identify knowledge gapsRecommend revisionSave completion and progressUnlock eligible next lessonNoYesNoYes
+11. Example: what happens when someone runs Verilog?
+1. The learner writes Verilog in the RTL Studio.
+2. The frontend sends the project and selected tool settings to the backend.
+3. The backend validates the request and creates a simulation job.
+4. A queue schedules that job.
+5. An isolated worker receives the project in a restricted environment.
+6. The worker runs the supported compiler and simulator.
+7. The worker saves logs and waveform artifacts.
+8. The backend records the result.
+9. The frontend displays success or errors, logs and the waveform.
+10. The AI Mentor can explain the actual reported errors and results.
+#chatgpt-mermaid-_r_1o8_{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;fill:rgb(237, 237, 237);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-_r_1o8_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1o8_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-_r_1o8_ .error-icon{fill:rgb(48, 48, 48);}#chatgpt-mermaid-_r_1o8_ .error-text{fill:rgb(237, 237, 237);stroke:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-_r_1o8_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-_r_1o8_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-_r_1o8_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-_r_1o8_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-_r_1o8_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o8_ .marker.cross{stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o8_ svg{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:16px;}#chatgpt-mermaid-_r_1o8_ p{margin:0;}#chatgpt-mermaid-_r_1o8_ .label{font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .cluster-label text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .cluster-label span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-_r_1o8_ .label text,#chatgpt-mermaid-_r_1o8_ span{fill:rgb(237, 237, 237);color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .node rect,#chatgpt-mermaid-_r_1o8_ .node circle,#chatgpt-mermaid-_r_1o8_ .node ellipse,#chatgpt-mermaid-_r_1o8_ .node polygon,#chatgpt-mermaid-_r_1o8_ .node path{fill:rgb(9, 23, 44);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .rough-node .label text,#chatgpt-mermaid-_r_1o8_ .node .label text,#chatgpt-mermaid-_r_1o8_ .image-shape .label,#chatgpt-mermaid-_r_1o8_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-_r_1o8_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .rough-node .label,#chatgpt-mermaid-_r_1o8_ .node .label,#chatgpt-mermaid-_r_1o8_ .image-shape .label,#chatgpt-mermaid-_r_1o8_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-_r_1o8_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-_r_1o8_ .root .anchor path{fill:rgb(175, 175, 175)!important;stroke-width:0;stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o8_ .arrowheadPath{fill:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o8_ .edgePath .path{stroke:rgb(175, 175, 175);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .flowchart-link{stroke:rgb(175, 175, 175);fill:none;}#chatgpt-mermaid-_r_1o8_ .edgeLabel{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_1o8_ .edgeLabel p{background-color:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o8_ .edgeLabel rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o8_ .labelBkg{background-color:rgba(0, 0, 0, 0.5);}#chatgpt-mermaid-_r_1o8_ .cluster rect{fill:rgb(48, 48, 48);stroke:rgba(255, 255, 255, 0.15);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .cluster text{fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ .cluster span{color:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";font-size:12px;background:rgb(48, 48, 48);border:1px solid rgba(255, 255, 255, 0.15);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-_r_1o8_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(237, 237, 237);}#chatgpt-mermaid-_r_1o8_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-_r_1o8_ .icon-shape,#chatgpt-mermaid-_r_1o8_ .image-shape{background-color:rgb(0, 0, 0);text-align:center;}#chatgpt-mermaid-_r_1o8_ .icon-shape p,#chatgpt-mermaid-_r_1o8_ .image-shape p{background-color:rgb(0, 0, 0);padding:2px;}#chatgpt-mermaid-_r_1o8_ .icon-shape .label rect,#chatgpt-mermaid-_r_1o8_ .image-shape .label rect{opacity:0.5;background-color:rgb(0, 0, 0);fill:rgb(0, 0, 0);}#chatgpt-mermaid-_r_1o8_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-_r_1o8_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-_r_1o8_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node rect,#chatgpt-mermaid-_r_1o8_ [data-look="neo"].cluster rect,#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-_r_1o8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-_r_1o8_-gradient);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-_r_1o8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-_r_1o8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o8_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-_r_1o8_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-_r_1o8_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_1o8_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(153, 206, 255);}#chatgpt-mermaid-_r_1o8_ .node tspan[font-weight="normal"],#chatgpt-mermaid-_r_1o8_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-_r_1o8_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .node rect,#chatgpt-mermaid-_r_1o8_ .node circle,#chatgpt-mermaid-_r_1o8_ .node ellipse,#chatgpt-mermaid-_r_1o8_ .node polygon,#chatgpt-mermaid-_r_1o8_ .node path{fill:rgb(0, 40, 77);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-_r_1o8_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-_r_1o8_ .mermaid-decision .label-container{fill:rgb(0, 14, 26);stroke:rgb(26, 62, 95);stroke-dasharray:2,2;}#chatgpt-mermaid-_r_1o8_ .edgePaths .flowchart-link{stroke:rgb(175, 175, 175);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-_r_1o8_ .marker{fill:rgb(175, 175, 175);stroke:rgb(175, 175, 175);}#chatgpt-mermaid-_r_1o8_ :root{--mermaid-font-family:-apple-system-body,ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,"Apple Color Emoji",Arial,sans-serif,"Segoe UI Emoji","Segoe UI Symbol";}RTL EditorSubmit ProjectBackend ValidationCreate JobJob QueueIsolated WorkerCompile HDLCompilation successful?Return Compiler ErrorsRun TestbenchGenerate Results andWaveformStore ArtifactsShow ResultsAI ExplanationNoYes
+12. Recommended development technology
+Layer	Suggested technology	Purpose
+Frontend	Next.js + React	Website and interactive interface
+Styling	Tailwind CSS	Responsive design
+Code editor	Monaco Editor	RTL editing
+Backend	Python + FastAPI	Application logic
+Database	PostgreSQL	Persistent data
+Background jobs	Redis + job queue	Engineering task scheduling
+Simulation	Icarus Verilog, Verilator, Cocotb	HDL execution and verification
+Synthesis	Yosys	RTL synthesis
+Timing	OpenSTA	Static timing analysis
+Visualization	SVG, CSS, React, Canvas	Learning animations and circuit diagrams
+Waveforms	VCD/FST-compatible viewer	Simulation waveform display
+Deployment	Containerized services and isolated workers	Hosting and execution
+These tools have different capabilities and limitations. SILQORIX should clearly state which HDL features and tool functions are supported in each lab.
+Part 3 — How we will actually build SILQORIX
+Building the entire platform at once would make the project difficult to test and maintain. We should build it in stages, with each stage working before the next one begins.
+Development roadmap
+1. Stage 1 — Complete product specification
+   
+   Finalize the learning hierarchy, lesson format, website divisions and user roles.
+2. Stage 2 — Development environment
+   
+   Set up the programming tools, project folders, dependencies and Git.
+3. Stage 3 — Website foundation
+   
+   Create the homepage, navigation, responsive layout, sign-in and dashboard.
+4. Stage 4 — Learning Academy
+   
+   Build levels, modules, topics, subtopics, lesson pages and lesson navigation.
+5. Stage 5 — Learning engine
+   
+   Add prerequisite checks, quizzes, interactive experiments, progress and assessments.
+6. Stage 6 — Visual Learning Engine
+   
+   Build reusable animations and interactive circuit demonstrations.
+7. Stage 7 — RTL Coding Studio
+   
+   Add the editor, project files, saving and code validation.
+8. Stage 8 — Simulation and Waveform
+   
+   Connect isolated simulation workers and waveform display.
+9. Stage 9 — AI Mentor
+   
+   Add teaching, hint, debug and project-guidance modes, grounded in actual tool results where possible.
+10. Stage 10 — Advanced engineering labs
+    
+    Add verification, synthesis, timing, FPGA and physical-design learning workflows.
+11. Stage 11 — Community and instructors
+    
+    Add assignments, challenges, class management and peer learning.
+12. Stage 12 — Security, testing and launch
+    
+    Test permissions, isolated execution, reliability, accessibility and deployment.
+13. Our first implementation target
+I recommend that we do not start by writing all the code for every module. First, we should create the SILQORIX Master Blueprint.
+
+That blueprint will contain:
+- The complete six-level curriculum.
+- Every level's modules.
+- Every module's topics.
+- Every topic's subtopics.
+- Every subtopic's individual lessons.
+- The standard lesson template.
+- Animation and interactive-experiment requirements.
+- Assessments and progression rules.
+- Website page structure.
+- Database relationships.
+- Backend and engineering-tool requirements.
+Then we can implement the blueprint in the website and fill the curriculum with detailed teaching content.
+
+Our first real curriculum task should be Level 1: Digital Electronics Foundations. We can expand its Number Systems module first, down to individual lessons, and use it as the model for every other module.
+
+Next step: We should create the SILQORIX Master Blueprint, beginning with the complete Level 1 curriculum and its detailed Number Systems hierarchy. Once that structure is approved, we can start building the actual website in VS Code, one working stage at a time.
