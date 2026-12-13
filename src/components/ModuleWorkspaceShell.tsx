@@ -10,6 +10,8 @@ import { ElecDigitalWorkspace } from './elecDigital/ElecDigitalWorkspace.tsx';
 import { VlsiJourneyWorkspace } from './vlsiJourney/VlsiJourneyWorkspace.tsx';
 import { VlsiDomainsWorkspace } from './vlsiDomains/VlsiDomainsWorkspace.tsx';
 import { VlsiCodingWorkspace } from './vlsiCoding/VlsiCodingWorkspace.tsx';
+import { EdaToolsWorkspace } from './edaTools/EdaToolsWorkspace.tsx';
+import { VlsiCareersWorkspace } from './vlsiCareers/VlsiCareersWorkspace.tsx';
 
 interface ModuleWorkspaceShellProps {
   module: AcademyModuleItem;
@@ -87,6 +89,10 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
           <VlsiDomainsWorkspace />
         ) : module.id === 'vlsi-coding-formats' ? (
           <VlsiCodingWorkspace />
+        ) : module.id === 'eda-tools-software' ? (
+          <EdaToolsWorkspace />
+        ) : module.id === 'vlsi-job-roles-careers' ? (
+          <VlsiCareersWorkspace />
         ) : null}
       </main>
     </div>
