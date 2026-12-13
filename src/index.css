@@ -47,3 +47,23 @@
   background: rgba(148, 163, 184, 0.45);
 }
 
+@keyframes introVlsiDashFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.vlsi-flow-dash {
+  animation: introVlsiDashFlow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlsi-flow-dash {
+    animation: none;
+  }
+}
+
+
