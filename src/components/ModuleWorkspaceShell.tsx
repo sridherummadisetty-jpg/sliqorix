@@ -6,6 +6,8 @@ import {
 } from '../data/academyDashboard.ts';
 import { IntroVlsiWorkspace } from './introVlsi/IntroVlsiWorkspace.tsx';
 import { SemiFundamentalsWorkspace } from './semiconductorFundamentals/SemiFundamentalsWorkspace.tsx';
+import { ElecDigitalWorkspace } from './elecDigital/ElecDigitalWorkspace.tsx';
+import { VlsiJourneyWorkspace } from './vlsiJourney/VlsiJourneyWorkspace.tsx';
 
 interface ModuleWorkspaceShellProps {
   module: AcademyModuleItem;
@@ -22,7 +24,7 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !event.defaultPrevented) {
         onBackToCategory();
       }
     };
@@ -75,6 +77,10 @@ export const ModuleWorkspaceShell: React.FC<ModuleWorkspaceShellProps> = ({
           <IntroVlsiWorkspace />
         ) : module.id === 'semiconductor-fundamentals' ? (
           <SemiFundamentalsWorkspace />
+        ) : module.id === 'electrical-digital-fundamentals' ? (
+          <ElecDigitalWorkspace />
+        ) : module.id === 'vlsi-journey' ? (
+          <VlsiJourneyWorkspace />
         ) : null}
       </main>
     </div>
