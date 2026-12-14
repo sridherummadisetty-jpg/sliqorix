@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { Bell, LogIn, Menu, Search, UserCheck } from 'lucide-react';
+import { Bell, Bot, LogIn, Menu, Search, UserCheck } from 'lucide-react';
 import { APP_ROUTES } from '../../config/navigation.ts';
 import type { UserSummaryData } from '../../types/app.ts';
 import type { EdaCapabilitiesResponse, HealthStatusResponse } from '../../types/platform.ts';
@@ -18,6 +18,7 @@ interface HeaderProps {
   healthStatus: HealthStatusResponse | null;
   edaCapabilities: EdaCapabilitiesResponse | null;
   onSignIn: () => void;
+  onOpenAiDrawer?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -30,6 +31,7 @@ export const Header: React.FC<HeaderProps> = ({
   healthStatus,
   edaCapabilities,
   onSignIn,
+  onOpenAiDrawer,
 }) => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -94,6 +96,18 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Search, Notifications, Workspace Status, Profile */}
         <div className="flex shrink-0 items-center gap-2">
+          {onOpenAiDrawer && (
+            <button
+              type="button"
+              onClick={onOpenAiDrawer}
+              aria-label="Open contextual AI assistant drawer"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 py-1.5 text-xs font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20 whitespace-nowrap shrink-0"
+            >
+              <Bot className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
+              <span className="hidden sm:inline">AI Assistant</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

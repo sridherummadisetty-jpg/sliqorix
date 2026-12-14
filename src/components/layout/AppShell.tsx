@@ -17,6 +17,7 @@ interface AppShellProps {
   onDismissAuthError: () => void;
   onSignIn: () => void;
   onSignOut: () => void;
+  onOpenAiDrawer?: () => void;
   fullBleed?: boolean;
   children: React.ReactNode;
 }
@@ -33,6 +34,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   onDismissAuthError,
   onSignIn,
   onSignOut,
+  onOpenAiDrawer,
   fullBleed = false,
   children,
 }) => {
@@ -66,6 +68,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           healthStatus={healthStatus}
           edaCapabilities={edaCapabilities}
           onSignIn={onSignIn}
+          onOpenAiDrawer={onOpenAiDrawer}
         />
 
         {authError && (

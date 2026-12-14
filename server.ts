@@ -6,6 +6,7 @@ import { createServer as createViteServer } from 'vite';
 import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 import { getOrCreateUser, getUserProgressSummary } from './src/db/queries.ts';
 import { platformRouter } from './src/server/routes/platform.ts';
+import { lmsRouter } from './src/server/routes/lms.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +17,7 @@ async function startServer() {
 
   app.use(express.json({ limit: '4mb' }));
 
+  app.use('/api/lms', lmsRouter);
   app.use('/api', platformRouter);
 
   app.get('/api/me', requireAuth, async (req: AuthRequest, res) => {

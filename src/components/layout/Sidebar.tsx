@@ -2,11 +2,13 @@ import React from 'react';
 import type { User } from 'firebase/auth';
 import {
   Activity,
+  Award,
   BarChart3,
   Binary,
   BookOpen,
   Bot,
   Box,
+  ClipboardCheck,
   Code2,
   Cpu,
   FlaskConical,
@@ -24,6 +26,7 @@ import {
   Play,
   ScanLine,
   Settings,
+  ShieldAlert,
   Sigma,
   Workflow,
   X,
@@ -58,6 +61,9 @@ export const ROUTE_ICON_MAP: Record<string, LucideIcon> = {
   Bot,
   FolderKanban,
   Settings,
+  ClipboardCheck,
+  Award,
+  ShieldAlert,
 };
 
 interface SidebarProps {

@@ -52,3 +52,11 @@ export const optionalAuth = async (
   }
   next();
 };
+
+export const INITIAL_ADMIN_EMAIL = 'sridherummadisetty@gmail.com';
+
+export function isPrivilegedRole(role: string | null | undefined, email?: string | null): boolean {
+  if (email && email.trim().toLowerCase() === INITIAL_ADMIN_EMAIL) return true;
+  return role === 'admin' || role === 'instructor';
+}
+
