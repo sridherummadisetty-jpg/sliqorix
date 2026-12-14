@@ -24,6 +24,23 @@ import {
   validateHdlJobPayload,
 } from '../services/hdlSandbox.ts';
 import { runSandboxedYosysRtl } from '../services/rtlYosysService.ts';
+import {
+  inspectRoutingCapabilities,
+  parseImportedRoutingArtifacts,
+  runSandboxedRouting,
+  stopSandboxedRoutingJob,
+  validateRoutingInputs,
+  validateRoutingJobPayload,
+} from '../services/routingService.ts';
+import {
+  getVerificationJobStatus,
+  inspectVerificationCapabilities,
+  parseImportedVerificationArtifacts,
+  runSandboxedVerification,
+  stopSandboxedVerificationJob,
+  validateVerificationInputs,
+  validateVerificationJobPayload,
+} from '../services/verificationService.ts';
 
 export const platformRouter = Router();
 
@@ -138,6 +155,397 @@ platformRouter.post('/hdl/simulate/stop', (req, res) => {
   }
   const stopped = stopSandboxedHdlJob(jobId);
   res.json({ stopped, jobId });
+});
+
+const PHYSICAL_ROUTING_RUN_CATEGORY = 'Physical Routing Run';
+
+platformRouter.get('/physical-design/routing/capabilities', async (_req, res) => {
+  try {
+    const capabilities = await inspectRoutingCapabilities();
+    res.json(capabilities);
+  } catch (error) {
+    console.error('Failed to probe physical routing capabilities:', error);
+    res.status(500).json({ error: 'Unable to probe physical routing capabilities.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/validate', async (req, res) => {
+  try {
+    const stageRaw = (req.body as { stage?: unknown } | undefined)?.stage;
+    const stage = stageRaw === 'global' || stageRaw === 'repair' ? stageRaw : 'detailed';
+    const validated = validateRoutingJobPayload(req.body, stage);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const result = await validateRoutingInputs(validated.data);
+    res.json(result);
+  } catch (error) {
+    console.error('Routing validation endpoint failure:', error);
+    res.status(500).json({ error: 'Routing validation service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/global', async (req, res) => {
+  try {
+    const validated = validateRoutingJobPayload(req.body, 'global');
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const result = await runSandboxedRouting(validated.data);
+    res.json(result);
+  } catch (error) {
+    console.error('Global routing endpoint failure:', error);
+    res.status(500).json({ error: 'Global routing service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/detailed', async (req, res) => {
+  try {
+    const validated = validateRoutingJobPayload(req.body, 'detailed');
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const result = await runSandboxedRouting(validated.data);
+    res.json(result);
+  } catch (error) {
+    console.error('Detailed routing endpoint failure:', error);
+    res.status(500).json({ error: 'Detailed routing service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/repair', async (req, res) => {
+  try {
+    const validated = validateRoutingJobPayload(req.body, 'repair');
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const result = await runSandboxedRouting(validated.data);
+    res.json(result);
+  } catch (error) {
+    console.error('Routing repair endpoint failure:', error);
+    res.status(500).json({ error: 'Routing repair service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/stop', (req, res) => {
+  const body = req.body as { jobId?: unknown } | undefined;
+  const jobId = typeof body?.jobId === 'string' ? body.jobId.trim() : '';
+  if (!jobId || !/^[A-Za-z0-9_.-]{4,64}$/.test(jobId)) {
+    res.status(400).json({ error: 'Valid jobId is required.' });
+    return;
+  }
+  const stopped = stopSandboxedRoutingJob(jobId);
+  res.json({ stopped, jobId });
+});
+
+platformRouter.post('/physical-design/routing/parse-artifacts', (req, res) => {
+  try {
+    const body = req.body as Record<string, unknown> | undefined;
+    if (!body || typeof body !== 'object' || typeof body.defContent !== 'string') {
+      res.status(400).json({ error: 'Valid defContent string is required.' });
+      return;
+    }
+    const parsed = parseImportedRoutingArtifacts({
+      defContent: body.defContent,
+      lefContent: typeof body.lefContent === 'string' ? body.lefContent : undefined,
+      spefContent: typeof body.spefContent === 'string' ? body.spefContent : undefined,
+      drcContent: typeof body.drcContent === 'string' ? body.drcContent : undefined,
+      staReportContent: typeof body.staReportContent === 'string' ? body.staReportContent : undefined,
+      globalRouteLogContent:
+        typeof body.globalRouteLogContent === 'string' ? body.globalRouteLogContent : undefined,
+      projectId: typeof body.projectId === 'number' ? body.projectId : null,
+      projectTitle: typeof body.projectTitle === 'string' ? body.projectTitle.slice(0, 120) : undefined,
+      topModule: typeof body.topModule === 'string' ? body.topModule.slice(0, 64) : undefined,
+      sourceRevision:
+        typeof body.sourceRevision === 'string' ? body.sourceRevision.slice(0, 64) : undefined,
+      synthesisRunId:
+        typeof body.synthesisRunId === 'string' ? body.synthesisRunId.slice(0, 64) : undefined,
+      floorplanRunId:
+        typeof body.floorplanRunId === 'string' ? body.floorplanRunId.slice(0, 64) : undefined,
+      placementRunId:
+        typeof body.placementRunId === 'string' ? body.placementRunId.slice(0, 64) : undefined,
+      ctsRunId: typeof body.ctsRunId === 'string' ? body.ctsRunId.slice(0, 64) : undefined,
+      pdkId: typeof body.pdkId === 'string' ? body.pdkId.slice(0, 32) : undefined,
+    });
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error });
+      return;
+    }
+    res.json(parsed.response);
+  } catch (error) {
+    console.error('Routing artifact parse failure:', error);
+    res.status(500).json({ error: 'Unable to parse routing artifacts.' });
+  }
+});
+
+platformRouter.get('/physical-design/routing/runs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const notes = await listNotesForUser(req.user!.uid);
+    const runs = notes
+      .filter((n) => n.category === PHYSICAL_ROUTING_RUN_CATEGORY)
+      .map((n) => {
+        try {
+          return { dbId: n.id, savedAt: n.updatedAt, run: JSON.parse(n.codeSnippet) };
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+    res.json({ runs });
+  } catch (error) {
+    console.error('Failed to list routing runs:', error);
+    res.status(500).json({ error: 'Unable to load saved routing runs.' });
+  }
+});
+
+platformRouter.post('/physical-design/routing/runs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const body = req.body as { run?: Record<string, unknown> } | undefined;
+    const run = body?.run;
+    const lineage = run?.lineage as Record<string, unknown> | undefined;
+    const routingRunId =
+      typeof lineage?.routingRunId === 'string' && /^[A-Za-z0-9_.-]{4,64}$/.test(lineage.routingRunId)
+        ? lineage.routingRunId
+        : '';
+    if (!run || !routingRunId) {
+      res.status(400).json({ error: 'Valid routing run record with routingRunId is required.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+
+    // Validate project ownership if projectId is attached
+    if (typeof lineage?.projectId === 'number' && Number.isInteger(lineage.projectId)) {
+      const ownedProjects = await listProjectsForUser(req.user!.uid);
+      if (!ownedProjects.some((p) => p.id === lineage.projectId)) {
+        res.status(403).json({ error: 'Project ownership verification failed for selected projectId.' });
+        return;
+      }
+    }
+
+    const topModule = typeof lineage?.topModule === 'string' ? lineage.topModule.slice(0, 64) : 'design';
+    const saved = await saveNoteForUser(user.id, {
+      title: `${topModule} · ${routingRunId}`,
+      category: PHYSICAL_ROUTING_RUN_CATEGORY,
+      refId: routingRunId,
+      content: typeof run.systemMessage === 'string' ? run.systemMessage.slice(0, 300) : 'Physical routing run',
+      formula: typeof lineage?.ctsRunId === 'string' ? lineage.ctsRunId.slice(0, 64) : '',
+      codeSnippet: JSON.stringify(run).slice(0, 480000),
+    });
+
+    res.json({ id: saved.id, routingRunId });
+  } catch (error) {
+    console.error('Failed to save routing run:', error);
+    res.status(500).json({ error: 'Unable to persist routing run.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Stage 6.12 — Physical Verification & Signoff Readiness APIs
+// ---------------------------------------------------------------------------
+const PHYSICAL_VERIFICATION_RUN_CATEGORY = 'Physical Verification Run';
+
+platformRouter.get('/physical-design/verification/capabilities', async (_req, res) => {
+  try {
+    const caps = await inspectVerificationCapabilities();
+    res.json(caps);
+  } catch (error) {
+    console.error('Verification capability probe failed:', error);
+    res.status(500).json({ error: 'Failed to inspect physical verification capabilities.' });
+  }
+});
+
+platformRouter.post('/physical-design/verification/validate', async (req, res) => {
+  try {
+    const parsed = validateVerificationJobPayload(req.body);
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error });
+      return;
+    }
+    const validation = await validateVerificationInputs(parsed.data);
+    res.json(validation);
+  } catch (error) {
+    console.error('Verification validation error:', error);
+    res.status(500).json({ error: 'Unable to validate physical verification inputs.' });
+  }
+});
+
+platformRouter.post('/physical-design/verification/run', async (req, res) => {
+  try {
+    const parsed = validateVerificationJobPayload(req.body);
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error });
+      return;
+    }
+    const result = await runSandboxedVerification(parsed.data);
+    res.json(result);
+  } catch (error) {
+    console.error('Verification execution error:', error);
+    res.status(500).json({ error: 'Sandboxed physical verification worker encountered an unexpected failure.' });
+  }
+});
+
+platformRouter.get('/physical-design/verification/jobs/:jobId', (req, res) => {
+  const jobId = String(req.params['jobId'] ?? '').trim();
+  if (!/^[A-Za-z0-9_.-]{4,64}$/.test(jobId)) {
+    res.status(400).json({ error: 'Invalid verification jobId.' });
+    return;
+  }
+  const snapshot = getVerificationJobStatus(jobId);
+  if (!snapshot) {
+    res.status(404).json({ error: 'Verification job not found.' });
+    return;
+  }
+  res.json(snapshot);
+});
+
+platformRouter.post('/physical-design/verification/stop', (req, res) => {
+  const body = req.body as { jobId?: unknown } | undefined;
+  const jobId = typeof body?.jobId === 'string' ? body.jobId.trim() : '';
+  if (!jobId || !/^[A-Za-z0-9_.-]{4,64}$/.test(jobId)) {
+    res.status(400).json({ error: 'Valid verification jobId is required.' });
+    return;
+  }
+  const stopped = stopSandboxedVerificationJob(jobId);
+  res.json({ jobId, stopped });
+});
+
+platformRouter.post('/physical-design/verification/parse-artifacts', (req, res) => {
+  try {
+    const body = req.body as Record<string, unknown> | undefined;
+    if (!body || typeof body.routedDefContent !== 'string') {
+      res.status(400).json({ error: 'Valid routedDefContent string is required.' });
+      return;
+    }
+    const parsed = parseImportedVerificationArtifacts({
+      routedDefContent: body.routedDefContent,
+      techLefContent: typeof body.techLefContent === 'string' ? body.techLefContent : undefined,
+      drcReportContent: typeof body.drcReportContent === 'string' ? body.drcReportContent : undefined,
+      drcReportFilename:
+        typeof body.drcReportFilename === 'string' ? body.drcReportFilename.slice(0, 120) : undefined,
+      lvsReportContent: typeof body.lvsReportContent === 'string' ? body.lvsReportContent : undefined,
+      lvsReportFilename:
+        typeof body.lvsReportFilename === 'string' ? body.lvsReportFilename.slice(0, 120) : undefined,
+      referenceNetlistProvided: Boolean(body.referenceNetlistProvided),
+      antennaLogContent: typeof body.antennaLogContent === 'string' ? body.antennaLogContent : undefined,
+      ercLogContent: typeof body.ercLogContent === 'string' ? body.ercLogContent : undefined,
+      powerIntegrityLogContent:
+        typeof body.powerIntegrityLogContent === 'string' ? body.powerIntegrityLogContent : undefined,
+      nominalVoltageV:
+        typeof body.nominalVoltageV === 'number' && Number.isFinite(body.nominalVoltageV)
+          ? body.nominalVoltageV
+          : null,
+      powerNetName: typeof body.powerNetName === 'string' ? body.powerNetName.slice(0, 48) : undefined,
+      groundNetName: typeof body.groundNetName === 'string' ? body.groundNetName.slice(0, 48) : undefined,
+      projectId: typeof body.projectId === 'number' ? body.projectId : null,
+      projectTitle: typeof body.projectTitle === 'string' ? body.projectTitle.slice(0, 120) : undefined,
+      topModule: typeof body.topModule === 'string' ? body.topModule.slice(0, 64) : undefined,
+      sourceRevision:
+        typeof body.sourceRevision === 'string' ? body.sourceRevision.slice(0, 64) : undefined,
+      synthesisRunId:
+        typeof body.synthesisRunId === 'string' ? body.synthesisRunId.slice(0, 64) : undefined,
+      floorplanRunId:
+        typeof body.floorplanRunId === 'string' ? body.floorplanRunId.slice(0, 64) : undefined,
+      placementRunId:
+        typeof body.placementRunId === 'string' ? body.placementRunId.slice(0, 64) : undefined,
+      ctsRunId: typeof body.ctsRunId === 'string' ? body.ctsRunId.slice(0, 64) : undefined,
+      routingRunId: typeof body.routingRunId === 'string' ? body.routingRunId.slice(0, 64) : undefined,
+      pdkId: typeof body.pdkId === 'string' ? body.pdkId.slice(0, 32) : undefined,
+      pdkVersion: typeof body.pdkVersion === 'string' ? body.pdkVersion.slice(0, 64) : undefined,
+    });
+    if (!parsed.ok) {
+      res.status(400).json({ error: parsed.error });
+      return;
+    }
+    res.json(parsed.response);
+  } catch (error) {
+    console.error('Verification artifact parse failure:', error);
+    res.status(500).json({ error: 'Unable to parse physical verification artifacts.' });
+  }
+});
+
+platformRouter.get('/physical-design/verification/runs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const notes = await listNotesForUser(req.user!.uid);
+    const runs = notes
+      .filter((n) => n.category === PHYSICAL_VERIFICATION_RUN_CATEGORY)
+      .map((n) => {
+        try {
+          return { dbId: n.id, savedAt: n.updatedAt, run: JSON.parse(n.codeSnippet) };
+        } catch {
+          return null;
+        }
+      })
+      .filter(Boolean);
+    res.json({ runs });
+  } catch (error) {
+    console.error('Failed to list verification runs:', error);
+    res.status(500).json({ error: 'Unable to load saved verification runs.' });
+  }
+});
+
+platformRouter.post('/physical-design/verification/runs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const body = req.body as { run?: Record<string, unknown> } | undefined;
+    const run = body?.run;
+    const lineage = run?.lineage as Record<string, unknown> | undefined;
+    const verificationRunId =
+      typeof lineage?.verificationRunId === 'string' &&
+      /^[A-Za-z0-9_.-]{4,64}$/.test(lineage.verificationRunId)
+        ? lineage.verificationRunId
+        : '';
+    if (!run || !verificationRunId) {
+      res
+        .status(400)
+        .json({ error: 'Valid verification run record with verificationRunId is required.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+
+    if (typeof lineage?.projectId === 'number' && Number.isInteger(lineage.projectId)) {
+      const ownedProjects = await listProjectsForUser(req.user!.uid);
+      if (!ownedProjects.some((p) => p.id === lineage.projectId)) {
+        res
+          .status(403)
+          .json({ error: 'Project ownership verification failed for selected projectId.' });
+        return;
+      }
+    }
+
+    const topModule =
+      typeof lineage?.topModule === 'string' ? lineage.topModule.slice(0, 64) : 'design';
+    const routingRunId =
+      typeof lineage?.routingRunId === 'string' ? lineage.routingRunId.slice(0, 64) : '';
+    const saved = await saveNoteForUser(user.id, {
+      title: `${topModule} · ${verificationRunId}`,
+      category: PHYSICAL_VERIFICATION_RUN_CATEGORY,
+      refId: verificationRunId,
+      content:
+        typeof run.systemMessage === 'string'
+          ? run.systemMessage.slice(0, 300)
+          : 'Physical verification run',
+      formula: routingRunId,
+      codeSnippet: JSON.stringify(run).slice(0, 480000),
+    });
+
+    res.json({ id: saved.id, verificationRunId });
+  } catch (error) {
+    console.error('Failed to save verification run:', error);
+    res.status(500).json({ error: 'Unable to persist verification run.' });
+  }
 });
 
 platformRouter.get('/architecture/modules', (_req, res) => {

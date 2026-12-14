@@ -47,6 +47,15 @@ import { PhysicalPlacementPage } from './pages/PhysicalPlacementPage.tsx';
 import { PhysicalPlacementViewerPage } from './pages/PhysicalPlacementViewerPage.tsx';
 import { ClockTreeSynthesisPage } from './pages/ClockTreeSynthesisPage.tsx';
 import { ClockTreeViewerPage } from './pages/ClockTreeViewerPage.tsx';
+import { PhysicalRoutingPage } from './pages/PhysicalRoutingPage.tsx';
+import { PhysicalRoutingViewerPage } from './pages/PhysicalRoutingViewerPage.tsx';
+import { PhysicalVerificationPage } from './pages/PhysicalVerificationPage.tsx';
+import { PhysicalVerificationViewerPage } from './pages/PhysicalVerificationViewerPage.tsx';
+import type { DrcViolationItem, RoutingExecutionResponse } from './types/routing.ts';
+import type {
+  PhysicalDrcViolation,
+  VerificationExecutionResponse,
+} from './types/verification.ts';
 
 function cleanPathname(rawPath: string): string {
   return rawPath.split('?')[0].replace(/\/+$/, '') || '/';
@@ -110,6 +119,33 @@ export default function App() {
     useState<ImportedStudioCircuit | null>(null);
   const [pendingLogicImport, setPendingLogicImport] =
     useState<ImportedLogicLabCircuit | null>(null);
+
+  // Stage 6.11 Detailed Routing & Interactive Routing Viewer shared run state
+  const [routingRuns, setRoutingRuns] = useState<RoutingExecutionResponse[]>([]);
+  const [activeRoutingRun, setActiveRoutingRun] =
+    useState<RoutingExecutionResponse | null>(null);
+  const [focusedDrcViolation, setFocusedDrcViolation] =
+    useState<DrcViolationItem | null>(null);
+
+  const handleRecordRoutingRun = useCallback((run: RoutingExecutionResponse) => {
+    setRoutingRuns((prev) => [run, ...prev.filter((r) => r.jobId !== run.jobId)]);
+    setActiveRoutingRun(run);
+  }, []);
+
+  // Stage 6.12 Physical Verification & Verification Layout Viewer shared run state
+  const [verificationRuns, setVerificationRuns] = useState<VerificationExecutionResponse[]>([]);
+  const [activeVerificationRun, setActiveVerificationRun] =
+    useState<VerificationExecutionResponse | null>(null);
+  const [focusedVerificationViolation, setFocusedVerificationViolation] =
+    useState<PhysicalDrcViolation | null>(null);
+
+  const handleRecordVerificationRun = useCallback((run: VerificationExecutionResponse) => {
+    setVerificationRuns((prev) => [
+      run,
+      ...prev.filter((r) => r.lineage.verificationRunId !== run.lineage.verificationRunId),
+    ]);
+    setActiveVerificationRun(run);
+  }, []);
 
   const navigate = useCallback((targetPath: string) => {
     const next = cleanPathname(targetPath);
@@ -593,6 +629,69 @@ export default function App() {
             onNavigate={navigate}
           />
         );
+      case '/physical-design/routing':
+        return (
+          <PhysicalRoutingPage
+            project={workspaceProject}
+            cloudProjects={projects}
+            fbUser={fbUser}
+            edaCapabilities={edaCapabilities}
+            routingRuns={routingRuns}
+            activeRoutingRun={activeRoutingRun}
+            onSelectRoutingRun={(run) => setActiveRoutingRun(run)}
+            onRecordRoutingRun={handleRecordRoutingRun}
+            onInspectDrcInViewer={(run, violation) => {
+              setActiveRoutingRun(run);
+              setFocusedDrcViolation(violation);
+              navigate('/physical-design/routing-viewer');
+            }}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/routing-viewer':
+        return (
+          <PhysicalRoutingViewerPage
+            project={workspaceProject}
+            edaCapabilities={edaCapabilities}
+            activeRoutingRun={activeRoutingRun}
+            focusedViolation={focusedDrcViolation}
+            onClearFocusedViolation={() => setFocusedDrcViolation(null)}
+            onRecordRoutingRun={handleRecordRoutingRun}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/verification':
+        return (
+          <PhysicalVerificationPage
+            project={workspaceProject}
+            cloudProjects={projects}
+            fbUser={fbUser}
+            edaCapabilities={edaCapabilities}
+            routingRuns={routingRuns}
+            activeRoutingRun={activeRoutingRun}
+            verificationRuns={verificationRuns}
+            activeVerificationRun={activeVerificationRun}
+            onSelectVerificationRun={(run) => setActiveVerificationRun(run)}
+            onRecordVerificationRun={handleRecordVerificationRun}
+            onLocateViolationInViewer={(run, violation) => {
+              setActiveVerificationRun(run);
+              setFocusedVerificationViolation(violation);
+              navigate('/physical-design/verification-viewer');
+            }}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/verification-viewer':
+        return (
+          <PhysicalVerificationViewerPage
+            project={workspaceProject}
+            edaCapabilities={edaCapabilities}
+            activeVerificationRun={activeVerificationRun}
+            focusedViolation={focusedVerificationViolation}
+            onClearFocusedViolation={() => setFocusedVerificationViolation(null)}
+            onNavigate={navigate}
+          />
+        );
       case '/projects':
         return (
           <ProjectsPage
@@ -667,6 +766,10 @@ export default function App() {
           activeRoute?.path === '/physical-design/placement-viewer' ||
           activeRoute?.path === '/physical-design/clock-tree-synthesis' ||
           activeRoute?.path === '/physical-design/clock-tree-viewer' ||
+          activeRoute?.path === '/physical-design/routing' ||
+          activeRoute?.path === '/physical-design/routing-viewer' ||
+          activeRoute?.path === '/physical-design/verification' ||
+          activeRoute?.path === '/physical-design/verification-viewer' ||
           activeRoute?.path === '/digital-logic-lab' ||
           activeRoute?.path === '/circuit-designer'
         }
