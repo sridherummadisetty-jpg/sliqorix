@@ -29,6 +29,7 @@ import {
   Trash2,
   Trophy,
   Undo2,
+  Workflow,
   XCircle,
   ZoomIn,
   ZoomOut,
@@ -78,6 +79,7 @@ interface BuildModeWorkspaceProps {
   saveStatusMessage: string | null;
   fbUser: User | null;
   onSignIn: () => void;
+  onOpenInCircuitStudio?: (graph: CircuitGraph, title: string) => void;
 }
 
 type BottomDockTab = 'truth-table' | 'validation' | 'challenge';
@@ -109,6 +111,7 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
   saveStatusMessage,
   fbUser,
   onSignIn,
+  onOpenInCircuitStudio,
 }) => {
   const reactFlow = useReactFlow();
   const canvasWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -137,6 +140,38 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
     [activeChallengeId],
   );
 
+  const [canvasReady, setCanvasReady] = useState(false);
+
+  useEffect(() => {
+    const el = canvasWrapperRef.current;
+    if (!el) return;
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      setCanvasReady(rect.width > 0 && rect.height > 0);
+    };
+    updateSize();
+    if (typeof ResizeObserver === 'undefined') {
+      setCanvasReady(true);
+      return;
+    }
+    const ro = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      setCanvasReady(entry.contentRect.width > 0 && entry.contentRect.height > 0);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [mobileTab]);
+
+  const safeFitView = useCallback(
+    (duration = 0) => {
+      const el = canvasWrapperRef.current;
+      if (!el || el.clientWidth <= 0 || el.clientHeight <= 0) return;
+      void reactFlow.fitView({ padding: '18%', duration });
+    },
+    [reactFlow],
+  );
+
   // Reset challenge UI whenever challenge selection changes
   useEffect(() => {
     setRevealedHintsCount(0);
@@ -146,13 +181,14 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
     }
   }, [activeChallengeId]);
 
-  // Fit view whenever an experiment or challenge loads
+  // Fit view whenever an experiment or challenge loads and canvas is visible
   useEffect(() => {
+    if (!canvasReady) return;
     const t = window.setTimeout(() => {
-      void reactFlow.fitView({ padding: 0.22, duration: 200 });
+      safeFitView(0);
     }, 60);
     return () => window.clearTimeout(t);
-  }, [activeExperimentId, activeChallengeId, reactFlow]);
+  }, [activeExperimentId, activeChallengeId, canvasReady, safeFitView]);
 
   // Real-time graph evaluation, validation, truth table & Boolean expressions
   const evaluation = useMemo(() => evaluateCircuit(graph), [graph]);
@@ -1246,7 +1282,7 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
 
           <button
             type="button"
-            onClick={() => void reactFlow.zoomIn({ duration: 150 })}
+            onClick={() => canvasReady && void reactFlow.zoomIn({ duration: 150 })}
             title="Zoom in"
             aria-label="Zoom in"
             className="cursor-pointer rounded p-1.5 text-slate-300 hover:bg-slate-800"
@@ -1255,7 +1291,7 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => void reactFlow.zoomOut({ duration: 150 })}
+            onClick={() => canvasReady && void reactFlow.zoomOut({ duration: 150 })}
             title="Zoom out"
             aria-label="Zoom out"
             className="cursor-pointer rounded p-1.5 text-slate-300 hover:bg-slate-800"
@@ -1264,7 +1300,7 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => void reactFlow.fitView({ padding: 0.22, duration: 180 })}
+            onClick={() => safeFitView(180)}
             title="Fit to screen"
             aria-label="Fit to screen"
             className="cursor-pointer rounded p-1.5 text-slate-300 hover:bg-slate-800"
@@ -1315,6 +1351,31 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
             <FolderOpen className="h-3 w-3 text-sky-400" />
             <span>Saved ({savedCircuits.length})</span>
           </button>
+          {onOpenInCircuitStudio && (
+            <button
+              type="button"
+              disabled={graph.nodes.length === 0}
+              onClick={() => {
+                const expTitle = PREBUILT_EXPERIMENTS.find(
+                  (e) => e.id === activeExperimentId,
+                )?.title;
+                const chTitle = DIGITAL_LOGIC_CHALLENGES.find(
+                  (c) => c.id === activeChallengeId,
+                )?.title;
+                const derivedName = (
+                  expTitle ??
+                  chTitle ??
+                  'Logic Lab Circuit'
+                ).replace(/^\d+\.\s*/, '');
+                onOpenInCircuitStudio(graph, derivedName);
+              }}
+              title="Open this circuit in Circuit Design Studio"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-cyan-500/50 bg-cyan-950/30 px-2.5 py-1 text-[11px] font-medium text-cyan-200 hover:bg-cyan-900/40 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <Workflow className="h-3 w-3 text-cyan-400" />
+              <span>Open in Studio</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleOpenSaveModal}
@@ -1337,21 +1398,26 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
         onDrop={handleDrop}
         className="relative min-h-[340px] flex-1"
       >
-        <ReactFlow
-          nodes={flowNodes}
-          edges={flowEdges}
-          nodeTypes={CIRCUIT_NODE_TYPES}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          onConnect={onConnect}
-          connectionMode={ConnectionMode.Loose}
-          deleteKeyCode={['Backspace', 'Delete']}
-          fitView
-          proOptions={{ hideAttribution: true }}
-          style={{ backgroundColor: '#0B0E14' }}
-        >
-          <Background color="#1E293B" gap={20} size={1} />
-        </ReactFlow>
+        {canvasReady && (
+          <ReactFlow
+            nodes={flowNodes}
+            edges={flowEdges}
+            nodeTypes={CIRCUIT_NODE_TYPES}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            onConnect={onConnect}
+            connectionMode={ConnectionMode.Loose}
+            deleteKeyCode={['Backspace', 'Delete']}
+            fitView
+            fitViewOptions={{ padding: '18%' }}
+            minZoom={0.25}
+            maxZoom={2}
+            proOptions={{ hideAttribution: true }}
+            style={{ backgroundColor: '#0B0E14' }}
+          >
+            <Background color="#1E293B" gap={20} size={1} />
+          </ReactFlow>
+        )}
       </div>
     </div>
   );
@@ -1437,22 +1503,38 @@ const InnerCanvasWorkspace: React.FC<BuildModeWorkspaceProps> = ({
         ))}
       </div>
 
-      {/* Responsive Mobile/Tablet Body (< lg) */}
-      <div className="lg:hidden">
-        {mobileTab === 'palette' && <div className="h-[460px]">{renderPalettePanel()}</div>}
-        {mobileTab === 'canvas' && <div className="h-[480px]">{renderCanvasPanel()}</div>}
-        {mobileTab === 'properties' && <div className="h-[460px]">{renderPropertiesPanel()}</div>}
-        {mobileTab === 'results' && <div className="h-[420px]">{renderBottomResultsPanel()}</div>}
-      </div>
-
-      {/* Desktop 4-Region EDA Layout (>= lg): Left Gate Library | Center Canvas | Right Properties | Bottom Truth Table & Validation */}
-      <div className="hidden lg:flex lg:flex-col lg:gap-3">
-        <div className="grid h-[500px] grid-cols-12 gap-3">
-          <div className="col-span-2 min-w-0 h-full">{renderPalettePanel()}</div>
-          <div className="col-span-7 min-w-0 h-full">{renderCanvasPanel()}</div>
-          <div className="col-span-3 min-w-0 h-full">{renderPropertiesPanel()}</div>
+      {/* Unified Responsive 4-Region EDA Layout (single mounted canvas instance) */}
+      <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:h-[500px] lg:grid-cols-12">
+          <div
+            className={`${
+              mobileTab === 'palette' ? 'block h-[460px]' : 'hidden'
+            } min-w-0 lg:col-span-2 lg:block lg:h-full`}
+          >
+            {renderPalettePanel()}
+          </div>
+          <div
+            className={`${
+              mobileTab === 'canvas' ? 'block h-[480px]' : 'hidden'
+            } min-w-0 lg:col-span-7 lg:block lg:h-full`}
+          >
+            {renderCanvasPanel()}
+          </div>
+          <div
+            className={`${
+              mobileTab === 'properties' ? 'block h-[460px]' : 'hidden'
+            } min-w-0 lg:col-span-3 lg:block lg:h-full`}
+          >
+            {renderPropertiesPanel()}
+          </div>
         </div>
-        <div className="h-[250px] min-w-0">{renderBottomResultsPanel()}</div>
+        <div
+          className={`${
+            mobileTab === 'results' ? 'block h-[420px]' : 'hidden'
+          } min-w-0 lg:block lg:h-[250px]`}
+        >
+          {renderBottomResultsPanel()}
+        </div>
       </div>
 
       {/* Save Circuit Modal */}

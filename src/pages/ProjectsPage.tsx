@@ -17,6 +17,7 @@ interface ProjectsPageProps {
   onSignIn: () => void;
   onCreateProject: () => void;
   onOpenProjectInStudio: (project: ProjectSummaryItem) => void;
+  onDeleteProject?: (projectId: number) => void;
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({
@@ -28,6 +29,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   onSignIn,
   onCreateProject,
   onOpenProjectInStudio,
+  onDeleteProject,
 }) => {
   return (
     <div className="space-y-6">
@@ -78,6 +80,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
               key={proj.id}
               project={proj}
               onOpen={onOpenProjectInStudio}
+              onDelete={onDeleteProject}
             />
           ))}
         </div>

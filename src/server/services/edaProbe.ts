@@ -16,7 +16,7 @@ const STATIC_TOOL_ALLOWLIST: Omit<EdaToolCapability, 'installed' | 'resolvedPath
     binary: 'iverilog',
     role: 'Verilog syntax checking, elaboration, and compilation',
     processCategory: 'Simulation',
-    plannedStage: 'Stage 3',
+    plannedStage: 'Stages 5–6 (Active)',
   },
   {
     id: 'vvp',
@@ -24,7 +24,7 @@ const STATIC_TOOL_ALLOWLIST: Omit<EdaToolCapability, 'installed' | 'resolvedPath
     binary: 'vvp',
     role: 'Executes compiled Verilog simulations and emits VCD traces',
     processCategory: 'Simulation',
-    plannedStage: 'Stage 3',
+    plannedStage: 'Stage 6 (Active)',
   },
   {
     id: 'verilator',
@@ -32,7 +32,7 @@ const STATIC_TOOL_ALLOWLIST: Omit<EdaToolCapability, 'installed' | 'resolvedPath
     binary: 'verilator',
     role: 'Strict RTL linting, static analysis, and coverage compilation',
     processCategory: 'Simulation',
-    plannedStage: 'Stage 4',
+    plannedStage: 'Upcoming EDA Worker',
   },
   {
     id: 'yosys',
@@ -40,7 +40,7 @@ const STATIC_TOOL_ALLOWLIST: Omit<EdaToolCapability, 'installed' | 'resolvedPath
     binary: 'yosys',
     role: 'RTL schematic JSON extraction and standard-cell gate synthesis',
     processCategory: 'Synthesis',
-    plannedStage: 'Stage 5',
+    plannedStage: 'Stage 6 (RTL Active)',
   },
   {
     id: 'openroad',
@@ -48,7 +48,7 @@ const STATIC_TOOL_ALLOWLIST: Omit<EdaToolCapability, 'installed' | 'resolvedPath
     binary: 'openroad',
     role: 'Floorplan, standard-cell placement, clock tree synthesis, and routing',
     processCategory: 'Physical Design',
-    plannedStage: 'Stage 6',
+    plannedStage: 'Stage 7 (Physical Design)',
   },
 ];
 

@@ -3,6 +3,7 @@ import { sql } from 'drizzle-orm';
 import { db } from '../../db/index.ts';
 import {
   deleteNoteForUser,
+  deleteProjectForUser,
   getOrCreateUser,
   getUserProgressSummary,
   listNotesForUser,
@@ -13,9 +14,20 @@ import {
 } from '../../db/queries.ts';
 import { requireAuth, type AuthRequest } from '../../middleware/auth.ts';
 import { APP_ROUTES, CHIP_LIFECYCLE_WORKFLOW, PLATFORM_MODULES_22 } from '../../config/navigation.ts';
+import type { HdlWorkspaceFilePayload } from '../../types/platform.ts';
 import { inspectEdaCapabilities, WORKER_SANDBOX_POLICY } from '../services/edaProbe.ts';
+import {
+  getHdlBackendStatus,
+  runSandboxedHdlCompile,
+  runSandboxedHdlSimulate,
+  stopSandboxedHdlJob,
+  validateHdlJobPayload,
+} from '../services/hdlSandbox.ts';
+import { runSandboxedYosysRtl } from '../services/rtlYosysService.ts';
 
 export const platformRouter = Router();
+
+const HDL_WORKSPACE_BUNDLE_CATEGORY = 'HDL Project Workspace';
 
 platformRouter.get('/health', async (_req, res) => {
   const configured = Boolean(process.env['SQL_HOST'] && process.env['SQL_DB_NAME']);
@@ -57,6 +69,77 @@ platformRouter.get('/eda/capabilities', async (_req, res) => {
   }
 });
 
+platformRouter.get('/hdl/status', async (_req, res) => {
+  try {
+    const status = await getHdlBackendStatus();
+    res.json(status);
+  } catch (error) {
+    console.error('Failed to probe HDL backend status:', error);
+    res.status(500).json({ error: 'Unable to probe HDL compiler backend status.' });
+  }
+});
+
+platformRouter.post('/hdl/compile', async (req, res) => {
+  try {
+    const validated = validateHdlJobPayload(req.body);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const result = await runSandboxedHdlCompile(validated.data);
+    res.json(result);
+  } catch (error) {
+    console.error('HDL compile endpoint failure:', error);
+    res.status(500).json({ error: 'HDL compilation service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/hdl/rtl', async (req, res) => {
+  try {
+    const validated = validateHdlJobPayload(req.body);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const body = req.body as { flatten?: unknown };
+    const result = await runSandboxedYosysRtl(validated.data, {
+      flatten: body.flatten === true,
+    });
+    res.json(result);
+  } catch (error) {
+    console.error('HDL RTL endpoint failure:', error);
+    res.status(500).json({ error: 'RTL elaboration service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/hdl/simulate', async (req, res) => {
+  try {
+    const validated = validateHdlJobPayload(req.body);
+    if (!validated.ok) {
+      res.status(400).json({ error: validated.error });
+      return;
+    }
+    const body = req.body as { jobId?: unknown };
+    const jobId = typeof body.jobId === 'string' ? body.jobId : undefined;
+    const result = await runSandboxedHdlSimulate(validated.data, jobId);
+    res.json(result);
+  } catch (error) {
+    console.error('HDL simulate endpoint failure:', error);
+    res.status(500).json({ error: 'HDL simulation service encountered an internal error.' });
+  }
+});
+
+platformRouter.post('/hdl/simulate/stop', (req, res) => {
+  const body = req.body as { jobId?: unknown } | undefined;
+  const jobId = typeof body?.jobId === 'string' ? body.jobId.trim() : '';
+  if (!jobId || !/^[A-Za-z0-9_-]{4,64}$/.test(jobId)) {
+    res.status(400).json({ error: 'Valid jobId is required.' });
+    return;
+  }
+  const stopped = stopSandboxedHdlJob(jobId);
+  res.json({ stopped, jobId });
+});
+
 platformRouter.get('/architecture/modules', (_req, res) => {
   res.json({
     routes: APP_ROUTES,
@@ -66,10 +149,57 @@ platformRouter.get('/architecture/modules', (_req, res) => {
   });
 });
 
+function sanitizeWorkspaceFilesInput(rawFiles: unknown): HdlWorkspaceFilePayload[] | undefined {
+  if (!Array.isArray(rawFiles) || rawFiles.length === 0) return undefined;
+  const normalized: HdlWorkspaceFilePayload[] = [];
+  for (let i = 0; i < Math.min(rawFiles.length, 16); i++) {
+    const item = rawFiles[i] as Record<string, unknown> | null;
+    if (!item || typeof item !== 'object') continue;
+    const rawName = typeof item.name === 'string' ? item.name.trim().replace(/[^A-Za-z0-9_.-]/g, '_') : '';
+    const kind = item.kind === 'testbench' ? 'testbench' : item.kind === 'rtl' ? 'rtl' : null;
+    const content = typeof item.content === 'string' ? item.content.slice(0, 256 * 1024) : null;
+    if (!rawName || !kind || content === null) continue;
+    normalized.push({
+      id: typeof item.id === 'string' && item.id.trim() ? item.id.slice(0, 64) : `file-${i}`,
+      name: rawName,
+      kind,
+      content,
+    });
+  }
+  return normalized.length > 0 ? normalized : undefined;
+}
+
 platformRouter.get('/projects', requireAuth, async (req: AuthRequest, res) => {
   try {
-    const projects = await listProjectsForUser(req.user!.uid);
-    res.json({ projects });
+    const [projects, notes] = await Promise.all([
+      listProjectsForUser(req.user!.uid),
+      listNotesForUser(req.user!.uid),
+    ]);
+    const bundleByRef = new Map<string, { topModule?: string; files?: HdlWorkspaceFilePayload[] }>();
+    for (const note of notes) {
+      if (note.category === HDL_WORKSPACE_BUNDLE_CATEGORY && note.refId.startsWith('hdl-project-')) {
+        try {
+          const parsed = JSON.parse(note.codeSnippet) as {
+            topModule?: string;
+            files?: HdlWorkspaceFilePayload[];
+          };
+          bundleByRef.set(note.refId, parsed);
+        } catch {
+          // Ignore malformed workspace bundle JSON
+        }
+      }
+    }
+
+    const hydrated = projects.map((proj) => {
+      const bundle = bundleByRef.get(`hdl-project-${proj.id}`);
+      return {
+        ...proj,
+        topModule: bundle?.topModule,
+        files: bundle?.files,
+      };
+    });
+
+    res.json({ projects: hydrated });
   } catch (error) {
     console.error('Failed to list user projects:', error);
     res.status(500).json({ error: 'Unable to load user projects.' });
@@ -84,15 +214,27 @@ platformRouter.post('/projects', requireAuth, async (req: AuthRequest, res) => {
       description?: unknown;
       verilogCode?: unknown;
       testbenchCode?: unknown;
+      lastSimSummary?: unknown;
+      topModule?: unknown;
+      files?: unknown;
     };
 
     const title = typeof body.title === 'string' ? body.title.trim().slice(0, 120) : '';
+    const files = sanitizeWorkspaceFilesInput(body.files);
     const verilogCode =
-      typeof body.verilogCode === 'string' ? body.verilogCode.slice(0, 256 * 1024) : '';
+      typeof body.verilogCode === 'string'
+        ? body.verilogCode.slice(0, 256 * 1024)
+        : (files?.find((f) => f.kind === 'rtl')?.content ?? '');
     const testbenchCode =
-      typeof body.testbenchCode === 'string' ? body.testbenchCode.slice(0, 256 * 1024) : '';
+      typeof body.testbenchCode === 'string'
+        ? body.testbenchCode.slice(0, 256 * 1024)
+        : (files?.find((f) => f.kind === 'testbench')?.content ?? '');
     const description =
       typeof body.description === 'string' ? body.description.trim().slice(0, 400) : '';
+    const lastSimSummary =
+      typeof body.lastSimSummary === 'string' ? body.lastSimSummary.trim().slice(0, 240) : '';
+    const topModule =
+      typeof body.topModule === 'string' ? body.topModule.trim().slice(0, 80) : undefined;
     const projectId =
       typeof body.id === 'number' && Number.isInteger(body.id) && body.id > 0
         ? body.id
@@ -115,12 +257,108 @@ platformRouter.post('/projects', requireAuth, async (req: AuthRequest, res) => {
       description,
       verilogCode,
       testbenchCode,
+      lastSimSummary,
     });
 
-    res.json({ project: saved });
+    if (files && files.length > 0) {
+      const refId = `hdl-project-${saved.id}`;
+      const existingNotes = await listNotesForUser(req.user!.uid);
+      const existingBundle = existingNotes.find(
+        (n) => n.category === HDL_WORKSPACE_BUNDLE_CATEGORY && n.refId === refId,
+      );
+      await saveNoteForUser(user.id, {
+        id: existingBundle?.id,
+        title: saved.title,
+        category: HDL_WORKSPACE_BUNDLE_CATEGORY,
+        refId,
+        content: saved.description || 'Multi-file HDL workspace bundle',
+        formula: topModule ?? '',
+        codeSnippet: JSON.stringify({ topModule, files }).slice(0, 512000),
+      });
+    }
+
+    res.json({
+      project: {
+        ...saved,
+        topModule,
+        files,
+      },
+    });
   } catch (error) {
     console.error('Failed to save user project:', error);
     res.status(500).json({ error: 'Unable to save project.' });
+  }
+});
+
+platformRouter.patch('/projects/:id', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const idNum = Number(req.params['id']);
+    const body = req.body as { title?: unknown; description?: unknown };
+    const nextTitle = typeof body.title === 'string' ? body.title.trim().slice(0, 120) : '';
+    if (!Number.isInteger(idNum) || idNum <= 0 || !nextTitle) {
+      res.status(400).json({ error: 'Valid project ID and new title are required.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+    const existingList = await listProjectsForUser(req.user!.uid);
+    const existing = existingList.find((p) => p.id === idNum);
+    if (!existing) {
+      res.status(404).json({ error: 'Project not found.' });
+      return;
+    }
+
+    const updated = await saveProjectForUser(user.id, {
+      id: idNum,
+      title: nextTitle,
+      description:
+        typeof body.description === 'string'
+          ? body.description.trim().slice(0, 400)
+          : existing.description,
+      verilogCode: existing.verilogCode,
+      testbenchCode: existing.testbenchCode,
+      lastSimSummary: existing.lastSimSummary,
+    });
+
+    res.json({ project: updated });
+  } catch (error) {
+    console.error('Failed to rename user project:', error);
+    res.status(500).json({ error: 'Unable to rename project.' });
+  }
+});
+
+platformRouter.delete('/projects/:id', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const idNum = Number(req.params['id']);
+    if (!Number.isInteger(idNum) || idNum <= 0) {
+      res.status(400).json({ error: 'Invalid project ID.' });
+      return;
+    }
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+    const deleted = await deleteProjectForUser(user.id, idNum);
+    if (!deleted) {
+      res.status(404).json({ error: 'Project not found.' });
+      return;
+    }
+    const notes = await listNotesForUser(req.user!.uid);
+    const bundle = notes.find(
+      (n) => n.category === HDL_WORKSPACE_BUNDLE_CATEGORY && n.refId === `hdl-project-${idNum}`,
+    );
+    if (bundle) {
+      await deleteNoteForUser(user.id, bundle.id);
+    }
+    res.json({ deleted: true });
+  } catch (error) {
+    console.error('Failed to delete user project:', error);
+    res.status(500).json({ error: 'Unable to delete project.' });
   }
 });
 
@@ -282,5 +520,205 @@ platformRouter.post('/logic-lab/challenges', requireAuth, async (req: AuthReques
   } catch (error) {
     console.error('Failed to record logic challenge:', error);
     res.status(500).json({ error: 'Unable to save challenge submission.' });
+  }
+});
+
+const STUDIO_CIRCUIT_CATEGORY = 'Circuit Design Studio';
+
+platformRouter.get('/circuit-studio/circuits', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const notes = await listNotesForUser(req.user!.uid);
+    const circuits = notes
+      .filter((n) => n.category === STUDIO_CIRCUIT_CATEGORY)
+      .map((n) => {
+        let graph = { nodes: [], wires: [] };
+        try {
+          const parsed = JSON.parse(n.codeSnippet);
+          if (parsed && Array.isArray(parsed.nodes) && Array.isArray(parsed.wires)) {
+            graph = parsed;
+          }
+        } catch {
+          // Ignore malformed JSON
+        }
+        return {
+          id: `pg-${n.id}`,
+          dbId: n.id,
+          name: n.title,
+          description: n.content,
+          graph,
+          updatedAt: n.updatedAt,
+          source: 'postgresql',
+        };
+      });
+    res.json({ circuits });
+  } catch (error) {
+    console.error('Failed to list studio circuits:', error);
+    res.status(500).json({ error: 'Unable to load studio circuits.' });
+  }
+});
+
+platformRouter.post('/circuit-studio/circuits', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const body = req.body as {
+      id?: unknown;
+      name?: unknown;
+      description?: unknown;
+      graph?: unknown;
+    };
+    const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
+    const description =
+      typeof body.description === 'string' ? body.description.trim().slice(0, 400) : '';
+    const dbId =
+      typeof body.id === 'number' && Number.isInteger(body.id) && body.id > 0 ? body.id : undefined;
+    const graphObj =
+      body.graph &&
+      typeof body.graph === 'object' &&
+      Array.isArray((body.graph as { nodes?: unknown }).nodes) &&
+      Array.isArray((body.graph as { wires?: unknown }).wires)
+        ? body.graph
+        : null;
+
+    if (!name || !graphObj) {
+      res.status(400).json({ error: 'Valid circuit name and graph payload are required.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+
+    const saved = await saveNoteForUser(user.id, {
+      id: dbId,
+      title: name,
+      category: STUDIO_CIRCUIT_CATEGORY,
+      refId: 'circuit-designer',
+      content: description || 'Circuit Design Studio schematic',
+      formula: '',
+      codeSnippet: JSON.stringify(graphObj).slice(0, 180000),
+    });
+
+    res.json({ id: saved.id, name: saved.title });
+  } catch (error) {
+    console.error('Failed to save studio circuit:', error);
+    res.status(500).json({ error: 'Unable to save studio circuit.' });
+  }
+});
+
+platformRouter.patch('/circuit-studio/circuits/:id', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const idNum = Number(req.params['id']);
+    const body = req.body as { name?: unknown };
+    const nextName = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
+    if (!Number.isInteger(idNum) || idNum <= 0 || !nextName) {
+      res.status(400).json({ error: 'Valid circuit ID and new name are required.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+    const notes = await listNotesForUser(req.user!.uid);
+    const existing = notes.find((n) => n.id === idNum && n.category === STUDIO_CIRCUIT_CATEGORY);
+    if (!existing) {
+      res.status(404).json({ error: 'Studio circuit not found.' });
+      return;
+    }
+
+    const updated = await saveNoteForUser(user.id, {
+      id: idNum,
+      title: nextName,
+      category: existing.category,
+      refId: existing.refId,
+      content: existing.content,
+      formula: existing.formula,
+      codeSnippet: existing.codeSnippet,
+    });
+
+    res.json({ id: updated.id, name: updated.title });
+  } catch (error) {
+    console.error('Failed to rename studio circuit:', error);
+    res.status(500).json({ error: 'Unable to rename studio circuit.' });
+  }
+});
+
+platformRouter.delete('/circuit-studio/circuits/:id', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const idNum = Number(req.params['id']);
+    if (!Number.isInteger(idNum) || idNum <= 0) {
+      res.status(400).json({ error: 'Invalid circuit ID.' });
+      return;
+    }
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+    await deleteNoteForUser(user.id, idNum);
+    res.json({ deleted: true });
+  } catch (error) {
+    console.error('Failed to delete studio circuit:', error);
+    res.status(500).json({ error: 'Unable to delete studio circuit.' });
+  }
+});
+
+platformRouter.get('/circuit-studio/labs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    await getOrCreateUser(req.user!.uid, req.user!.email ?? '', req.user!.name);
+    const summary = await getUserProgressSummary(req.user!.uid);
+    const completedIds = Array.from(
+      new Set(
+        (summary?.submissions ?? [])
+          .filter((s) => s.passed && s.challengeId.startsWith('studio-lab-'))
+          .map((s) => s.challengeId),
+      ),
+    );
+    res.json({ completedIds });
+  } catch (error) {
+    console.error('Failed to load studio lab progress:', error);
+    res.status(500).json({ error: 'Unable to load lab progress.' });
+  }
+});
+
+platformRouter.post('/circuit-studio/labs', requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const body = req.body as {
+      labId?: unknown;
+      circuitJson?: unknown;
+      passed?: unknown;
+      passedCases?: unknown;
+      totalCases?: unknown;
+    };
+    const labId =
+      typeof body.labId === 'string' && body.labId.startsWith('studio-lab-')
+        ? body.labId.slice(0, 80)
+        : '';
+    if (!labId) {
+      res.status(400).json({ error: 'Invalid lab identifier.' });
+      return;
+    }
+
+    const user = await getOrCreateUser(
+      req.user!.uid,
+      req.user!.email ?? '',
+      req.user!.name,
+    );
+
+    const record = await recordChallengeSubmission(user.id, {
+      challengeId: labId,
+      verilogCode: typeof body.circuitJson === 'string' ? body.circuitJson.slice(0, 180000) : '{}',
+      passed: Boolean(body.passed),
+      passedCases: Number.isFinite(Number(body.passedCases)) ? Number(body.passedCases) : 0,
+      totalCases: Number.isFinite(Number(body.totalCases)) ? Number(body.totalCases) : 0,
+      compileErrors: '',
+    });
+
+    res.json(record);
+  } catch (error) {
+    console.error('Failed to record studio lab completion:', error);
+    res.status(500).json({ error: 'Unable to save lab completion.' });
   }
 });

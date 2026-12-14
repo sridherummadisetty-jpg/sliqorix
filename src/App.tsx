@@ -18,14 +18,38 @@ import {
   HdlWorkspacePage,
   type ActiveWorkspaceProject,
 } from './pages/HdlWorkspacePage.tsx';
-import { DigitalLogicLabPage } from './pages/DigitalLogicLabPage.tsx';
+import { saveLocalHdlProject } from './utils/hdlProjectSerialization.ts';
+import {
+  DigitalLogicLabPage,
+  type ImportedLogicLabCircuit,
+} from './pages/DigitalLogicLabPage.tsx';
+import {
+  CircuitDesignStudioPage,
+  type ImportedStudioCircuit,
+} from './pages/CircuitDesignStudioPage.tsx';
+import { convertLogicGraphToStudioGraph } from './engine/circuitStudio/bridge.ts';
+import type { CircuitGraph } from './engine/digitalLogic/types.ts';
 import { Modal } from './components/ui/Modal.tsx';
 import { VlsiStudioOpeningOverlay } from './components/VlsiStudioOpeningOverlay.tsx';
+import { DigitalLogicLearnPage } from './pages/DigitalLogicLearnPage.tsx';
+import { BooleanAlgebraPage } from './pages/BooleanAlgebraPage.tsx';
+import { KMapPage } from './pages/KMapPage.tsx';
+import { NotFoundPage } from './pages/NotFoundPage.tsx';
+import { RtlSimulationPage } from './pages/RtlSimulationPage.tsx';
+import { HdlSimulatorPage } from './pages/HdlSimulatorPage.tsx';
+import { WaveformViewerPage } from './pages/WaveformViewerPage.tsx';
+import { SynchronizedDebugPage } from './pages/SynchronizedDebugPage.tsx';
+import { HdlDebuggerPage } from './pages/HdlDebuggerPage.tsx';
+import { RtlSynthesisPage } from './pages/RtlSynthesisPage.tsx';
+import { GateLevelViewerPage } from './pages/GateLevelViewerPage.tsx';
+import { PhysicalFloorplanPage } from './pages/PhysicalFloorplanPage.tsx';
+import { PhysicalPlacementPage } from './pages/PhysicalPlacementPage.tsx';
+import { PhysicalPlacementViewerPage } from './pages/PhysicalPlacementViewerPage.tsx';
+import { ClockTreeSynthesisPage } from './pages/ClockTreeSynthesisPage.tsx';
+import { ClockTreeViewerPage } from './pages/ClockTreeViewerPage.tsx';
 
-function normalizePath(rawPath: string): string {
-  const cleaned = rawPath.split('?')[0].replace(/\/+$/, '') || '/';
-  const matched = APP_ROUTES.find((r) => r.path === cleaned);
-  return matched ? matched.path : '/';
+function cleanPathname(rawPath: string): string {
+  return rawPath.split('?')[0].replace(/\/+$/, '') || '/';
 }
 
 const DEFAULT_EXPERIMENT = RECOMMENDED_EXPERIMENTS[0];
@@ -34,16 +58,17 @@ function createStarterWorkspace(): ActiveWorkspaceProject {
   return {
     title: DEFAULT_EXPERIMENT.title,
     description: DEFAULT_EXPERIMENT.description,
+    topModule: 'up_counter_4bit',
     files: [
       {
         id: 'rtl-main',
-        name: 'up_counter_4bit.sv',
+        name: 'design.v',
         kind: 'rtl',
         content: DEFAULT_EXPERIMENT.verilogCode,
       },
       {
         id: 'tb-main',
-        name: 'up_counter_4bit_tb.sv',
+        name: 'testbench.v',
         kind: 'testbench',
         content: DEFAULT_EXPERIMENT.testbenchCode,
       },
@@ -54,7 +79,7 @@ function createStarterWorkspace(): ActiveWorkspaceProject {
 export default function App() {
   const [showOpening, setShowOpening] = useState(true);
   const [currentPath, setCurrentPath] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
+    typeof window !== 'undefined' ? cleanPathname(window.location.pathname) : '/',
   );
   const [fbUser, setFbUser] = useState<User | null>(null);
   const [userSummary, setUserSummary] = useState<UserSummaryData | null>(null);
@@ -80,8 +105,14 @@ export default function App() {
   const [newProjectTitle, setNewProjectTitle] = useState('');
   const [newProjectDesc, setNewProjectDesc] = useState('');
 
+  // Cross-module workflow transfer between Stage 3 (Digital Logic Lab) and Stage 4 (Circuit Design Studio)
+  const [pendingStudioImport, setPendingStudioImport] =
+    useState<ImportedStudioCircuit | null>(null);
+  const [pendingLogicImport, setPendingLogicImport] =
+    useState<ImportedLogicLabCircuit | null>(null);
+
   const navigate = useCallback((targetPath: string) => {
-    const next = normalizePath(targetPath);
+    const next = cleanPathname(targetPath);
     if (typeof window !== 'undefined' && window.location.pathname !== next) {
       window.history.pushState({}, '', next);
     }
@@ -91,7 +122,7 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      setCurrentPath(cleanPathname(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -185,26 +216,32 @@ export default function App() {
 
   const handleOpenProjectInStudio = (proj: ProjectSummaryItem) => {
     setSaveMessage(null);
+    const restoredFiles =
+      Array.isArray(proj.files) && proj.files.length > 0
+        ? proj.files
+        : [
+            {
+              id: 'rtl-main',
+              name: 'design.v',
+              kind: 'rtl' as const,
+              content: proj.verilogCode,
+            },
+            {
+              id: 'tb-main',
+              name: 'testbench.v',
+              kind: 'testbench' as const,
+              content:
+                proj.testbenchCode ||
+                '`timescale 1ns/1ps\nmodule testbench;\n  initial begin\n    $finish;\n  end\nendmodule\n',
+            },
+          ];
+
     setWorkspaceProject({
       id: proj.id,
       title: proj.title,
       description: proj.description,
-      files: [
-        {
-          id: 'rtl-main',
-          name: `${proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'design'}.sv`,
-          kind: 'rtl',
-          content: proj.verilogCode,
-        },
-        {
-          id: 'tb-main',
-          name: `${proj.title.toLowerCase().replace(/[^a-z0-9]+/g, '_') || 'design'}_tb.sv`,
-          kind: 'testbench',
-          content:
-            proj.testbenchCode ||
-            '`timescale 1ns/1ps\nmodule testbench;\n  initial begin\n    $finish;\n  end\nendmodule\n',
-        },
-      ],
+      topModule: proj.topModule,
+      files: restoredFiles,
     });
     navigate('/hdl-studio');
   };
@@ -217,13 +254,13 @@ export default function App() {
       files: [
         {
           id: 'rtl-main',
-          name: `${exp.id.replace('exp-', '')}.sv`,
+          name: 'design.v',
           kind: 'rtl',
           content: exp.verilogCode,
         },
         {
           id: 'tb-main',
-          name: `${exp.id.replace('exp-', '')}_tb.sv`,
+          name: 'testbench.v',
           kind: 'testbench',
           content: exp.testbenchCode,
         },
@@ -234,7 +271,8 @@ export default function App() {
 
   const handleSaveWorkspaceToDb = async (proj: ActiveWorkspaceProject) => {
     if (!fbUser) {
-      setSaveMessage('Sign in with Google to save projects to PostgreSQL.');
+      saveLocalHdlProject(proj);
+      setSaveMessage('Saved in browser storage (sign in for PostgreSQL cloud save)');
       return;
     }
 
@@ -250,6 +288,8 @@ export default function App() {
           id: proj.id,
           title: proj.title,
           description: proj.description,
+          topModule: proj.topModule,
+          files: proj.files,
           verilogCode: mainRtl,
           testbenchCode: mainTb,
         }),
@@ -268,26 +308,43 @@ export default function App() {
     }
   };
 
+  const handleDeleteCloudProject = async (projectId: number) => {
+    if (!fbUser) return;
+    try {
+      const res = await authFetch(`/api/projects/${projectId}`, { method: 'DELETE' });
+      if (res.ok) {
+        await fetchUserProfileAndProjects();
+      }
+    } catch {
+      // Ignore error
+    }
+  };
+
   const handleCreateNewProjectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const title = newProjectTitle.trim();
     if (!title) return;
-    const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'module_top';
+    const slug =
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '') || 'design_top';
     const nextProj: ActiveWorkspaceProject = {
       title,
       description: newProjectDesc.trim(),
+      topModule: slug,
       files: [
         {
           id: 'rtl-main',
-          name: `${slug}.sv`,
+          name: 'design.v',
           kind: 'rtl',
-          content: `module ${slug} (\n  input  logic clk,\n  input  logic rst,\n  output logic q\n);\n  always_ff @(posedge clk) begin\n    if (rst) q <= 1'b0;\n    else     q <= ~q;\n  end\nendmodule\n`,
+          content: `module ${slug} (\n  input  wire clk,\n  input  wire rst,\n  output reg  q\n);\n  always @(posedge clk) begin\n    if (rst) q <= 1'b0;\n    else     q <= ~q;\n  end\nendmodule\n`,
         },
         {
           id: 'tb-main',
-          name: `${slug}_tb.sv`,
+          name: 'testbench.v',
           kind: 'testbench',
-          content: `\`timescale 1ns/1ps\nmodule ${slug}_tb;\n  logic clk = 0;\n  logic rst = 1;\n  logic q;\n\n  ${slug} dut (.clk(clk), .rst(rst), .q(q));\n\n  always #5 clk = ~clk;\n  initial begin\n    $dumpfile("wave.vcd");\n    $dumpvars(0, ${slug}_tb);\n    #12 rst = 0;\n    #50 $finish;\n  end\nendmodule\n`,
+          content: `\`timescale 1ns/1ps\nmodule testbench;\n  reg clk = 1'b0;\n  reg rst = 1'b1;\n  wire q;\n\n  ${slug} dut (.clk(clk), .rst(rst), .q(q));\n\n  always #5 clk = ~clk;\n  initial begin\n    $dumpfile("wave.vcd");\n    $dumpvars(0, testbench);\n    $monitor("t=%0t rst=%b q=%b", $time, rst, q);\n    #12 rst = 1'b0;\n    #50 $finish;\n  end\nendmodule\n`,
         },
       ],
     };
@@ -300,13 +357,18 @@ export default function App() {
 
     if (fbUser) {
       await handleSaveWorkspaceToDb(nextProj);
+    } else {
+      saveLocalHdlProject(nextProj);
     }
   };
 
-  const activeRoute =
-    APP_ROUTES.find((r) => r.path === currentPath) ?? APP_ROUTES[0];
+  const activeRoute = APP_ROUTES.find((r) => r.path === currentPath) ?? null;
 
   const renderPage = () => {
+    if (!activeRoute) {
+      return <NotFoundPage requestedPath={currentPath} onNavigate={navigate} />;
+    }
+
     switch (activeRoute.path) {
       case '/':
         return (
@@ -332,11 +394,46 @@ export default function App() {
             onSignIn={() => void handleSignIn()}
           />
         );
+      case '/learn/digital-logic':
+        return <DigitalLogicLearnPage onNavigate={navigate} />;
+      case '/learn/boolean-algebra':
+        return <BooleanAlgebraPage />;
+      case '/learn/k-map':
+        return <KMapPage />;
       case '/digital-logic-lab':
         return (
           <DigitalLogicLabPage
             fbUser={fbUser}
             onSignIn={() => void handleSignIn()}
+            importedCircuit={pendingLogicImport}
+            onConsumeImportedCircuit={() => setPendingLogicImport(null)}
+            onOpenInCircuitStudio={(logicGraph: CircuitGraph, title: string) => {
+              const converted = convertLogicGraphToStudioGraph(logicGraph);
+              setPendingStudioImport({
+                id: Date.now(),
+                name: title || 'Logic Lab Circuit',
+                description: 'Transferred from Digital Logic Design Lab',
+                graph: converted,
+              });
+              navigate('/circuit-designer');
+            }}
+          />
+        );
+      case '/circuit-designer':
+        return (
+          <CircuitDesignStudioPage
+            fbUser={fbUser}
+            onSignIn={() => void handleSignIn()}
+            importedCircuit={pendingStudioImport}
+            onConsumeImportedCircuit={() => setPendingStudioImport(null)}
+            onOpenInLogicLab={(logicGraph: CircuitGraph, title: string) => {
+              setPendingLogicImport({
+                id: Date.now(),
+                title: title || 'Circuit Studio Import',
+                graph: logicGraph,
+              });
+              navigate('/digital-logic-lab');
+            }}
           />
         );
       case '/hdl-studio':
@@ -344,12 +441,156 @@ export default function App() {
           <HdlWorkspacePage
             project={workspaceProject}
             onUpdateProject={setWorkspaceProject}
-            onSaveToDatabase={handleSaveWorkspaceToDb}
+            onSaveProject={handleSaveWorkspaceToDb}
+            onCreateNewProject={() => setCreateModalOpen(true)}
+            onOpenSavedProject={handleOpenProjectInStudio}
+            cloudProjects={projects}
             saving={savingProject}
             saveStatusMessage={saveMessage}
             fbUser={fbUser}
             edaCapabilities={edaCapabilities}
             onSignIn={() => void handleSignIn()}
+            onOpenInCircuitStudio={(logicGraph: CircuitGraph, title: string) => {
+              const converted = convertLogicGraphToStudioGraph(logicGraph);
+              setPendingStudioImport({
+                id: Date.now(),
+                name: title || 'HDL Verilog Circuit',
+                description: 'Converted from Verilog HDL Coding Studio',
+                graph: converted,
+              });
+              navigate('/circuit-designer');
+            }}
+          />
+        );
+      case '/simulation/hdl-simulator':
+        return (
+          <HdlSimulatorPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/rtl-visualization':
+      case '/simulation':
+        return (
+          <RtlSimulationPage
+            initialMode="rtl"
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+          />
+        );
+      case '/simulation/waveform':
+      case '/waveform-analyzer':
+        return (
+          <WaveformViewerPage
+            project={workspaceProject}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/debug/synchronized-view':
+        return (
+          <SynchronizedDebugPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/debug/hdl-debugger':
+        return (
+          <HdlDebuggerPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/synthesis/rtl-synthesis':
+        return (
+          <RtlSynthesisPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/synthesis/gate-level-viewer':
+        return (
+          <GateLevelViewerPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design':
+        return (
+          <PhysicalFloorplanPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/placement':
+        return (
+          <PhysicalPlacementPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/placement-viewer':
+        return (
+          <PhysicalPlacementViewerPage
+            project={workspaceProject}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/clock-tree-synthesis':
+        return (
+          <ClockTreeSynthesisPage
+            project={workspaceProject}
+            onUpdateProject={setWorkspaceProject}
+            onSaveProject={handleSaveWorkspaceToDb}
+            saving={savingProject}
+            saveStatusMessage={saveMessage}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
+          />
+        );
+      case '/physical-design/clock-tree-viewer':
+        return (
+          <ClockTreeViewerPage
+            project={workspaceProject}
+            edaCapabilities={edaCapabilities}
+            onNavigate={navigate}
           />
         );
       case '/projects':
@@ -363,6 +604,7 @@ export default function App() {
             onSignIn={() => void handleSignIn()}
             onCreateProject={() => setCreateModalOpen(true)}
             onOpenProjectInStudio={handleOpenProjectInStudio}
+            onDeleteProject={(id) => void handleDeleteCloudProject(id)}
           />
         );
       case '/settings':
@@ -397,7 +639,7 @@ export default function App() {
         onComplete={() => setShowOpening(false)}
       />
       <AppShell
-        currentPath={activeRoute.path}
+        currentPath={activeRoute ? activeRoute.path : currentPath}
         onNavigate={navigate}
         onReplayOpening={() => setShowOpening(true)}
         fbUser={fbUser}
@@ -409,8 +651,24 @@ export default function App() {
         onSignIn={() => void handleSignIn()}
         onSignOut={() => void handleSignOut()}
         fullBleed={
-          activeRoute.path === '/hdl-studio' ||
-          activeRoute.path === '/digital-logic-lab'
+          activeRoute?.path === '/hdl-studio' ||
+          activeRoute?.path === '/design/rtl-viewer' ||
+          activeRoute?.path === '/rtl-visualization' ||
+          activeRoute?.path === '/simulation' ||
+          activeRoute?.path === '/simulation/hdl-simulator' ||
+          activeRoute?.path === '/simulation/waveform' ||
+          activeRoute?.path === '/waveform-analyzer' ||
+          activeRoute?.path === '/debug/synchronized-view' ||
+          activeRoute?.path === '/debug/hdl-debugger' ||
+          activeRoute?.path === '/synthesis/rtl-synthesis' ||
+          activeRoute?.path === '/synthesis/gate-level-viewer' ||
+          activeRoute?.path === '/physical-design' ||
+          activeRoute?.path === '/physical-design/placement' ||
+          activeRoute?.path === '/physical-design/placement-viewer' ||
+          activeRoute?.path === '/physical-design/clock-tree-synthesis' ||
+          activeRoute?.path === '/physical-design/clock-tree-viewer' ||
+          activeRoute?.path === '/digital-logic-lab' ||
+          activeRoute?.path === '/circuit-designer'
         }
       >
         {renderPage()}

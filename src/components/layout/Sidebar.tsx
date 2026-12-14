@@ -15,6 +15,7 @@ import {
   GitBranch,
   Grid,
   Home,
+  Layers,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -23,6 +24,7 @@ import {
   Play,
   ScanLine,
   Settings,
+  Sigma,
   Workflow,
   X,
   Zap,
@@ -35,9 +37,11 @@ import { Tooltip } from '../ui/Tooltip.tsx';
 
 export const ROUTE_ICON_MAP: Record<string, LucideIcon> = {
   Home,
+  Layers,
   LayoutDashboard,
   BookOpen,
   Binary,
+  Sigma,
   Workflow,
   Code2,
   GitBranch,

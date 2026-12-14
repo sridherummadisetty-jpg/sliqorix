@@ -1,13 +1,16 @@
 import React from 'react';
-import { ArrowRight, FileCode2 } from 'lucide-react';
+import { ArrowRight, FileCode2, Trash2 } from 'lucide-react';
 import type { ProjectSummaryItem } from '../../types/platform.ts';
 
 interface ProjectCardProps {
   project: ProjectSummaryItem;
   onOpen: (project: ProjectSummaryItem) => void;
+  onDelete?: (projectId: number) => void;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpen }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpen, onDelete }) => {
+  const fileCount = project.files?.length ?? (project.testbenchCode ? 2 : 1);
+
   return (
     <div className="flex min-w-0 flex-col justify-between rounded-xl border border-slate-800/80 bg-[#131720] p-4 transition-colors hover:border-blue-500/40">
       <div className="min-w-0">
@@ -31,23 +34,36 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpen }) => 
         </div>
 
         <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-slate-400">
-          {project.description || project.lastSimSummary || 'Verilog RTL module ready in workspace.'}
+          {project.description || project.lastSimSummary || 'Verilog HDL project ready in workspace.'}
         </p>
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-slate-800/70 pt-3">
-        <span className="truncate text-[11px] text-slate-500">
-          {project.testbenchCode ? 'RTL + Testbench' : 'RTL Module'}
+        <span className="truncate text-[11px] text-slate-500 tabular-nums">
+          {fileCount} {fileCount === 1 ? 'file' : 'files'}
         </span>
-        <button
-          type="button"
-          onClick={() => onOpen(project)}
-          className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 whitespace-nowrap shrink-0"
-        >
-          <span>Open</span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {onDelete && (
+            <button
+              type="button"
+              onClick={() => onDelete(project.id)}
+              title="Delete project"
+              className="cursor-pointer rounded p-1 text-slate-500 hover:bg-rose-950/50 hover:text-rose-300"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300 whitespace-nowrap"
+          >
+            <span>Open</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );
 };
+

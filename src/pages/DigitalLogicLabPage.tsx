@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { BookOpen, Cpu } from 'lucide-react';
 import type {
@@ -15,9 +15,18 @@ import { PageHeader } from '../components/ui/PageHeader.tsx';
 import { LearnModeView } from '../components/digitalLogic/LearnModeView.tsx';
 import { BuildModeWorkspace } from '../components/digitalLogic/BuildModeWorkspace.tsx';
 
+export interface ImportedLogicLabCircuit {
+  id: number;
+  title: string;
+  graph: CircuitGraph;
+}
+
 interface DigitalLogicLabPageProps {
   fbUser: User | null;
   onSignIn: () => void;
+  onOpenInCircuitStudio?: (graph: CircuitGraph, title: string) => void;
+  importedCircuit?: ImportedLogicLabCircuit | null;
+  onConsumeImportedCircuit?: () => void;
 }
 
 type LabMode = 'learn' | 'build';
@@ -57,16 +66,19 @@ function loadLocalCompletedChallenges(): string[] {
 export const DigitalLogicLabPage: React.FC<DigitalLogicLabPageProps> = ({
   fbUser,
   onSignIn,
+  onOpenInCircuitStudio,
+  importedCircuit,
+  onConsumeImportedCircuit,
 }) => {
   const [mode, setMode] = useState<LabMode>('build');
   const [graph, setGraph] = useState<CircuitGraph>(() =>
-    cloneGraph(PREBUILT_EXPERIMENTS[0].graph),
+    importedCircuit ? cloneGraph(importedCircuit.graph) : cloneGraph(PREBUILT_EXPERIMENTS[0].graph),
   );
   const [pastHistory, setPastHistory] = useState<CircuitGraph[]>([]);
   const [futureHistory, setFutureHistory] = useState<CircuitGraph[]>([]);
 
-  const [activeExperimentId, setActiveExperimentId] = useState<string | null>(
-    PREBUILT_EXPERIMENTS[0].id,
+  const [activeExperimentId, setActiveExperimentId] = useState<string | null>(() =>
+    importedCircuit ? null : PREBUILT_EXPERIMENTS[0].id,
   );
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
 
@@ -76,6 +88,18 @@ export const DigitalLogicLabPage: React.FC<DigitalLogicLabPageProps> = ({
   );
   const [savingCircuit, setSavingCircuit] = useState(false);
   const [saveStatusMessage, setSaveStatusMessage] = useState<string | null>(null);
+  const consumedImportIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!importedCircuit || consumedImportIdRef.current === importedCircuit.id) return;
+    consumedImportIdRef.current = importedCircuit.id;
+    setMode('build');
+    setActiveExperimentId(null);
+    setActiveChallengeId(null);
+    setGraph(cloneGraph(importedCircuit.graph));
+    setSaveStatusMessage(`Loaded "${importedCircuit.title}" from Circuit Design Studio`);
+    onConsumeImportedCircuit?.();
+  }, [importedCircuit, onConsumeImportedCircuit]);
 
   const fetchServerRecords = useCallback(async () => {
     if (!fbUser) {
@@ -380,6 +404,7 @@ export const DigitalLogicLabPage: React.FC<DigitalLogicLabPageProps> = ({
           saveStatusMessage={saveStatusMessage}
           fbUser={fbUser}
           onSignIn={onSignIn}
+          onOpenInCircuitStudio={onOpenInCircuitStudio}
         />
       )}
     </div>

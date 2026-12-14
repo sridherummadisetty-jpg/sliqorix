@@ -204,11 +204,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
             {[
+              { label: 'Digital Logic', path: '/learn/digital-logic', icon: Binary, note: 'Gates & Logic' },
+              { label: 'Boolean Algebra', path: '/learn/boolean-algebra', icon: BookOpen, note: 'Simplifier' },
+              { label: 'K-Map Solver', path: '/learn/k-map', icon: Grid, note: '2–4 Vars' },
+              { label: 'Circuit Studio', path: '/circuit-designer', icon: Workflow, note: 'Schematic IDE' },
               { label: 'HDL Coding', path: '/hdl-studio', icon: Code2, note: 'Monaco IDE' },
-              { label: 'Digital Logic', path: '/digital-logic-lab', icon: Binary, note: 'Planned' },
-              { label: 'Simulation', path: '/simulation', icon: Play, note: 'Planned' },
               { label: 'My Projects', path: '/projects', icon: FolderKanban, note: 'PostgreSQL' },
             ].map((item) => {
               const Icon = item.icon;
